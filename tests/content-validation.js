@@ -207,6 +207,55 @@ const sw = fs.existsSync(path.join(ROOT, 'sw.js')) ? fs.readFileSync(path.join(R
 if (/verb-lab-v41-v\d+/.test(sw)) ok('cache versionado (v41)');
 else bad('sw.js: cache sem versão v41');
 
+
+/* ---------- 10. Pronúncia de frases + perguntas sem resposta na pergunta ---------- */
+section('Pronúncia de frases e qualidade das perguntas');
+{
+  const pron = readJSON('data/pronunciation.json');
+  const verbs = readJSON('data/verbs.json');
+  const sentences = [];
+  Object.values(lessons).forEach(l => {
+    (l.meaningUses || []).forEach(u => sentences.push(u.en));
+    ['formation', 'subjectAgreement', 'pronunciation'].forEach(sec =>
+      (l[sec] || []).forEach(x => {
+        if (x.example) sentences.push(x.example);
+        (x.examples || []).forEach(e => sentences.push(e.en));
+      }));
+    (l.contrast || []).forEach(c => { if (c.en) sentences.push(c.en); });
+    (l.examples || []).forEach(e => sentences.push(e.en));
+  });
+  (Array.isArray(verbs) ? verbs : []).forEach(v => sentences.push(v.exEn));
+  const wordsOf = t => String(t || '').replace(/\([^)]*\)/g, ' ').replace(/\/[^/]*\//g, ' ')
+    .toLowerCase().match(/[a-z']+/g) || [];
+  const covered = sentences.filter(t => {
+    const w = wordsOf(t).filter(x => x !== 'a' || true);
+    return w.length >= 2 && w.filter(x => pron[x]).length / w.length >= 0.85;
+  }).length;
+  const pct = Math.round(covered / sentences.length * 100);
+  if (pct >= 80) ok('pronúncia de frase em ' + covered + '/' + sentences.length + ' exemplos (' + pct + '%)');
+  else bad('cobertura de pronúncia de frase baixa', pct + '%');
+  // resposta não pode vir escrita entre parênteses na própria pergunta
+  let copy = [];
+  Object.entries(lessons).forEach(([id, l]) =>
+    ['guidedPractice', 'reviewQuiz'].forEach(k => (l[k] || []).forEach(q => {
+      const m = q.prompt.match(/\(([^)]+)\)/g) || [];
+      m.forEach(x => {
+        if (x.slice(1, -1).toLowerCase() === String(q.answer).toLowerCase() &&
+            !/^(eat|go|write|live|break|finish|boil|travel|pass|wait|drive|come|work|sleep|run|learn|study|teach|dance|arrive|graduate|leave|cook|watch|talk|sit|swim|help|call|meet|buy|move|make|speak|send|have|fly|open|try|walk|visit|carry|stop|leave|close|stay|look|turn|wake|get|take|see|say|do|be)$/i.test(x.slice(1, -1)))
+          copy.push(id + '/' + q.id);
+      });
+    })));
+  if (!copy.length) ok('nenhuma pergunta com a resposta escrita nela');
+  else bad('pergunta com resposta na pergunta', copy.join(', '));
+  // lacunas P1 presentes
+  const pp = JSON.stringify(lessons['present-perfect'] || {});
+  const mod = JSON.stringify(lessons['modals'] || {});
+  if (/for three years/.test(pp) && /since 2020/.test(pp)) ok('Present Perfect tem for/since');
+  else bad('Present Perfect sem for/since');
+  if (/mustn't/.test(mod) && /don't have to/.test(mod) && /Could you/.test(mod)) ok('Modais tem mustn\'t × don\'t have to e could educado');
+  else bad('Modais incompleto');
+}
+
 /* ---------- summary ---------- */
 console.log('\n==============================');
 console.log('PASS: ' + pass + '   FAIL: ' + fail + '   SKIP: ' + skip);

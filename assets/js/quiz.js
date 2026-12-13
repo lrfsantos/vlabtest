@@ -1,8 +1,8 @@
-import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=6';
-import {D,loadLesson,loadAllLessons} from './data.js?v=6';
-import {S,save,today,yesterday} from './store.js?v=6';
-import {speaker,pronCue} from './speech.js?v=6';
-let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null;
+import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=7';
+import {D,loadLesson,loadAllLessons} from './data.js?v=7';
+import {S,save,today,yesterday,gainXp} from './store.js?v=7';
+import {speaker,pronCue,sentencePron,speak} from './speech.js?v=7';
+let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null,skill=0,bank=[],built=[],listenShown=false;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],accept:q.accept||[q.answer],full:q.full||q.answer,pt:q.pt||'',explanation:q.explanation||'',label,tries:0});
 export async function lessonQuiz(id,scope='review'){const l=await loadLesson(id);
@@ -16,6 +16,9 @@ export async function keepQuiz(){await loadAllLessons();const pool=[];
  if(S.level!=='basic')for(const m of D.micro)pool.push(fromItem({id:'micro-'+m.prompt,kind:'mc',prompt:m.prompt,options:[m.ans,...(m.bad||[])],answer:m.ans,full:m.full,pt:m.pt,explanation:m.note},'Revisão rápida'));
  return shuffle(pool).slice(0,6)}
 function hintFor(q,attempted){
+ if(q.format==='listen')return 'Ouça de novo em Devagar e compare palavra por palavra.'+(q.pt?' A frase significa: '+q.pt:'');
+ if(q.format==='build'){const w=String(q.full).replace(/[.,!?]/g,'').split(/\s+/);
+  return 'Monte na ordem do inglês: sujeito + verbo + resto. A primeira palavra é “'+w[0]+'”.'}
  const a=String(attempted||'').toLowerCase(),ans=String(q.answer||'').toLowerCase();
  if(a&&ans&&Math.abs(a.length-ans.length)<=2&&[...a].filter((c,i)=>c!==ans[i]).length<=2)
   return 'Você chegou perto: confira a grafia da palavra.';
@@ -48,25 +51,77 @@ export async function missedQuiz(){await loadAllLessons();const qs=[];const byId
 export function startQuiz(qs,{mode:m,form=null,reviewMode=false,done=null}={}){
  if(!qs.length){toast('Nada para praticar aqui ainda');return}
  quiz=qs;idx=0;score=0;xpEarned=0;mode=m;formId=form;review=reviewMode;onDone=done;lastFocus=document.activeElement;
+ skill=S.level==='advanced'?2:S.level==='intermediate'?1:0;
  $('quiz').hidden=false;$('quiz').style.display='block';document.body.style.overflow='hidden';show()}
+const cleanFull=q=>String(q.full||'').replace(/\s+/g,' ').trim();
+const buildable=q=>{const f=cleanFull(q);const w=f.replace(/[.,!?;:"]/g,'').split(/\s+/);
+ return w.length>=3&&w.length<=9&&!/[A-Z]:|\//.test(f)};
+function pickFormat(q){
+ if(skill>=3&&buildable(q))return'listen';
+ if(skill===2&&buildable(q))return'build';
+ if(skill>=1)return'typed';
+ return q.options?.length?'mc':'typed';
+}
 function show(){const q=quiz[idx];$('qbar').style.width=(idx/quiz.length*100)+'%';
  $('qProgress').setAttribute('aria-valuenow',Math.round(idx/quiz.length*100));
  $('qcount').textContent=(idx+1)+' de '+quiz.length;
- let h=`<span class="tag">${esc(q.label||'Prática')}</span><p class="q-prompt" lang="en">${esc(q.prompt)}</p>`;
- if(q.kind==='typed')h+=`<label for="typed">Sua resposta</label><input id="typed" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Digite aqui">
+ q.format=pickFormat(q);built=[];listenShown=false;
+ let h=`<span class="tag">${esc(q.label||'Prática')}</span>`;
+ if(q.format==='listen'){
+  h+=`<p class="q-prompt">Ouça e digite a frase em inglês.</p>
+  <div class="actions">${speaker(cleanFull(q))}</div>
+  <p id="listenText" class="q-prompt" lang="en" hidden>${esc(cleanFull(q))}</p>
+  <label for="typed">Frase que você ouviu</label><input id="typed" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Digite a frase inteira">
+  <div class="actions"><button class="btn-primary" data-action="submit-typed">Verificar</button>
+  <button class="btn-soft" data-action="listen-show">Não posso ouvir: mostrar a frase</button></div>`;
+ }else if(q.format==='build'){
+  const words=cleanFull(q).replace(/[.,!?;:"]/g,'').split(/\s+/);
+  bank=shuffle(words.map((w,i)=>({w,i})));
+  if(words.length>2&&bank.every((b,i)=>b.w===words[i]))bank.reverse();
+  h+=`<p class="q-prompt">Monte a frase em inglês.</p>${q.pt?`<p class="muted">${esc(q.pt)}</p>`:''}
+  <div class="word-built" id="wordBuilt" aria-live="polite" aria-label="Frase montada"></div>
+  <div class="word-bank" id="wordBank">${bank.map((b,i)=>`<button class="chip" data-action="build-word" data-i="${i}" lang="en">${esc(b.w)}</button>`).join('')}</div>
+  <div class="actions"><button class="btn-soft" data-action="build-undo">Desfazer</button>
+  <button class="btn-primary" data-action="submit-build">Verificar</button></div>`;
+ }else if(q.format==='typed'){
+  h+=`<p class="q-prompt" lang="en">${esc(q.prompt)}</p>
+  <label for="typed">Sua resposta</label><input id="typed" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Digite aqui">
   <div class="actions"><button class="btn-primary" data-action="submit-typed">Verificar</button></div>`;
- else{opts=shuffle([...new Set(q.options)]).slice(0,4);if(!opts.includes(q.answer))opts[0]=q.answer;
+ }else{opts=shuffle([...new Set(q.options)]).slice(0,4);if(!opts.includes(q.answer))opts[0]=q.answer;
+  h+=`<p class="q-prompt" lang="en">${esc(q.prompt)}</p>`;
   h+='<div class="q-opts" role="group" aria-label="Escolha uma resposta">'+opts.map((o,i)=>`<button class="q-opt" data-action="answer" data-i="${i}"><span lang="en">${esc(o)}</span><span aria-hidden="true">→</span></button>`).join('')+'</div>'}
- $('quizBody').innerHTML=h;announce('Pergunta '+(idx+1)+' de '+quiz.length+'. '+q.prompt);
- ($('typed')||document.querySelector('.q-opt'))?.focus()}
+ $('quizBody').innerHTML=h;
+ announce('Pergunta '+(idx+1)+' de '+quiz.length+'. '+(q.format==='listen'?'Ouça e digite a frase.':q.format==='build'?'Monte a frase. '+q.pt:q.prompt));
+ if(q.format==='listen')speak(cleanFull(q),null,1);
+ ($('typed')||document.querySelector('.q-opt,.word-bank .chip'))?.focus()}
+export function buildWord(i){const b=bank[i];if(!b||b.used)return;b.used=true;built.push(b);
+ document.querySelector(`[data-action="build-word"][data-i="${i}"]`)?.setAttribute('disabled','');
+ $('wordBuilt').innerHTML=built.map(x=>`<span class="chip" lang="en">${esc(x.w)}</span>`).join('')}
+export function buildUndo(){const b=built.pop();if(!b)return;b.used=false;
+ const i=bank.indexOf(b);document.querySelector(`[data-action="build-word"][data-i="${i}"]`)?.removeAttribute('disabled');
+ $('wordBuilt').innerHTML=built.map(x=>`<span class="chip" lang="en">${esc(x.w)}</span>`).join('')}
+export function listenShow(){listenShown=true;const t=$('listenText');if(t)t.hidden=false;$('typed')?.focus()}
+const expand=s=>normalize(s).replace(/\bdont\b/g,'do not').replace(/\bdoesnt\b/g,'does not')
+ .replace(/\bdidnt\b/g,'did not').replace(/\bcant\b/g,'cannot').replace(/\bwont\b/g,'will not')
+ .replace(/\bhavent\b/g,'have not').replace(/\bhasnt\b/g,'has not').replace(/\bisnt\b/g,'is not')
+ .replace(/\barent\b/g,'are not').replace(/\bwasnt\b/g,'was not').replace(/\bwerent\b/g,'were not')
+ .replace(/\bim\b/g,'i am').replace(/\bive\b/g,'i have').replace(/\bill\b/g,'i will')
+
+.replace(/\btheyre\b/g,'they are').replace(/\byoure\b/g,'you are');
+export function submitBuild(){if(!built.length)return;const q=quiz[idx];
+ const attempt=built.map(b=>b.w).join(' ');
+ handle(q,expand(attempt)===expand(cleanFull(q)),attempt)}
 export function answer(i){const q=quiz[idx];handle(q,opts[i]===q.answer,opts[i])}
 export function submitTyped(){const v=$('typed')?.value.trim();if(!v)return;const q=quiz[idx];
- handle(q,q.accept.some(a=>normalize(a)===normalize(v)),v)}
+ if(q.format==='listen')handle(q,expand(v)===expand(cleanFull(q)),v);
+ else handle(q,q.accept.some(a=>normalize(a)===normalize(v)),v)}
 function handle(q,correct,attempted){
- if(correct){score++;if(!review){const g=q.tries?5:10;xpEarned+=g;S.xp+=g;
-   const pill=$('xpPill');if(pill)pill.textContent=S.xp+' XP'}
+ let goalJustMet=false;
+ if(correct){score++;if(!q.tries)skill=Math.min(3,skill+1);
+  if(!review){const g=q.tries?5:10;xpEarned+=g;goalJustMet=gainXp(g).goalJustMet;
+   const pill=$('xpPill');if(pill)pill.textContent=S.xp+' XP'}else gainXp(0);
   if(S.wrong[q.id]){S.wrong[q.id]--;if(S.wrong[q.id]<=0)delete S.wrong[q.id]}}
- else{q.tries++;S.wrong[q.id]=(S.wrong[q.id]||0)+1;
+ else{q.tries++;if(q.tries===1)skill=Math.max(0,skill-1);S.wrong[q.id]=(S.wrong[q.id]||0)+1;
   if(q.tries<2){save();const hint=hintFor(q,attempted);
    $('quizBody').insertAdjacentHTML('afterbegin','<div class="feedback try" role="alert"><strong>↻ Quase!</strong> '+esc(hint)+' Tente mais uma vez.</div>');
    announce('Quase. '+hint);return}}
@@ -75,8 +130,9 @@ function handle(q,correct,attempted){
  $('quizBody').innerHTML=`<div class="feedback ${correct?'good':'bad'}" role="alert">
   <h2>${correct?'✓ Boa! Você acertou.':'✕ Não foi dessa vez.'}</h2>
   ${correct&&!review?`<p><span class="tag">+${gain} XP</span></p>`:''}
+  ${goalJustMet?`<p class="${S.noConfetti?'':'goal-done'}"><span class="tag">✓ Meta de hoje cumprida: ${S.daily.goal} XP</span></p>`:''}
   ${!correct?`<p>A resposta certa é <strong lang="en">${esc(q.answer)}</strong>.</p>`:''}
-  <p class="q-prompt" lang="en">${esc(q.full)}</p><p>${esc(q.pt)}</p>
+  <p class="q-prompt" lang="en">${esc(q.full)}</p>${sentencePron(q.full)}<p>${esc(q.pt)}</p>
   <p>${q.explanation||''}</p>${pronCue(q.answer)}
   <div class="actions">${speaker(q.full)}</div></div>
   <div class="actions"><button class="btn-primary" data-action="next-q">Continuar</button>
@@ -85,7 +141,7 @@ function handle(q,correct,attempted){
  document.querySelector('[data-action="next-q"]')?.focus()}
 export function next(){idx++;if(idx<quiz.length)return show();
  $('qbar').style.width='100%';
- if(!review){if(S.last!==today){S.streak=S.last===yesterday?S.streak+1:1;S.last=today}
+ if(!review){
   if(formId)S.done.scores[formId]=score+' / '+quiz.length;if(formId&&S.lessonsDone)S.lessonsDone[formId]=true}
  save();
  $('quizBody').innerHTML=`<div class="card solid" style="text-align:center"><p style="font-size:3rem" aria-hidden="true">✓</p>

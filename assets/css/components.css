@@ -37,3 +37,15 @@ table{width:100%;border-collapse:collapse;background:var(--surface-solid)}th,td{
 .seg{display:flex;flex-wrap:wrap;gap:.55rem}.seg button{min-height:56px;border-radius:999px;border:2px solid var(--line);background:var(--surface-solid);padding:.7rem 1.15rem;font-weight:850}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 @media print{.topbar,.tabbar,.no-print{display:none!important}main{padding:0;width:100%}body{background:#fff}.card{box-shadow:none}}
+.pron-sentence{margin:.25rem 0;font-size:.98em}
+.goal-line{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-top:.6rem;font-weight:800}
+.goal-line .progress{flex:1 1 8rem}
+.week-dots{display:inline-flex;gap:.3rem}
+.day-dot{width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted);background:var(--surface-solid)}
+.day-dot.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.day-dot.today{outline:3px solid var(--focus);outline-offset:2px}
+.word-bank,.word-built{display:flex;flex-wrap:wrap;gap:.55rem;margin:.8rem 0;min-height:3.6rem}
+.word-built{border:2px dashed var(--line);border-radius:20px;padding:.6rem;background:var(--surface-solid)}
+.goal-done{animation:goal-pop .6s ease}
+@keyframes goal-pop{0%{transform:scale(.92)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.goal-done{animation:none}}

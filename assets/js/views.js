@@ -1,7 +1,7 @@
-import {esc,shuffle} from './utils.js?v=6';
-import {D,allForms,loadLesson,pronFor} from './data.js?v=6';
-import {S,levelName,xpLevel,today} from './store.js?v=6';
-import {speaker,pronCue} from './speech.js?v=6';
+import {esc,shuffle} from './utils.js?v=7';
+import {D,allForms,loadLesson,pronFor} from './data.js?v=7';
+import {S,levelName,xpLevel,today,last7Days} from './store.js?v=7';
+import {speaker,pronCue,sentencePron} from './speech.js?v=7';
 export const lessonDone=id=>!!(S.lessonsDone[id]||S.done.scores[id]||S.seen[today+'_'+id+'_seen']);
 export function header(){document.getElementById('xpPill').textContent=S.xp+' XP';
  document.getElementById('streakPill').textContent='Sequência '+S.streak+(S.streak===1?' dia':' dias');
@@ -18,6 +18,9 @@ export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDo
  <div class="actions"><a class="btn-primary" href="#/licao/${nxt.id}">▶ ${first?'Começar a primeira lição':'Continuar esta lição'}</a></div>
  <div class="progress" role="progressbar" aria-label="Lições concluídas" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" style="margin-top:1.2rem"><i style="width:${done/total*100}%"></i></div>
  <p class="muted">${done} de ${total} lições concluídas</p>
+ <div class="goal-line"><div class="progress" role="progressbar" aria-label="Meta de XP de hoje" aria-valuemin="0" aria-valuemax="${S.daily.goal}" aria-valuenow="${Math.min(S.daily.xp,S.daily.goal)}"><i style="width:${Math.min(100,S.daily.xp/S.daily.goal*100)}%"></i></div>
+ <span>${S.daily.xp>=S.daily.goal?'✓ Meta de hoje cumprida':'Meta de hoje'}: ${S.daily.xp} de ${S.daily.goal} XP</span>
+ <span class="week-dots" role="img" aria-label="Últimos 7 dias: ${last7Days().filter(d=>d.practiced).length} com prática">${last7Days().map(d=>`<span class="day-dot${d.practiced?' on':''}${d.isToday?' today':''}" title="${d.label}${d.practiced?' — praticou':''}">${d.label[0].toUpperCase()}</span>`).join('')}</span></div>
  ${first?'<p class="muted">XP são os pontos que você ganha ao acertar. Sequência são os dias seguidos praticando. A+ deixa a letra maior.</p>':''}
  </section>
  <div class="grid" style="margin-top:1rem">
@@ -38,7 +41,7 @@ export function lessonsPage(q=''){const query=q.trim().toLowerCase();
  return `<h1>Lições</h1><label for="lessonSearch">Buscar lição</label>
  <input id="lessonSearch" type="search" value="${esc(q)}" placeholder="Ex.: present, passado, modais" autocomplete="off">
  ${groups.map(x=>groupHtml(x.g,x.forms)).join('')||'<p>Nenhuma lição encontrada.</p>'}`}
-const ex=(en,pt)=>`<div class="example"><div class="en" lang="en">${esc(en)}</div><div class="muted">${esc(pt||'')}</div><div class="actions">${speaker(en)}</div></div>`;
+const ex=(en,pt)=>`<div class="example"><div class="en" lang="en">${esc(en)}</div>${sentencePron(en)}<div class="muted">${esc(pt||'')}</div><div class="actions">${speaker(en)}</div></div>`;
 const acc=(title,open,body)=>body?`<details class="acc" ${open?'open':''}><summary>${esc(title)}<span aria-hidden="true">⌄</span></summary><div class="acc-body">${body}</div></details>`:'';
 export async function lessonPage(id){const l=await loadLesson(id);S.form=id;
  const rows=a=>(a||[]).map(x=>`<p><strong>${esc(x.pt||x.section||'')}</strong></p>${x.pattern?`<p class="tag" lang="en">${esc(x.pattern)}</p>`:''}${x.example?ex(x.example,''):''}${(x.examples||[]).map(e=>ex(e.en,e.pt)).join('')}`).join('');

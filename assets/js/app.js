@@ -1,9 +1,9 @@
-import {$,esc,toast,announce} from './utils.js?v=6';
-import {D,loadData,loadAllLessons} from './data.js?v=6';
-import {S,save,setPref,levelName} from './store.js?v=6';
-import {speak} from './speech.js?v=6';
-import * as V from './views.js?v=6';
-import * as Q from './quiz.js?v=6';
+import {$,esc,toast,announce} from './utils.js?v=7';
+import {D,loadData,loadAllLessons} from './data.js?v=7';
+import {S,save,setPref,levelName} from './store.js?v=7';
+import {speak} from './speech.js?v=7';
+import * as V from './views.js?v=7';
+import * as Q from './quiz.js?v=7';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
 let verbQ='',verbCat='Todos',lessonQ='',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';
@@ -75,6 +75,10 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  else if(a==='new-round'){V.newRound(el.dataset.tab);location.hash='#/dia/'+el.dataset.tab+'/0';route();toast('Novos verbos!')}
  else if(a==='answer')Q.answer(parseInt(el.dataset.i,10));
  else if(a==='submit-typed')Q.submitTyped();
+ else if(a==='build-word')Q.buildWord(parseInt(el.dataset.i,10));
+ else if(a==='build-undo')Q.buildUndo();
+ else if(a==='submit-build')Q.submitBuild();
+ else if(a==='listen-show')Q.listenShow();
  else if(a==='next-q')Q.next();
  else if(a==='report-q')Q.report();
  else if(a==='quit-quiz')Q.quit();

@@ -29,7 +29,7 @@ assets/js/store.js          progresso e migração/compatibilidade (ver abaixo)
 assets/js/speech.js         speechSynthesis (normal e devagar) + pronúncia escrita
 assets/js/utils.js          utilidades
 data/                       mesmo conteúdo do v40 (19 lições, 115 verbos, combinações, pronúncia…)
-sw.js                       PWA, cache `verb-lab-v41-v1`, caminhos relativos (subpath OK)
+sw.js                       PWA, cache `verb-lab-v41-v7`, caminhos relativos (subpath OK)
 tests/content-validation.js testes de conteúdo adaptados do v40
 ```
 Currículo ganhou um nível `tracks` em `data/curriculum.json` (hoje só a trilha “Verbos e tempos verbais”),
@@ -120,3 +120,76 @@ relatórios de auditoria, e a duplicação verb-lab × vlabtest como projetos se
 4. Painel do professor leve via link `?tabs=` + exportar progresso (arquivo) sem servidor.
 5. Só considerar backend/contas se houver necessidade real (sincronizar aparelhos, turmas) —
    hoje tudo é grátis, offline e sem custo de hospedagem.
+
+## Rodada P1 (meta diária, variedade, pronúncia de frases, lacunas)
+
+Assets versionados `?v=7`, cache do service worker `verb-lab-v41-v7`. Sem push nesta rodada.
+
+### Pronúncia de frases
+- Padrão mantido: inglês + pronúncia escrita como se lê em português, sílaba forte em
+  maiúsculas (ex.: `works` = UÂRKS). As 478 formas dos 115 verbos já tinham pronúncia.
+- Dicionário `data/pronunciation.json` cresceu de 520 para 1.095 entradas: pronomes,
+  artigos, preposições, auxiliares/modais, contrações, números, dias, casa/comida/
+  objetos/lugares, pessoas, adjetivos e verbos frequentes fora da lista de 115.
+- Exemplos de lições e fichas de verbo agora mostram a linha de pronúncia da frase
+  inteira, palavra por palavra (`sentencePron` em `assets/js/speech.js`), também no
+  feedback do quiz. A linha só aparece se ≥85% das palavras estiverem no dicionário;
+  palavra desconhecida nunca é inventada. Cobertura medida pelo teste:
+  **406 de 423 exemplos (96%)** com linha de pronúncia. Botões Ouvir/Devagar mantidos.
+
+### Meta diária e sequência visível
+- Meta fixa de **20 XP/dia**. Persiste em `verb-lab-v41-daily`
+  (`{date, xp, goal, celebrated}`) e o histórico de dias praticados em
+  `verb-lab-v41-practiced-days` (últimos 60 dias). Chaves novas só em v41: o
+  progresso antigo (v36/v40/v41) continua lido e espelhado como antes, sem quebra.
+- `gainXp()` em `store.js` centraliza XP total + XP do dia + sequência + histórico.
+- Tela inicial (sem voltar a enchê-la): dentro do cartão principal, uma linha
+  compacta com barra + "Meta de hoje: X de 20 XP" (ou "✓ Meta de hoje cumprida")
+  e pontinhos dos últimos 7 dias (inicial do dia, preenchido = praticou, contorno
+  = hoje, com `aria-label`).
+- Ao cumprir a meta, marcação "✓ Meta de hoje cumprida: 20 XP" no feedback do quiz,
+  com animação curta desligada se o confete estiver desligado ou se o aparelho
+  pedir movimento reduzido. Sem biblioteca externa.
+
+### Variedade e produção no quiz
+Escada de formatos por desempenho na sessão, começando pelo nível do aluno
+(basic = escolha, intermediate = digitar, advanced = montar):
+1. múltipla escolha → 2. digitar a forma → 3. **montar a frase** (palavras
+embaralhadas para tocar na ordem, com Desfazer) → 4. **ouvir e digitar** a frase
+inteira (toca ao abrir, Ouvir/Devagar para repetir, botão "Não posso ouvir:
+mostrar a frase" como alternativa acessível).
+- Acerto direto sobe um degrau; erro desce um. Frase longa demais/diálogo cai
+  para o formato anterior automaticamente.
+- Dicas em português (`hintFor`) estendidas: montar mostra a primeira palavra e a
+  ordem sujeito+verbo; ouvir orienta a repetir devagar e dá o sentido em português.
+- XP (10 direto / 5 na segunda chance), meta diária e Revisar erros funcionam
+  igual nos formatos novos; ouvir/montar aceitam contrações expandidas
+  (don't = do not etc.) na correção.
+
+### Lacunas de conteúdo
+- Present Perfect: seção e uso de **for** (duração) × **since** (início), 2 exemplos
+  novos e 4 perguntas novas (pp-g9, pp-g10, pp-r11, pp-r12).
+- Modais: **mustn't** (proibido) × **don't have to** (não é preciso), **could** de
+  pedido educado e de capacidade no passado, **may × might** (might = menos certo),
+  3 exemplos novos e 5 perguntas novas (mod-g9, mod-g10, mod-r11, mod-r12, mod-r13).
+- 22 perguntas em que a resposta vinha escrita entre parênteses na própria pergunta
+  foram reformuladas com dica de sentido em português (ex.: "(conselho)",
+  "(possibilidade)"); o verbo-base entre parênteses para transformar foi mantido,
+  pois é o formato padrão de exercício de forma verbal.
+- Total de perguntas: 334 → 343.
+
+### Testes desta rodada
+- `node tests/content-validation.js`: **PASS 41, FAIL 0** (4 validações novas:
+  cobertura de pronúncia de frases, nenhuma pergunta com a resposta nela,
+  for/since presente, modais completos).
+- `node --check` em todos os JS e no service worker: OK.
+- Servidor local: HTTP 200 em index, JS/CSS versionados, JSON, manifest e sw.js.
+- Lógica conferida em Node: `sentencePron` gera a linha e omite frase sem cobertura;
+  `gainXp` acumula a meta, dispara `goalJustMet` uma única vez e marca o dia.
+
+### Ficou de fora (próximas rodadas)
+- Meta diária configurável e "congelar sequência"; conquistas/recompensas além da meta.
+- Produção livre (escrever/falar frase própria com correção) e revisão espaçada (SRS).
+- Conta/sincronização entre aparelhos (exigiria servidor/custo).
+- Teste em navegador/aparelhos reais desta rodada (áudio do Ouvir, toque no montar
+  frase em celular/tablet/PC velho) — fazer antes de publicar.
