@@ -140,3 +140,13 @@ h3{font-size:1.3rem;line-height:1.2;margin:.8rem 0 .4rem}
   #toast{border:2px solid CanvasText}
   .text-size{border-color:ButtonText}
 }
+
+/* A+ em 200%: o conteúdo escala inteiro, mas o chrome (topo, abas, toast)
+   tem teto em vw para não estourar a largura nem cortar rótulos. */
+.brand{font-size:min(1.55rem,8vw)}
+.brand .mark{width:min(2.5rem,12vw);height:min(2.5rem,12vw)}
+.pill{font-size:min(.88rem,4.6vw)}
+.text-size button{font-size:min(1.05rem,5.5vw);min-width:min(3.25rem,16vw);min-height:min(3.25rem,16vw)}
+.tabbar a{font-size:min(.9rem,4.1vw);min-height:min(4rem,20vw);overflow-wrap:anywhere}
+.tabbar a .ic{width:min(1.5rem,7vw);height:min(1.5rem,7vw)}
+#toast{font-size:min(1rem,5vw)}

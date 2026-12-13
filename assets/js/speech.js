@@ -1,4 +1,4 @@
-import {esc,toast,icon} from './utils.js?v=15';import {pronFor,D} from './data.js?v=15';
+import {esc,toast,icon} from './utils.js?v=16';import {pronFor,D} from './data.js?v=16';
 let voice=null,local=[];
 function init(){try{const vs=speechSynthesis.getVoices();local=vs.filter(v=>v.localService&&v.lang?.toLowerCase().startsWith('en'));
  voice=vs.find(v=>v.lang?.toLowerCase().replace('_','-')==='en-us'&&v.localService)||vs.find(v=>v.lang?.toLowerCase().startsWith('en'))||null}catch{}}
