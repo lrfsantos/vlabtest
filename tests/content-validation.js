@@ -26,7 +26,7 @@ function section(title) { console.log('\n== ' + title + ' =='); }
 /* ---------- 1. Files exist & parse ---------- */
 section('Arquivos e JSON bem formado');
 const requiredFiles = [
-  'index.html','assets/css/tokens.css','assets/css/base.css','assets/css/components.css','assets/css/views.css','assets/js/app.js','assets/js/views.js','assets/js/quiz.js','assets/js/data.js','assets/js/store.js','assets/js/speech.js','assets/js/utils.js', 'manifest.webmanifest', 'sw.js',
+  'index.html','assets/css/tokens.css','assets/css/base.css','assets/css/components.css','assets/css/views.css','assets/js/app.js','assets/js/views.js','assets/js/quiz.js','assets/js/data.js','assets/js/store.js','assets/js/speech.js','assets/js/utils.js','assets/js/study.js', 'manifest.webmanifest', 'sw.js',
   'LICENSE.txt', 'README.md', 'icon-192.png', 'icon-512.png',
   'data/curriculum.json', 'data/verbs.json', 'data/prep.json', 'data/pronunciation.json',
   'data/br-tips.json', 'data/collocations.json', 'data/micro-keep.json',
@@ -306,6 +306,106 @@ section('Auditoria de pronúncia');
   if (/pool\.length<6/.test(quizSrc) && /startSkill/.test(quizSrc))
     ok('quiz da lição completa 6 perguntas e degrau inicial por nível');
   else bad('escada de formatos pode ficar inalcançável');
+}
+
+
+/* ---------- 12. SRS, produção escrita/oral e reportar sem servidor ---------- */
+section('Revisão espaçada, produção e reportar erro');
+{
+  // lógica pura real de study.js, avaliada sem DOM (export removido p/ vm)
+  const vm = require('vm');
+  const src = fs.readFileSync(path.join(ROOT, 'assets/js/study.js'), 'utf8')
+    .replace(/^export /gm, '');
+  const sandbox = { module: { exports: {} } };
+  vm.runInNewContext(src + '\nmodule.exports={SRS_INTERVALS,addDays,scheduleSrs,dueIds,srsSummary,checkProduction,spokenMatch,reportText};', sandbox);
+  const st = sandbox.module.exports;
+  const T = '2026-12-13';
+  // intervalos: erro hoje, acertos 1 -> 3 -> 7 -> 21 dias
+  let item = st.scheduleSrs(null, 'wrong', T);
+  let seqOk = item.stage === 0 && item.due === T && item.lapses === 1;
+  const waits = [1, 3, 7, 21, 21];
+  for (const w of waits) { item = st.scheduleSrs(item, 'correct', T); if (item.due !== st.addDays(T, w)) seqOk = false; }
+  if (seqOk) ok('SRS: erro volta hoje e acertos sobem 1/3/7/21 dias');
+  else bad('SRS intervalos errados', JSON.stringify(item));
+  // acerto na 2ª chance mantém estágio e volta amanhã; erro zera e conta lapse
+  const hard = st.scheduleSrs({ stage: 2, lapses: 0, reps: 3 }, 'hard', T);
+  const lapse = st.scheduleSrs({ stage: 3, lapses: 1, reps: 5 }, 'wrong', T);
+  if (hard.stage === 2 && hard.due === st.addDays(T, 1) && lapse.stage === 0 && lapse.due === T && lapse.lapses === 2)
+    ok('SRS: 2ª chance volta amanhã; erro zera o estágio');
+  else bad('SRS hard/lapse', JSON.stringify({ hard, lapse }));
+  // fila do dia: só vencidos, mais atrasado primeiro
+  const srs = { a: { due: '2026-12-10', lapses: 0 }, b: { due: T, lapses: 2 },
+                c: { due: '2026-12-20', lapses: 0 }, d: { due: '2026-12-10', lapses: 3 } };
+  const due = st.dueIds(srs, T), sum = st.srsSummary(srs, T);
+  if (due.join(',') === 'd,a,b' && sum.due === 3 && sum.future === 1 && sum.nextDue === '2026-12-20')
+    ok('SRS: fila do dia só com vencidos, mais atrasados primeiro');
+  else bad('SRS fila do dia', due.join(',') + ' ' + JSON.stringify(sum));
+  // produção escrita: contrações e variações legítimas aceitas
+  const aceita = [
+    ["I didn't go yesterday.", 'I did not go yesterday.'],
+    ['Yesterday I did not go', 'I did not go yesterday.'],
+    ["I'm at home now", 'I am at home now.'],
+    ['I cannot swim.', 'I can not swim.'],
+    ["She has lived here since 2020", 'She has lived here since 2020.'],
+  ].every(([a, b]) => st.checkProduction(a, b).correct);
+  if (aceita) ok('produção escrita aceita contrações e variação legítima');
+  else bad('produção escrita rejeitou variação legítima');
+  // produção escrita: erro real rejeitado, com tipo de dica certo
+  const casos = [
+    ['I did not went yesterday', 'I did not go yesterday.', 'word'],
+    ['I seen that movie', 'I have seen that movie.', 'missing'],
+    ['She work at a hospital', 'She works at a hospital.', 'word'],
+    ['She works hospital at a', 'She works at a hospital.', 'order'],
+    ['I have seen that moive', 'I have seen that movie.', 'spelling'],
+    ['I have seen that big movie', 'I have seen that movie.', 'extra'],
+  ];
+  const errados = casos.filter(([a, b, kind]) => {
+    const r = st.checkProduction(a, b);
+    return r.correct || r.kind !== kind || !r.hint;
+  });
+  if (!errados.length) ok('produção escrita rejeita erro real e classifica a dica (grafia/estrutura/palavra)');
+  else bad('produção escrita classificação', errados.map(c => c[0]).join(' | '));
+  // oral: transcrição do navegador comparada com a frase-alvo
+  if (st.spokenMatch('I have seen that movie', 'I have seen that movie.').correct &&
+      st.spokenMatch("I didn't go yesterday", 'I did not go yesterday.').correct &&
+      !st.spokenMatch('I seen movie', 'I have seen that movie.').correct)
+    ok('produção oral aceita frase certa (com contração) e rejeita frase errada');
+  else bad('produção oral spokenMatch');
+  // reportar: texto completo, sem número embutido
+  const txt = st.reportText({ label: 'Presente perfeito', prompt: 'I have ___ that movie.', full: 'I have seen that movie.', answer: 'seen', pt: 'Já vi esse filme.' });
+  const quizSrc2 = fs.readFileSync(path.join(ROOT, 'assets/js/quiz.js'), 'utf8');
+  if (/Presente perfeito/.test(txt) && /seen/.test(txt) &&
+      /api\.whatsapp\.com\/send\?text=/.test(quizSrc2) && !/wa\.me\/\d|phone=\d/.test(quizSrc2) &&
+      /navigator\.share/.test(quizSrc2))
+    ok('reportar erro: compartilhar/WhatsApp/copiar, sem número fixo nem envio automático');
+  else bad('reportar erro sem servidor');
+  // estrutura: escada com escrever/falar, voz só onde existe, SRS só em v41
+  const speechSrc = fs.readFileSync(path.join(ROOT, 'assets/js/speech.js'), 'utf8');
+  const storeSrc = fs.readFileSync(path.join(ROOT, 'assets/js/store.js'), 'utf8');
+  if (/sk>=4&&producible\(q\)\)return'write'/.test(quizSrc2) &&
+      /sk>=5&&canSpeak&&producible\(q\)\)return'speak'/.test(quizSrc2) &&
+      /canRecognize/.test(speechSrc) && /webkitSpeechRecognition/.test(speechSrc))
+    ok('escada chega a escrever e falar; voz só onde o navegador suporta');
+  else bad('escada produção/voz');
+  if (/verb-lab-v41-srs|set\(P,'srs'/.test(storeSrc) && !/set\('verb-lab-v3[56]-','srs'/.test(storeSrc))
+    ok('SRS persiste só na chave v41 nova (rollback sem perda de progresso)');
+  else bad('SRS persistência');
+  if (/verb-lab-v41-v9/.test(sw) && /study\.js\?v=9/.test(sw) && /\?v=9/.test(html) && !/\?v=8/.test(html + sw))
+    ok('assets em ?v=9 e study.js no cache do service worker');
+  else bad('versão de assets/cache');
+  // toda lição tem frases produzíveis suficientes reaproveitando conteúdo
+  const producivel = (full, pt) => {
+    const w = String(full || '').replace(/[.,!?;:"]/g, '').split(/\s+/).filter(Boolean);
+    return w.length >= 3 && w.length <= 9 && String(pt || '').trim() && !/[A-Z]:|\/|\(/.test(full);
+  };
+  const fracas = Object.entries(lessons).filter(([, l]) => {
+    const seen = new Set();
+    [...(l.reviewQuiz || []), ...(l.guidedPractice || [])].forEach(q => { if (producivel(q.full, q.pt)) seen.add(q.full); });
+    (l.examples || []).forEach(e => { if (producivel(e.en, e.pt)) seen.add(e.en); });
+    return seen.size < 5;
+  }).map(([id]) => id);
+  if (!fracas.length) ok('toda lição tem 5+ frases para escrever/falar do conteúdo existente');
+  else bad('lição sem frases produzíveis', fracas.join(', '));
 }
 
 /* ---------- summary ---------- */

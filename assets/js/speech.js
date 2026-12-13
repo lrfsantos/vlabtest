@@ -1,4 +1,4 @@
-import {esc,toast} from './utils.js?v=8';import {pronFor,D} from './data.js?v=8';
+import {esc,toast} from './utils.js?v=9';import {pronFor,D} from './data.js?v=9';
 let voice=null,local=[];
 function init(){try{const vs=speechSynthesis.getVoices();local=vs.filter(v=>v.localService&&v.lang?.toLowerCase().startsWith('en'));
  voice=vs.find(v=>v.lang?.toLowerCase().replace('_','-')==='en-us'&&v.localService)||vs.find(v=>v.lang?.toLowerCase().startsWith('en'))||null}catch{}}
@@ -75,4 +75,24 @@ export function sentencePron(text){
  const total=words.length+tokens.filter(t=>/^\d+$/.test(t)).length;
  if(known/total<0.85)return'';
  return `<div class="pron pron-sentence" aria-label="Pronúncia aproximada da frase">${esc(out)}</div>`;
+}
+/* Produção oral sem custo: reconhecimento de voz embutido do navegador.
+   O Verb Lab não grava, não envia e não guarda a voz; quem reconhece é o
+   navegador (em alguns, o serviço de voz do próprio navegador). Onde não
+   existe (Firefox, alguns iPhones), canRecognize()=false e o botão nem aparece. */
+export const canRecognize=()=>typeof window!=='undefined'&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+export function recognizeOnce({onResult,onError,onEnd}={}){
+ if(!canRecognize()){onError&&onError('unsupported');return null}
+ try{
+  const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const rec=new Rec();rec.lang='en-US';rec.interimResults=false;rec.maxAlternatives=3;
+  let done=false;
+  rec.onresult=e=>{
+   const alts=[...e.results[0]].map(a=>a.transcript).filter(Boolean);
+   done=true;onResult&&onResult(alts);
+  };
+  rec.onerror=e=>{if(!done){done=true;onError&&onError(e.error||'error')}};
+  rec.onend=()=>{onEnd&&onEnd()};
+  rec.start();return rec;
+ }catch{onError&&onError('error');return null}
 }

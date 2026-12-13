@@ -1,4 +1,5 @@
-import {dayStr} from './utils.js?v=8';
+import {dayStr} from './utils.js?v=9';
+import {scheduleSrs} from './study.js?v=9';
 /* Compatibilidade máxima: lê v35/v36 (live v39) e v40, grava em v41
    E espelha o progresso principal de volta em v36/v40, para rollback sem perda. */
 export const P='verb-lab-v41-';
@@ -21,11 +22,22 @@ export const S={
  noConfetti:first('no-confetti')==='1', guide:first('guide'),
  transparency:get(P,'transparency')||'auto',
  daily:parse(get(P,'daily'),null), practicedDays:parse(get(P,'practiced-days'),[]),
+ srs:parse(get(P,'srs'),{}),
 };
 export const today=dayStr(), yesterday=dayStr(-1);
 if(S.last&&S.last!==today&&S.last!==yesterday)S.streak=0;
 if(!S.done||S.done.date!==today)S.done={date:today,scores:{}};
 export const DAILY_GOAL=20;
+/* SRS só em chave v41 nova (verb-lab-v41-srs): rollback para v36/v40 não
+   perde XP/erros, só a fila de revisão. Erros antigos entram vencendo hoje. */
+if(!S.srs||typeof S.srs!=='object'||Array.isArray(S.srs))S.srs={};
+for(const [id,n] of Object.entries(S.wrong))
+ if(n>0&&!S.srs[id])S.srs[id]={stage:0,due:today,last:'',lapses:n,reps:0};
+export function recordSrs(id,outcome){
+ const key=String(id||'').replace(/-typed$/,'');
+ if(!key)return;
+ S.srs[key]=scheduleSrs(S.srs[key],outcome,today);
+}
 if(!S.daily||S.daily.date!==today)S.daily={date:today,xp:0,goal:DAILY_GOAL,celebrated:false};
 if(!Array.isArray(S.practicedDays))S.practicedDays=[];
 if(S.last&&!S.practicedDays.includes(S.last))S.practicedDays.push(S.last);
@@ -34,6 +46,7 @@ export function save(){
  for(const [k,v] of Object.entries(core)){set(P,k,v);set('verb-lab-v36-',k,v);set('verb-lab-v40-',k,v)}
  set(P,'lessons-done',JSON.stringify(S.lessonsDone));
  set(P,'daily',JSON.stringify(S.daily));set(P,'practiced-days',JSON.stringify(S.practicedDays.slice(-60)));
+ set(P,'srs',JSON.stringify(S.srs));
  if(S.form)set(P,'form',S.form); set(P,'tab',S.tab);
  if(S.tabs){set(P,'tabs',JSON.stringify(S.tabs));set('verb-lab-v36-','tabs',JSON.stringify(S.tabs))}
  set(P,'keep',S.keep?'1':'0');set('verb-lab-v36-','keep',S.keep?'1':'0');

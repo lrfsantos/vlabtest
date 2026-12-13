@@ -1,7 +1,7 @@
-var CACHE='verb-lab-v41-v8';
+var CACHE='verb-lab-v41-v9';
 var ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png',
- './assets/css/tokens.css?v=8','./assets/css/base.css?v=8','./assets/css/components.css?v=8','./assets/css/views.css?v=8',
- './assets/js/app.js?v=8','./assets/js/views.js?v=8','./assets/js/quiz.js?v=8','./assets/js/data.js?v=8','./assets/js/store.js?v=8','./assets/js/speech.js?v=8','./assets/js/utils.js?v=8',
+ './assets/css/tokens.css?v=9','./assets/css/base.css?v=9','./assets/css/components.css?v=9','./assets/css/views.css?v=9',
+ './assets/js/app.js?v=9','./assets/js/views.js?v=9','./assets/js/quiz.js?v=9','./assets/js/data.js?v=9','./assets/js/store.js?v=9','./assets/js/speech.js?v=9','./assets/js/utils.js?v=9','./assets/js/study.js?v=9',
  './data/curriculum.json','./data/verbs.json','./data/prep.json','./data/pronunciation.json','./data/br-tips.json',
  './data/collocations.json','./data/micro-keep.json','./data/stative.json','./data/alt-forms.json'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS)}).then(function(){return self.skipWaiting()}))});

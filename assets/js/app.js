@@ -1,9 +1,9 @@
-import {$,esc,toast,announce} from './utils.js?v=8';
-import {D,loadData,loadAllLessons} from './data.js?v=8';
-import {S,save,setPref,levelName} from './store.js?v=8';
-import {speak} from './speech.js?v=8';
-import * as V from './views.js?v=8';
-import * as Q from './quiz.js?v=8';
+import {$,esc,toast,announce} from './utils.js?v=9';
+import {D,loadData,loadAllLessons} from './data.js?v=9';
+import {S,save,setPref,levelName} from './store.js?v=9';
+import {speak} from './speech.js?v=9';
+import * as V from './views.js?v=9';
+import * as Q from './quiz.js?v=9';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
 let verbQ='',verbCat='Todos',lessonQ='',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';
@@ -71,6 +71,13 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  else if(a==='quiz-lesson')Q.startQuiz(await Q.lessonQuiz(el.dataset.id),{mode:'lesson',form:el.dataset.id,reviewMode:!!S.done.scores[el.dataset.id],done:route});
  else if(a==='quiz-guided')Q.startQuiz(await Q.lessonQuiz(el.dataset.id,'guided'),{mode:'guided',form:el.dataset.id,done:route});
  else if(a==='quiz-missed')Q.startQuiz(await Q.missedQuiz(),{mode:'missed',done:route});
+ else if(a==='quiz-future')Q.startQuiz(await Q.missedQuiz('future'),{mode:'future',done:route});
+ else if(a==='quiz-write')Q.startQuiz(await Q.productionQuiz(el.dataset.id),{mode:'write',form:el.dataset.id,format:'write',done:route});
+ else if(a==='quiz-speak')Q.startQuiz(await Q.productionQuiz(el.dataset.id),{mode:'speak',form:el.dataset.id,format:'speak',done:route});
+ else if(a==='speak-answer')Q.speakAnswer();
+ else if(a==='speak-write')Q.speakWrite();
+ else if(a==='report-share')Q.reportShare();
+ else if(a==='report-copy')Q.reportCopy();
  else if(a==='quiz-daily'){const tab=el.dataset.tab;Q.startQuiz(Q.verbQuestions(V.dailyRound(tab),tab),{mode:'daily',form:tab,reviewMode:!!S.done.scores[tab],done:route})}
  else if(a==='new-round'){V.newRound(el.dataset.tab);location.hash='#/dia/'+el.dataset.tab+'/0';route();toast('Novos verbos!')}
  else if(a==='answer')Q.answer(parseInt(el.dataset.i,10));

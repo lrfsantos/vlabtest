@@ -1,18 +1,19 @@
-import {esc,shuffle} from './utils.js?v=8';
-import {D,allForms,loadLesson,pronFor} from './data.js?v=8';
-import {S,levelName,xpLevel,today,last7Days} from './store.js?v=8';
-import {speaker,pronCue,sentencePron} from './speech.js?v=8';
+import {esc,shuffle} from './utils.js?v=9';
+import {D,allForms,loadLesson,pronFor} from './data.js?v=9';
+import {S,levelName,xpLevel,today,last7Days} from './store.js?v=9';
+import {speaker,pronCue,sentencePron,canRecognize} from './speech.js?v=9';
+import {srsSummary} from './study.js?v=9';
 export const lessonDone=id=>!!(S.lessonsDone[id]||S.done.scores[id]||S.seen[today+'_'+id+'_seen']);
 export function header(){document.getElementById('xpPill').textContent=S.xp+' XP';
  document.getElementById('streakPill').textContent='Sequência '+S.streak+(S.streak===1?' dia':' dias');
  document.getElementById('levelPill').textContent=levelName()+' • Nv '+xpLevel();
- const n=Object.values(S.wrong).filter(v=>v>0).length,b=document.getElementById('wrongBadge');
+ const n=srsSummary(S.srs,today).due,b=document.getElementById('wrongBadge');
  b.hidden=!n;b.textContent=n}
 const PT={'present-simple':'Presente simples','present-continuous':'Presente contínuo','present-perfect':'Presente perfeito','present-perfect-continuous':'Presente perfeito contínuo','past-simple':'Passado simples','past-continuous':'Passado contínuo','past-perfect':'Passado perfeito','past-perfect-continuous':'Passado perfeito contínuo','future-simple':'Futuro com will','future-continuous':'Futuro contínuo','future-perfect':'Futuro perfeito','future-perfect-continuous':'Futuro perfeito contínuo','going-to':'Futuro com going to','present-for-future':'Presente com valor de futuro','modals':'Verbos modais','conditionals':'Condicionais','passive':'Voz passiva','verb-patterns':'Padrões com verbos','phrasal-verbs':'Phrasal verbs'};
 export const formPt=f=>PT[f.id]||f.name;
 function nextLesson(){if(!S.xp&&!allForms().some(f=>lessonDone(f.id)))return allForms()[0];return allForms().find(f=>f.id===S.form&&!lessonDone(f.id))||allForms().find(f=>!lessonDone(f.id))||allForms()[0]}
 export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDone(f.id)).length,total=allForms().length;
- const wrongN=Object.values(S.wrong).filter(v=>v>0).length,first=!S.xp&&!done;
+ const dueN=srsSummary(S.srs,today).due,first=!S.xp&&!done;
  return `<section class="card hero"><span class="tag">${first?'Comece aqui':esc(levelName())}</span>
  <h1>${esc(formPt(nxt))}</h1><p class="muted" lang="en">${esc(nxt.name)}</p>
  <div class="actions"><a class="btn-primary" href="#/licao/${nxt.id}">▶ ${first?'Começar a primeira lição':'Continuar esta lição'}</a></div>
@@ -26,7 +27,7 @@ export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDo
  <div class="grid" style="margin-top:1rem">
   <a class="lesson-row" href="#/dia/pres"><span><strong>Verbos de hoje</strong><small>3 verbos para estudar e praticar</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>
   <button class="lesson-row" data-action="keep" style="text-align:left"><span><strong>Revisão rápida</strong><small>Perguntas do seu nível, cerca de 5 minutos</small></span><span aria-hidden="true" style="margin-left:auto">›</span></button>
-  ${wrongN?`<a class="lesson-row" href="#/erros"><span><strong>Revisar erros</strong><small>${wrongN} item(ns) para revisar</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>`:''}
+  ${dueN?`<a class="lesson-row" href="#/erros"><span><strong>Revisão de hoje</strong><small>${dueN} item(ns) vencendo hoje</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>`:''}
   <a class="lesson-row" href="#/licoes"><span><strong>Todas as lições</strong><small>Presente, passado, futuro e construções</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>
  </div>`}
 function groupHtml(g,forms=g.forms){const done=g.forms.filter(f=>lessonDone(f.id)).length;
@@ -49,7 +50,9 @@ export async function lessonPage(id){const l=await loadLesson(id);S.form=id;
  <span class="tag">${esc(l.namePt)}</span><h1 lang="en">${esc(l.name)}</h1><p>${esc(l.summaryPt)}</p>
  ${l.aux?`<p>Forma-chave: <strong lang="en">${esc(l.aux)}</strong></p>`:''}
  <div class="actions"><button class="btn-primary" data-action="quiz-lesson" data-id="${l.id}">Praticar esta lição</button>
- <button class="btn-soft" data-action="quiz-guided" data-id="${l.id}">Prática guiada</button></div></section>
+ <button class="btn-soft" data-action="quiz-guided" data-id="${l.id}">Prática guiada</button></div>
+ <div class="actions"><button class="btn-soft" data-action="quiz-write" data-id="${l.id}">✎ Escrever frases</button>
+ ${canRecognize()?`<button class="btn-soft" data-action="quiz-speak" data-id="${l.id}">🎙 Falar frases</button>`:''}</div></section>
  <div class="lesson-cols"><div>
  ${acc('Quando usar',true,(l.meaningUses||[]).map(u=>`<p><strong>${esc(u.pt)}</strong></p>${ex(u.en,u.enPt)}`).join(''))}
  ${acc('Como montar as frases',true,rows(l.formation))}
@@ -109,10 +112,15 @@ export function dailyPage(tab='pres',idx=0){const round=dailyRound(tab),v=round[
  ${idx<2?`<a class="btn-primary" href="#/dia/${tab}/${idx+1}">Próximo verbo →</a>`:`<button class="btn-primary" data-action="quiz-daily" data-tab="${tab}">Praticar estes verbos</button>`}</div>
  <div class="actions"><button class="btn-soft" data-action="new-round" data-tab="${tab}">↻ Novos verbos</button>
  <button class="btn-soft" data-action="quiz-daily" data-tab="${tab}">Praticar agora</button></div></section>`}
-export function errorsPage(){const n=Object.values(S.wrong).filter(v=>v>0).length;
- return `<h1>Revisar erros</h1><section class="card hero"><h2>${n?n+' item(ns) para revisar':'Nenhum erro guardado'}</h2>
- <p>${n?'Pratique só o que você errou. Ao acertar, o item sai da lista.':'Quando errar uma pergunta, ela aparece aqui para você treinar de novo.'}</p>
- ${n?'<div class="actions"><button class="btn-primary" data-action="quiz-missed">Revisar agora</button></div>':''}
+export function errorsPage(){const sum=srsSummary(S.srs,today);
+ const fmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'}):'';
+ const title=sum.due?sum.due+' item(ns) para revisar hoje':sum.total?'Nada vencendo hoje':'Nenhuma revisão guardada ainda';
+ const body=sum.due?'São os itens que você errou ou praticou e que voltaram na hora certa. Acertando, eles demoram mais para voltar (1, 3, 7, até 21 dias). Errando, voltam hoje mesmo.'
+  :sum.total?'Próxima revisão: '+fmt(sum.nextDue)+'. Você pode praticar antes, se quiser.'
+  :'Quando você praticar, os itens entram na revisão espaçada e voltam depois de 1, 3, 7 e 21 dias.';
+ return `<h1>Revisar</h1><section class="card hero"><h2>${title}</h2><p>${body}</p>
+ ${sum.due?'<div class="actions"><button class="btn-primary" data-action="quiz-missed">Revisar agora</button></div>':''}
+ ${sum.future?'<div class="actions"><button class="btn-soft" data-action="quiz-future">Praticar os próximos ('+sum.future+')</button></div>':''}
  <div class="actions"><button class="btn-soft" data-action="keep">Revisão rápida • 5 min</button></div></section>`}
 export function chartPage(){const rows=D.verbs.filter(v=>v.irr).map(v=>`<tr><td lang="en"><strong>${esc(v.base)}</strong></td><td lang="en">${esc(v.pastFull||v.past)}</td><td lang="en">${esc(v.part)}</td><td>${esc(v.pt)}</td></tr>`).join('');
  return `<h1>Tabela de irregulares</h1><p class="muted">${D.verbs.filter(v=>v.irr).length} verbos irregulares.</p>
@@ -124,12 +132,14 @@ export function helpPage(){return `<h1>Ajuda e guia</h1><section class="card">
  <li><strong>Início:</strong> toque em “Continuar” para seguir a trilha.</li>
  <li><strong>Estude:</strong> leia os usos e ouça os exemplos com o botão “Ouvir”.</li>
  <li><strong>Pratique:</strong> responda às perguntas. Você tem uma segunda chance em cada pergunta.</li>
- <li><strong>Revise:</strong> seus erros ficam guardados na aba “Revisar”.</li></ol>
+ <li><strong>Revise:</strong> o que você erra ou pratica volta na aba “Revisar” depois de 1, 3, 7 e 21 dias, até fixar.</li>
+ <li><strong>Produza:</strong> em cada lição, “Escrever frases” pede a frase inteira a partir do português. Onde o navegador reconhece voz, “Falar frases” ouve você falar.</li></ol>
  <p>XP são pontos por acertar. Sequência são os dias seguidos praticando. Tudo fica salvo só neste aparelho.</p>
  <p>A pronúncia escrita é aproximada, para ler como português. A parte em MAIÚSCULAS é a sílaba forte. Não acrescente “i” no final das palavras.</p></section>
  <section class="card" style="margin-top:1rem"><h2>Perguntas frequentes</h2>
  ${[['Preciso de internet?','Depois do primeiro acesso, o app fica salvo no aparelho e funciona offline.'],
-    ['Perdi meu progresso?','O progresso fica no navegador deste aparelho. Não limpe os dados do site.'],
+    ['Perdi meu progresso?','O progresso fica no navegador deste aparelho e não passa para outro aparelho. Não limpe os dados do site.'],
+    ['O app grava minha voz?','Não. Quem reconhece a voz é o navegador; o Verb Lab não grava nem guarda áudio.'],
     ['O texto está pequeno.','Use os botões A− e A+ no topo, ou em Opções.'],
     ['Sou professor. Posso mandar um link com áreas escolhidas?','Sim: em Opções, monte o link da turma e copie.']]
    .map(([q,a])=>`<details class="acc"><summary>${q}<span aria-hidden="true">⌄</span></summary><div class="acc-body"><p>${a}</p></div></details>`).join('')}

@@ -271,3 +271,82 @@ mostrar a frase" como alternativa acessível).
   têm dica/entrada separada (read_past), as demais ficam na pronúncia mais comum.
 - Ligação entre palavras e redução forte da fala rápida são simplificadas de
   propósito: a linha ensina palavra por palavra, sem ensinar errado.
+
+## Rodada SRS + produção (?v=9) — tudo grátis e estático
+
+Regra da rodada: só o que roda em site estático no GitHub Pages, sem servidor,
+sem conta, sem loja de aplicativo e sem custo. Nada de escola/monitoramento.
+
+### Revisão espaçada (SRS)
+- Lógica pura em `assets/js/study.js` (sem DOM/rede, testável em Node).
+- Intervalos: erro volta **hoje** (estágio 0); acertos sobem **1 → 3 → 7 → 21 dias**
+  e ficam em 21. Acerto na 2ª chance mantém o estágio e volta amanhã.
+- Todo item praticado (lição, guiada, revisão rápida, verbos, produção) entra na
+  fila ao responder; registro uma vez por pergunta, no resultado final.
+- Persistência só na chave nova `verb-lab-v41-srs`. Progresso antigo e o
+  espelhamento v36/v40 para rollback não mudam; erros antigos (`wrong`) são
+  semeados na fila vencendo hoje na primeira abertura.
+- Home enxuta: linha "Revisão de hoje: N item(ns) vencendo hoje" só aparece se
+  houver vencidos; selo da aba Revisar conta só os vencidos.
+- Aba Revisar = fila do dia (vencidos, mais atrasados primeiro, até 10 por
+  sessão), com data da próxima revisão e botão para praticar os próximos antes
+  do vencimento, sem complicar a tela.
+
+### Produção escrita
+- Novo degrau da escada adaptativa, acima de ouvir-e-digitar:
+  escolha → digitar → montar → ouvir → **escrever** → falar.
+  Básico acertando seguido chega a escrever na 5ª pergunta do quiz de 6.
+- Comando em português ("Escreva em inglês: …"), reaproveitando frases das
+  perguntas e exemplos existentes (toda lição tem 5+ frases produzíveis;
+  diálogo/alternativa/frase longa ficam de fora).
+- Correção no aparelho (`checkProduction`): aceita contrações
+  (didn't = did not, I'm = I am, cannot = can not) e advérbio de tempo no
+  começo ou no fim; rejeita erro real com dica em português por tipo —
+  grafia, ordem, palavra faltando (auxiliar/artigo), palavra sobrando,
+  forma do verbo trocada.
+- Acesso direto também na lição: botão **✎ Escrever frases** (5 frases),
+  para não depender de acertar tudo na escada. Não marca a lição como
+  concluída nem sobrescreve a nota do quiz da lição.
+
+### Produção oral (sem custo, onde o navegador suporta)
+- Degrau acima de escrever e botão **🎙 Falar frases** na lição, usando
+  `SpeechRecognition`/`webkitSpeechRecognition` embutido do navegador.
+- Onde não existe (Firefox, alguns iPhones), o botão não aparece e a escada
+  para em escrever — nenhuma tela quebra, nada para instalar.
+- Comparação tolerante com a frase-alvo (contrações aceitas, limiar de
+  similaridade), retorno simples em português, 2ª chance com Ouvir/Devagar,
+  e alternativa "Não posso falar: escrever" sempre visível. Erro de
+  microfone/sem fala abre a escrita com explicação funcional.
+- Privacidade na interface, em uma linha: o reconhecimento é do navegador;
+  o Verb Lab não grava nem guarda a voz.
+
+### Reportar erro sem servidor
+- Botão no feedback abre painel com **Compartilhar** (Web Share API, quando
+  existe), **Enviar pelo WhatsApp** (mensagem pronta, aluno escolhe o contato;
+  nenhum número embutido) e **Copiar texto**. Nada é enviado automaticamente.
+
+### Fora do escopo por exigir servidor/custo
+- Conta, sincronização entre aparelhos, painel/monitoramento de alunos,
+  envio direto do reporte ao professor e avaliação de pronúncia por IA:
+  **não implementados** — exigiriam backend, guardar dados de alunos e/ou
+  custo. Progresso continua só no aparelho (dito na Ajuda).
+
+### Testes
+- `node tests/content-validation.js`: **PASS 63, FAIL 0** (12 validações novas:
+  intervalos e vencimento do SRS, fila do dia, correção escrita aceitando
+  contrações/variação e rejeitando erro real por tipo de dica, oral,
+  reportar sem número fixo, escada/voz condicionada, SRS só em v41, ?v=9,
+  frases produzíveis por lição).
+- `node --check` em todos os JS + sw.js: OK. Servidor local: HTTP 200 em
+  index, JS/CSS ?v=9, study.js, manifest, sw.js e JSON.
+
+### Limitações honestas
+- Reconhecimento de voz varia por navegador/aparelho e, em alguns
+  navegadores, o serviço de voz do próprio navegador processa o áudio
+  online — sem custo para o site/aluno, mas não é offline nem mede
+  pronúncia fina; ele confere se a frase falada é a frase-alvo.
+- Sem sincronização: trocar de aparelho ou limpar os dados do site perde
+  progresso e fila de revisão.
+- A correção escrita é por comparação com a frase-alvo: frase correta mas
+  muito diferente da esperada pode ser marcada errada (a dica e a 2ª chance
+  reduzem o atrito; variações comuns já são aceitas).
