@@ -12,8 +12,7 @@ function nextLesson(){return allForms().find(f=>f.id===S.form&&!lessonDone(f.id)
 export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDone(f.id)).length,total=allForms().length;
  const wrongN=Object.values(S.wrong).filter(v=>v>0).length;
  return `<section class="card hero"><span class="tag">${esc(levelName())}</span>
- <h1>Olá! Vamos praticar inglês?</h1>
- <p>Um passo de cada vez. Continue de onde parou ou escolha uma prática rápida.</p>
+ <h1 lang="en">${esc(nxt.name)}</h1>
  <div class="actions"><a class="btn-primary" href="#/licao/${nxt.id}">▶ Continuar: ${esc(nxt.name)}</a>
  <button class="btn-soft" data-action="keep">Keep Your English • 5 min</button></div></section>
  <div class="stat-grid">
@@ -21,16 +20,16 @@ export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDo
   <div class="card stat"><b>${S.streak}</b>dias de sequência</div>
   <div class="card stat"><b>${done}/${total}</b>lições concluídas</div>
   <div class="card stat"><b>${wrongN}</b>itens para revisar</div></div>
- <h2>Práticas rápidas</h2><div class="grid grid2">
-  <section class="card"><h3>Verbos de hoje</h3><p class="muted">Três verbos por vez: presente, passado, particípio ou combinações.</p>
+ <div class="grid grid2" style="margin-top:1rem">
+  <section class="card"><h3>Verbos de hoje</h3><p class="muted">Presente, passado, particípio ou combinações.</p>
    <div class="actions"><a class="btn-primary" href="#/dia/pres">Começar</a></div></section>
-  <section class="card"><h3>Revisar erros</h3><p class="muted">${wrongN?'Você tem '+wrongN+' item(ns) esperando revisão.':'Nenhum erro guardado. Bom trabalho!'}</p>
+  <section class="card"><h3>Revisar erros</h3><p class="muted">${wrongN?'Você tem '+wrongN+' item(ns) esperando revisão.':'Nenhum erro guardado.'}</p>
    <div class="actions"><a class="btn-soft" href="#/erros">Revisar agora</a></div></section>
   <section class="card"><h3>Explorar verbos</h3><p class="muted">${D.verbs.length} verbos com formas, pronúncia e exemplos.</p>
    <div class="actions"><a class="btn-soft" href="#/verbos">Explorar</a><a class="btn-soft" href="#/tabela">Tabela de irregulares</a></div></section>
-  <section class="card"><h3>Precisa de ajuda?</h3><p class="muted">Guia simples, perguntas frequentes e tamanho do texto.</p>
+  <section class="card"><h3>Ajuda</h3>
    <div class="actions"><a class="btn-soft" href="#/ajuda">Ajuda e guia</a></div></section></div>
- <h2>Sua trilha</h2>${D.curriculum.groups.map(groupHtml).join('')}`}
+ <h2>Lições</h2>${D.curriculum.groups.map(groupHtml).join('')}`}
 function groupHtml(g){const done=g.forms.filter(f=>lessonDone(f.id)).length;
  return `<section aria-labelledby="g-${g.id}"><div class="group-head"><div><h3 id="g-${g.id}">${esc(g.name)}</h3>
  <p class="muted">${esc(g.desc)}</p></div><span class="tag">${done} de ${g.forms.length} concluídas</span></div>
@@ -38,7 +37,7 @@ function groupHtml(g){const done=g.forms.filter(f=>lessonDone(f.id)).length;
  <div class="grid" style="margin-top:1rem">${g.forms.map((f,i)=>`<a class="lesson-row ${lessonDone(f.id)?'done':''}" href="#/licao/${f.id}">
   <span class="num" aria-hidden="true">${lessonDone(f.id)?'✓':i+1}</span><span><strong>${esc(f.name)}</strong>
   <small>${lessonDone(f.id)?'Concluída — toque para revisar':'Toque para estudar e praticar'}</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>`).join('')}</div></section>`}
-export const lessonsPage=()=>`<h1>Lições</h1><p class="muted">A trilha completa de verbos e tempos verbais. Novas trilhas poderão entrar aqui no futuro.</p>${D.curriculum.groups.map(groupHtml).join('')}`;
+export const lessonsPage=()=>`<h1>Lições</h1>${D.curriculum.groups.map(groupHtml).join('')}`;
 const ex=(en,pt)=>`<div class="example"><div class="en" lang="en">${esc(en)}</div><div class="muted">${esc(pt||'')}</div><div class="actions">${speaker(en)}</div></div>`;
 const acc=(title,open,body)=>body?`<details class="acc" ${open?'open':''}><summary>${esc(title)}<span aria-hidden="true">⌄</span></summary><div class="acc-body">${body}</div></details>`:'';
 export async function lessonPage(id){const l=await loadLesson(id);S.form=id;
@@ -108,7 +107,7 @@ export function dailyPage(tab='pres',idx=0){const round=dailyRound(tab),v=round[
  <div class="actions"><button class="btn-soft" data-action="new-round" data-tab="${tab}">↻ Novos verbos</button>
  <button class="btn-soft" data-action="quiz-daily" data-tab="${tab}">Praticar agora</button></div></section>`}
 export function errorsPage(){const n=Object.values(S.wrong).filter(v=>v>0).length;
- return `<h1>Revisar erros</h1><section class="card hero"><h2>${n?n+' item(ns) para revisar':'Nenhum erro guardado 🎉'}</h2>
+ return `<h1>Revisar erros</h1><section class="card hero"><h2>${n?n+' item(ns) para revisar':'Nenhum erro guardado'}</h2>
  <p>${n?'Pratique só o que você errou. Ao acertar, o item sai da lista.':'Quando errar uma pergunta, ela aparece aqui para você treinar de novo.'}</p>
  ${n?'<div class="actions"><button class="btn-primary" data-action="quiz-missed">Revisar agora</button></div>':''}
  <div class="actions"><button class="btn-soft" data-action="keep">Keep Your English • 5 min</button></div></section>`}
@@ -121,7 +120,7 @@ export function helpPage(){return `<h1>Ajuda e guia</h1><section class="card">
  <h2>Como usar, em 4 passos</h2><ol>
  <li><strong>Início:</strong> toque em “Continuar” para seguir a trilha.</li>
  <li><strong>Estude:</strong> leia os usos e ouça os exemplos com o botão “Ouvir”.</li>
- <li><strong>Pratique:</strong> responda às perguntas. Errar faz parte — você tem uma segunda chance.</li>
+ <li><strong>Pratique:</strong> responda às perguntas. Você tem uma segunda chance em cada pergunta.</li>
  <li><strong>Revise:</strong> seus erros ficam guardados na aba “Revisar”.</li></ol>
  <p>XP são pontos por acertar. Sequência são os dias seguidos praticando. Tudo fica salvo só neste aparelho.</p>
  <p>A pronúncia escrita é aproximada, para ler como português. A parte em MAIÚSCULAS é a sílaba forte. Não acrescente “i” no final das palavras.</p></section>
@@ -134,7 +133,7 @@ export function helpPage(){return `<h1>Ajuda e guia</h1><section class="card">
  </section>`}
 export function welcomeSheet(){const modes=[['basic','Começando','Presente e passado','She goes • I went'],
  ['intermediate','Construindo','Formas e combinações','has gone • get up'],['advanced','Avançado','Uso natural e manutenção',"I've already • get up"]];
- return `<h2 id="sheetTitle">Como você quer praticar?</h2><p class="muted">Escolha seu momento. Você pode mudar depois em Opções.</p>
+ return `<h2 id="sheetTitle">Como você quer praticar?</h2><p class="muted">Você pode mudar depois em Opções.</p>
  <div class="grid">${modes.map(([id,n,s,ex])=>`<button class="card verb-card" data-action="welcome-level" data-level="${id}">
  <strong style="font-size:1.4rem">${n}</strong><br>${s}<br><span class="muted" lang="en">${ex}</span></button>`).join('')}</div>
  <p><a href="#/licoes" data-action="close-sheet-link">Prefiro escolher uma lição</a></p>`}

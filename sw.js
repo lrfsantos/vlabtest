@@ -1,4 +1,4 @@
-var CACHE='verb-lab-v41-v2';
+var CACHE='verb-lab-v41-v3';
 var ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png',
  './assets/css/tokens.css','./assets/css/base.css','./assets/css/components.css','./assets/css/views.css',
  './assets/js/app.js','./assets/js/views.js','./assets/js/quiz.js','./assets/js/data.js','./assets/js/store.js','./assets/js/speech.js','./assets/js/utils.js',
