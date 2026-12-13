@@ -488,3 +488,92 @@ pura do mapa mora em `assets/js/study.js` (testável em Node, sem DOM/rede).
   prática escolhido pelo aluno para a dificuldade das perguntas; o nível do
   mapa é o da trilha de lições. São coisas diferentes com nomes parecidos —
   se confundir em teste real, renomear um dos dois.
+
+## Redesign editorial (?v=12) — só ambiente de teste
+
+O usuário perguntou objetivamente se o programa tinha o "classic AI project
+look". Tinha: fundo azul-lavanda com gradiente, glassmorphism com blur,
+cards translúcidos para tudo, raio de 28px, sombras suaves grandes,
+pills/badges em excesso, emojis como ícones, azul genérico de SaaS e
+nenhuma identidade própria. A referência iOS tinha virado template de IA.
+Este redesign troca a pele e a hierarquia sem remover recurso nenhum.
+**Não publicado no live**; vai só para o vlabtest após revisão.
+
+### Conceito: caderno de laboratório editorial
+
+- **Paleta:** papel quente `#fbf8f1`, tinta quase-preta/azul-marinho
+  `#172033`, azul de tinta de caneta `#17365d` nos botões principais e
+  **vermelho de caneta de correção `#a62b1f`** como única cor de destaque —
+  é a cor da pronúncia, da marca, do foco e dos filetes de margem. Não é
+  azul SaaS, não é roxo, não tem gradiente azul-lavanda. Escuro vira papel
+  noturno `#12161d` com tinta creme e destaque âmbar/vermelho claro.
+  Contrastes calculados: tinta/papel 15,3:1; secundário 6,6:1;
+  vermelho/papel 6,6:1; branco/azul-tinta 12,2:1 (todos AA+).
+- **Tipografia (só sistema, offline, sem CDN):** serifada editorial
+  (Iowan/Palatino/Georgia) nos títulos, no inglês dos exemplos e nos
+  números de lição; sem-serifa do sistema no corpo e nos controles;
+  **mono do sistema na pronúncia e nos rótulos**, como anotação de
+  professor na margem. A pronúncia escrita deixou de ser nota de rodapé:
+  é o elemento visual principal, em vermelho, com margem de caderno.
+- **Estrutura em vez de card:** seções com filete forte no topo, listas
+  com divisórias (índice de livro), cabeçalhos de nível com filete duplo,
+  número da lição grande e vazado como abertura de capítulo, verbos como
+  verbetes de dicionário. Raio consistente de 6px/4px, sombra zero.
+- **Marca:** V de tinta sobre papel com o traço vermelho do acento da
+  sílaba forte (`icon.svg` e cabeçalho coerentes). Ícones próprios em SVG
+  inline `currentColor` (traço de caneta) em `assets/js/utils.js` e no
+  `index.html`; nenhum emoji/símbolo como ícone de interface.
+- **Papel pautado discreto** no fundo (linhas quase invisíveis), removido
+  em alto contraste/transparência reduzida.
+
+### O que foi removido do visual antigo
+
+Fundo azul-lavanda e gradientes decorativos; glassmorphism/`backdrop-filter`
+em topo, navegação e cards; cards translúcidos com sombra grande; raio de
+28px e botões/pills totalmente arredondados; badges/pills coloridos (viraram
+rótulos mono em caixa-alta com barra vermelha); emojis e símbolos
+(✎ 🎙 ▶ ⌂ ☰ ↻ ⚙) como ícones; azul SaaS `#0057d9` e foco roxo;
+topbar flutuante em cápsula e tabbar flutuante com blur (viraram cabeçalho
+com filete duplo e navegação sólida; no desktop, índice lateral editorial).
+
+### Tela a tela
+
+- **Home:** abertura de capítulo — número grande vazado da próxima lição,
+  título em serifada, nome em inglês em itálico editorial, meta e semana
+  como régua/anotações; atalhos como índice com divisórias. Continua enxuta,
+  estudar antes de praticar.
+- **Lição:** mesmo número de capítulo, seções de estudo como lista editorial
+  com divisórias (sem caixas), exemplos com margem vermelha, inglês grande
+  em serifada e pronúncia mono vermelha logo abaixo.
+- **Quiz:** folha de exercício sobre papel, pergunta em serifada grande,
+  opções como lista com divisórias, feedback com barra lateral de correção,
+  montar-frase com linha de base de caderno.
+- **Verbos:** verbetes de dicionário com divisórias; ficha com formas em
+  colunas com filete no topo e verbo grande em serifada.
+
+### Acessibilidade e testes
+
+Mantidos: contraste AA+, alvos grandes (botões 56px, navegação 64px),
+A−/A+, alto contraste, escuro/automático, transparência e movimento
+reduzidos, foco visível vermelho, responsivo celular/tablet/PC velho,
+home enxuta, estudar antes de praticar, mapa de níveis e todos os formatos
+de quiz. Assets em `?v=12`, cache `verb-lab-v41-v12`.
+`node tests/content-validation.js`: **PASS 83, FAIL 0** (6 validações novas
+travando o redesign: sem vidro/gradiente/sombra, paleta e fontes do sistema,
+pronúncia em destaque, ícones SVG sem emoji, marca, acessibilidade).
+`node --check` em todos os JS + sw.js: OK. Servidor local HTTP 200 em
+index, CSS/JS `?v=12`, `icon.svg`, manifest e sw.js.
+
+### Limitações honestas
+
+- Serifada e mono são stacks do sistema: o desenho exato muda por aparelho
+  (Georgia no Windows/Android, Palatino/Iowan no Apple). É o preço de zero
+  custo, offline e CSP fechada — e a hierarquia se mantém em todas.
+- O número vazado usa `-webkit-text-stroke`; onde não existe, cai para
+  vermelho suave sólido. É decorativo (`aria-hidden`).
+- Os PNGs de ícone (`icon-192/512.png`) continuam os antigos azuis: o
+  snapshot do GitHub não sobe binário. O `icon.svg` novo é o principal;
+  regenerar os PNGs a partir dele fica para quando houver rota de upload.
+- Não conferido em aparelho real nesta rodada (sem navegador local);
+  pauta do papel, número vazado e índice lateral precisam do olhar do
+  usuário no vlabtest antes de qualquer ida ao live.

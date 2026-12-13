@@ -1,8 +1,8 @@
-import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=11';
-import {D,loadLesson,loadAllLessons} from './data.js?v=11';
-import {S,save,today,yesterday,gainXp,recordSrs} from './store.js?v=11';
-import {speaker,pronCue,sentencePron,speak,canRecognize,recognizeOnce} from './speech.js?v=11';
-import {dueIds,checkProduction,spokenMatch,reportText} from './study.js?v=11';
+import {$,esc,shuffle,normalize,announce,toast,icon} from './utils.js?v=12';
+import {D,loadLesson,loadAllLessons} from './data.js?v=12';
+import {S,save,today,yesterday,gainXp,recordSrs} from './store.js?v=12';
+import {speaker,pronCue,sentencePron,speak,canRecognize,recognizeOnce} from './speech.js?v=12';
+import {dueIds,checkProduction,spokenMatch,reportText} from './study.js?v=12';
 let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null,skill=0,bank=[],built=[],listenShown=false,forcedFormat=null,recognition=null,dragBuilt=null,suppressBuildClick=false;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],accept:q.accept||[q.answer],full:q.full||q.answer,pt:q.pt||'',explanation:q.explanation||'',label,tries:0});
@@ -130,7 +130,7 @@ function show(){const q=quiz[idx];$('qbar').style.width=(idx/quiz.length*100)+'%
   h+=`<p class="q-prompt">Fale em inglês:</p><p class="q-prompt">${esc(q.pt)}</p>
   <p class="muted">O reconhecimento de voz é do seu navegador. O Verb Lab não grava nem guarda sua voz.</p>
   <p id="speakStatus" role="status" aria-live="polite"></p>
-  <div class="actions"><button class="btn-primary" data-action="speak-answer" id="speakBtn">🎙 Falar</button>
+  <div class="actions"><button class="btn-primary" data-action="speak-answer" id="speakBtn">${icon('mic')} Falar</button>
   <button class="btn-soft" data-action="speak-write">Não posso falar: escrever</button></div>
   <div id="speakWrite" hidden><label for="typed">Sua frase em inglês</label>
   <input id="typed" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Digite a frase inteira">
@@ -159,7 +159,7 @@ function show(){const q=quiz[idx];$('qbar').style.width=(idx/quiz.length*100)+'%
   <div class="actions"><button class="btn-primary" data-action="submit-typed">Verificar</button></div>`;
  }else{opts=shuffle([...new Set(q.options)]).slice(0,4);if(!opts.includes(q.answer))opts[0]=q.answer;
   h+=`<p class="q-prompt" lang="en">${esc(q.prompt)}</p>`;
-  h+='<div class="q-opts" role="group" aria-label="Escolha uma resposta">'+opts.map((o,i)=>`<button class="q-opt" data-action="answer" data-i="${i}"><span lang="en">${esc(o)}</span><span aria-hidden="true">→</span></button>`).join('')+'</div>'}
+  h+='<div class="q-opts" role="group" aria-label="Escolha uma resposta">'+opts.map((o,i)=>`<button class="q-opt" data-action="answer" data-i="${i}"><span lang="en">${esc(o)}</span>${icon('arrowRight')}</button>`).join('')+'</div>'}
  $('quizBody').innerHTML=h;
  announce('Pergunta '+(idx+1)+' de '+quiz.length+'. '+(q.format==='listen'?'Ouça e digite a frase.':q.format==='build'?'Monte a frase. '+q.pt:q.format==='write'?'Escreva em inglês: '+q.pt:q.format==='speak'?'Fale em inglês: '+q.pt:q.prompt));
  if(q.format==='listen')speak(cleanFull(q),null,1);
@@ -261,15 +261,15 @@ function handle(q,correct,attempted){
  else{q.tries++;if(q.tries===1)skill=nextSkill(skill,false,false);
   if(q.tries<2){const hint=hintFor(q,attempted);
    const extra='<div class="actions">'+speaker(cleanFull(q))+'</div>';
-   $('quizBody').insertAdjacentHTML('afterbegin','<div class="feedback try" role="alert"><strong>↻ Quase!</strong> '+esc(hint)+' Tente mais uma vez.'+extra+'</div>');
+   $('quizBody').insertAdjacentHTML('afterbegin','<div class="feedback try" role="alert"><strong>Quase!</strong> '+esc(hint)+' Tente mais uma vez.'+extra+'</div>');
    announce('Quase. '+hint);return}
   recordSrs(q.id,'wrong');S.wrong[q.id]=(S.wrong[q.id]||0)+1}
  save();
  const gain=q.tries?5:10;
  $('quizBody').innerHTML=`<div class="feedback ${correct?'good':'bad'}" role="alert">
-  <h2>${correct?'✓ Boa! Você acertou.':'✕ Não foi dessa vez.'}</h2>
+  <h2>${correct?'Boa! Você acertou.':'Não foi dessa vez.'}</h2>
   ${correct&&!review?`<p><span class="tag">+${gain} XP</span></p>`:''}
-  ${goalJustMet?`<p class="${S.noConfetti?'':'goal-done'}"><span class="tag">✓ Meta de hoje cumprida: ${S.daily.goal} XP</span></p>`:''}
+  ${goalJustMet?`<p class="${S.noConfetti?'':'goal-done'}"><span class="tag">Meta de hoje cumprida: ${S.daily.goal} XP</span></p>`:''}
   ${!correct&&!['write','speak','listen','build'].includes(q.format)?`<p>A resposta certa é <strong lang="en">${esc(q.answer)}</strong>.</p>`:''}
   <p class="q-prompt" lang="en">${esc(q.full)}</p>${sentencePron(q.full)}<p>${esc(q.pt)}</p>
   <p>${q.explanation||''}</p>${pronCue(q.answer)}
@@ -289,7 +289,7 @@ export function next(){idx++;if(idx<quiz.length)return show();
  if(!review&&mode!=='write'&&mode!=='speak'){
   if(formId)S.done.scores[formId]=score+' / '+quiz.length;if(formId&&S.lessonsDone)S.lessonsDone[formId]=true}
  save();
- $('quizBody').innerHTML=`<div class="card solid" style="text-align:center"><p style="font-size:3rem" aria-hidden="true">✓</p>
+ $('quizBody').innerHTML=`<div class="card solid" style="text-align:center"><p class="finish-mark" aria-hidden="true">${icon('check')}</p>
   <h2>Você fez ${score} de ${quiz.length}</h2><p>${review?'Revisão livre, sem XP.':'+'+xpEarned+' XP • Total: '+S.xp+' XP'}</p>
   <p>Sequência: ${S.streak} dia(s) • Nível ${Math.floor(S.xp/100)+1}</p>
   <div class="progress"><i style="width:${S.xp%100}%"></i></div><p class="muted">${S.xp%100} de 100 XP para o próximo nível</p>

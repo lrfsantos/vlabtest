@@ -390,8 +390,8 @@ section('Revisão espaçada, produção e reportar erro');
   if (/verb-lab-v41-srs|set\(P,'srs'/.test(storeSrc) && !/set\('verb-lab-v3[56]-','srs'/.test(storeSrc))
     ok('SRS persiste só na chave v41 nova (rollback sem perda de progresso)');
   else bad('SRS persistência');
-  if (/verb-lab-v41-v11/.test(sw) && /study\.js\?v=11/.test(sw) && /\?v=11/.test(html) && !/\?v=10/.test(html + sw))
-    ok('assets em ?v=11 e study.js no cache do service worker');
+  if (/verb-lab-v41-v12/.test(sw) && /study\.js\?v=12/.test(sw) && /\?v=12/.test(html) && !/\?v=11/.test(html + sw))
+    ok('assets em ?v=12 e study.js no cache do service worker');
   else bad('versão de assets/cache');
   // toda lição tem frases produzíveis suficientes reaproveitando conteúdo
   const producivel = (full, pt) => {
@@ -448,7 +448,7 @@ section('Ouvir no montar, arrastar, reportar ao professor, estudar antes');
   const lessonBlock = viewsSrc.slice(viewsSrc.indexOf('export async function lessonPage'), viewsSrc.indexOf('export function verbsPage'));
   if (/Estudar a primeira lição/.test(homeBlock) && /Estudar a lição/.test(homeBlock) &&
       homeBlock.slice(homeBlock.indexOf('Estudar a primeira lição')).indexOf('btn-primary') < homeBlock.slice(homeBlock.indexOf('Estudar a primeira lição')).indexOf('>Praticar</button>') &&
-      /data-action="study-lesson">▶ Estudar a lição/.test(lessonBlock) &&
+      /data-action="study-lesson">\$\{icon\('play'\)\} Estudar a lição/.test(lessonBlock) &&
       /id="lessonStudy"/.test(lessonBlock) && /<h2>Praticar<\/h2>/.test(lessonBlock) &&
       lessonBlock.indexOf('id="lessonStudy"') < lessonBlock.indexOf('<h2>Praticar</h2>') &&
       /study-lesson/.test(appSrc))
@@ -555,6 +555,52 @@ section('Mapa de níveis e ordem de estudo');
       lessonIds.every(id => lessons[id] && lessons[id].id === id))
     ok('mapa não altera ids das lições nem o progresso salvo');
   else bad('mapa mexeu em ids/progresso');
+}
+
+/* ---------- 15. Redesign editorial (?v=12) ---------- */
+section('Redesign: caderno de laboratório editorial');
+{
+  const css = ['tokens','base','components','views']
+    .map(n => fs.readFileSync(path.join(ROOT,'assets/css/'+n+'.css'),'utf8')).join('\n');
+  const js = ['app','views','quiz','speech','utils']
+    .map(n => fs.readFileSync(path.join(ROOT,'assets/js/'+n+'.js'),'utf8')).join('\n');
+  const html = fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+  const iconSvg = fs.readFileSync(path.join(ROOT,'icon.svg'),'utf8');
+  // sem o visual de template: nada de vidro, gradiente decorativo ou sombra
+  if (!/backdrop-filter|radial-gradient|linear-gradient\(160deg/.test(css) &&
+      /--shadow:none/.test(css) && /--radius:6px/.test(css) &&
+      !/#eef3ff|#0057d9|#7c3aed/.test(css + html))
+    ok('sem glassmorphism, gradiente decorativo, sombra ou azul-lavanda de template');
+  else bad('visual antigo de template ainda presente');
+  // identidade: papel, tinta, vermelho de correção, serifada + mono do sistema
+  if (/#fbf8f1/.test(css) && /#172033/.test(css) && /#a62b1f/.test(css) &&
+      /--font-display:[^;]*Georgia/.test(css) && /--font-mono:[^;]*ui-monospace/.test(css) &&
+      !/fonts\.googleapis|@import/.test(css))
+    ok('paleta papel/tinta/vermelho de correção e fontes só do sistema (offline)');
+  else bad('identidade visual/fontes');
+  // pronúncia como elemento principal: mono, vermelho, margem de caderno
+  if (/\.pron\{[^}]*font-family:var\(--font-mono\)[^}]*color:var\(--mark\)/.test(css) &&
+      /\.example\{[^}]*border-left:3px solid var\(--mark\)/.test(css) &&
+      /\.example \.en\{[^}]*font-family:var\(--font-display\)/.test(css))
+    ok('pronúncia em mono vermelho e inglês em serifada grande nos exemplos');
+  else bad('pronúncia sem destaque visual');
+  // nenhum emoji/símbolo como ícone; ícones SVG próprios currentColor
+  if (!/[✎🎙▶⌂☰↻⚙✕⌄]/.test(js + html) &&
+      /const ICONS=/.test(js) && /stroke="currentColor"/.test(js) &&
+      (html.match(/<svg/g) || []).length >= 8)
+    ok('ícones SVG próprios (currentColor), nenhum emoji como ícone de interface');
+  else bad('emoji/símbolo ainda usado como ícone');
+  // marca: V de tinta com acento da sílaba forte, coerente no header
+  if (/#172033/.test(iconSvg) && /#a62b1f/.test(iconSvg) && /class="mark"/.test(html))
+    ok('marca V de tinta com acento vermelho da sílaba forte');
+  else bad('marca/icon.svg');
+  // acessibilidade preservada no redesign
+  if (/:focus-visible\{outline:3px solid var\(--focus\)/.test(css) &&
+      /prefers-reduced-motion/.test(css) && /data-theme="contrast"/.test(css) &&
+      /data-theme="dark"/.test(css) && /min-height:56px/.test(css) &&
+      /min-height:64px/.test(css))
+    ok('foco visível, escuro, alto contraste, movimento reduzido e alvos grandes mantidos');
+  else bad('acessibilidade regrediu no redesign');
 }
 
 /* ---------- summary ---------- */

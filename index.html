@@ -6,21 +6,29 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Verb Lab</title>
-<meta name="theme-color" content="#eef3ff">
+<meta name="theme-color" content="#fbf8f1">
 <meta name="description" content="Verb Lab — prática de verbos em inglês para alunos brasileiros de todas as idades. Estudo livre e não comercial.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Verb Lab">
-<link rel="stylesheet" href="assets/css/tokens.css?v=11">
-<link rel="stylesheet" href="assets/css/base.css?v=11">
-<link rel="stylesheet" href="assets/css/components.css?v=11">
-<link rel="stylesheet" href="assets/css/views.css?v=11">
+<link rel="stylesheet" href="assets/css/tokens.css?v=12">
+<link rel="stylesheet" href="assets/css/base.css?v=12">
+<link rel="stylesheet" href="assets/css/components.css?v=12">
+<link rel="stylesheet" href="assets/css/views.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 <header class="topbar">
- <a class="brand" href="#/inicio" aria-label="Verb Lab, início"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>verb<b>lab</b></span></a>
+ <a class="brand" href="#/inicio" aria-label="Verb Lab, início">
+  <svg class="mark" width="40" height="40" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+   <rect width="512" height="512" rx="64" fill="var(--bg)"/>
+   <rect x="18" y="18" width="476" height="476" rx="48" fill="none" stroke="currentColor" stroke-width="22"/>
+   <path d="M112 128h78l66 218 66-218h78L284 404h-56z" fill="currentColor"/>
+   <path d="M330 74l58 34" stroke="var(--mark)" stroke-width="34" stroke-linecap="round"/>
+  </svg>
+  <span>Verb<b>Lab</b></span>
+ </a>
  <div class="top-stats" aria-label="Seu progresso">
   <span class="pill" id="xpPill">0 XP</span><span class="pill" id="streakPill">Sequência 0</span><span class="pill hide-sm" id="levelPill">Começando</span>
  </div>
@@ -31,23 +39,23 @@
 </header>
 <main id="main" tabindex="-1"><div class="loading" role="status">Carregando suas lições…</div></main>
 <nav class="tabbar" aria-label="Navegação principal">
- <a href="#/inicio" data-nav="inicio"><span aria-hidden="true">⌂</span>Início</a>
- <a href="#/licoes" data-nav="licoes"><span aria-hidden="true">☰</span>Lições</a>
- <a href="#/verbos" data-nav="verbos"><span aria-hidden="true">Aa</span>Verbos</a>
- <a href="#/erros" data-nav="erros"><span aria-hidden="true">↻</span>Revisar <b id="wrongBadge" hidden></b></a>
- <a href="#/opcoes" data-nav="opcoes"><span aria-hidden="true">⚙</span>Opções</a>
+ <a href="#/inicio" data-nav="inicio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>Início</a>
+ <a href="#/licoes" data-nav="licoes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Lições</a>
+ <a href="#/verbos" data-nav="verbos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l5 14 5-14M15 8l5-3-1.5 4.5"/></svg>Verbos</a>
+ <a href="#/erros" data-nav="erros"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg>Revisar <b id="wrongBadge" hidden></b></a>
+ <a href="#/opcoes" data-nav="opcoes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>Opções</a>
 </nav>
 <div id="quiz" class="quiz" style="display:none" role="dialog" aria-modal="true" aria-labelledby="quizTitle" hidden>
  <div class="quiz-shell">
-  <div class="quiz-head"><button type="button" class="icon-btn" data-action="quit-quiz" aria-label="Sair do exercício">✕</button>
+  <div class="quiz-head"><button type="button" class="icon-btn" data-action="quit-quiz" aria-label="Sair do exercício"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div class="progress" role="progressbar" aria-label="Progresso do exercício" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qProgress"><i id="qbar"></i></div>
   <span id="qcount" aria-live="polite"></span></div>
   <h2 id="quizTitle" class="sr-only">Exercício</h2>
   <div id="quizBody"></div>
  </div>
 </div>
-<div id="sheet" class="sheet-backdrop" hidden style="display:none"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><button type="button" class="icon-btn sheet-close" data-action="close-sheet" aria-label="Fechar">✕</button><div id="sheetBody"></div></div></div>
+<div id="sheet" class="sheet-backdrop" hidden style="display:none"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><button type="button" class="icon-btn sheet-close" data-action="close-sheet" aria-label="Fechar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="sheetBody"></div></div></div>
 <div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="assets/js/app.js?v=11"></script>
+<script type="module" src="assets/js/app.js?v=12"></script>
 </body></html>

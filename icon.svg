@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0a84ff"/><path d="M116 116h84l56 188 56-188h84L282 396h-52z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#fbf8f1"/>
+  <rect x="18" y="18" width="476" height="476" rx="48" fill="none" stroke="#172033" stroke-width="10"/>
+  <!-- V de tinta; o traço vermelho é o acento da sílaba forte. -->
+  <path d="M112 128h78l66 218 66-218h78L284 404h-56z" fill="#172033"/>
+  <path d="M330 74l58 34" stroke="#a62b1f" stroke-width="26" stroke-linecap="round"/>
+</svg>
