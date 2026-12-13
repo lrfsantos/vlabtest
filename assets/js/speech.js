@@ -1,4 +1,4 @@
-import {esc,toast,icon} from './utils.js?v=19';import {pronFor,D} from './data.js?v=19';
+import {esc,toast,icon} from './utils.js?v=20';import {pronFor,D} from './data.js?v=20';
 let voice=null,local=[];
 function init(){try{const vs=speechSynthesis.getVoices();local=vs.filter(v=>v.localService&&v.lang?.toLowerCase().startsWith('en'));
  voice=vs.find(v=>v.lang?.toLowerCase().replace('_','-')==='en-us'&&v.localService)||vs.find(v=>v.lang?.toLowerCase().startsWith('en'))||null}catch{}}
@@ -55,7 +55,7 @@ const WEAK={the:'dhâ',a:'â',an:'ân',to:'tâ',of:'âv',for:'fâr',at:'ât',by:
  has:'hâz',had:'hâd',do:'dâ',does:'dâz',did:'did',will:'uil',would:'uúd',can:'kân',could:'kúd',
  should:'shúd',must:'mâst',may:'mêi',might:'máit',shall:'shâl',he:'hii',she:'shii',it:'it',
  we:'uii',they:'dhêi',you:'iuu',i:'ái',me:'mii',him:'him',her:'hâr',us:'âs',them:'dhêm',
- my:'mái',your:'iór',his:'hiz',its:'its',our:'áu-âr',their:'dhéâr',this:'dhis',that:'dhét',
+ my:'mái',your:'iór',his:'hiz',its:'its',our:'áu-âr',their:'dhéâr',this:'dhis',that:'dhât',
  there:'dhéâr',here:'híâr',in:'in',on:'ân',with:'uidh',from:'frâm',about:'â-báut',into:'ín-tu',
  been:'bin',being:'bii-ing',because:'bi-kâz',so:'sôu',when:'uén',where:'uéâr',what:'uât'};
 const STRONG={have:'HÉÉV',has:'HÉÉZ',had:'HÉÉD',do:'DUU',does:'DÂZ',did:'DÍD',can:'KÉÉN',
@@ -118,7 +118,8 @@ function heteronymPron(low,prev,next,all){
   case 'use': return ['no','the','a','an','any','much'].includes(prev)&&(!next||['to','of','for'].includes(next))?'IÚUS':'IÚUZ';
   case 'present': return ['perfect','day','time','situation'].includes(next)||['a','an','the','this','that','my','your','his','her','our','their'].includes(prev)?'PRÉ-zânt':'pri-ZÉNT';
   case 'project': return AUX_PREV.has(prev)?'prâ-DJÉKT':'PRÂ-djekt';
-  case 'perfect': return AUX_PREV.has(prev)?'pâr-FÉKT':'PÂR-fikt';
+  case 'perfect': /* imperativo inicial: Perfect your English = verbo; a perfect day = adjetivo */
+   return (AUX_PREV.has(prev)||(!prev&&['your','my','his','her','their','our','the','it','this','that'].includes(next)))?'pâr-FÉKT':'PÂR-fikt';
   case 'lead': return ['pipe','poisoning','paint'].includes(next)||prev==='of'?'LÉD':'LIID';
   case 'wind': return next==='up'||AUX_PREV.has(prev)?'UÁIND':'UÍND';
   case 'tear': return next==='up'||AUX_PREV.has(prev)?'TÉR':'TÉÂR';
@@ -126,6 +127,8 @@ function heteronymPron(low,prev,next,all){
   case 'lives': return ['their','our','many','the','these','those'].includes(prev)?'LÁIVZ':'LÍVZ';
   case 'wound': return next==='up'?'UÁUND':'UUND';
   case 'graduate': return ['student','students','school','degree'].includes(next)?'GRÉ-dju-ât':'GRÉ-dju-êit';
+  case 'that': /* conjunção fraca dhât; demonstrativo antes de substantivo dhét */
+   return ['book','day','car','house','man','woman','one','time','way','thing','place','morning','night','week','year','movie','song','idea','problem','question','answer'].includes(next)?'dhét':'dhât';
   default:return null;
  }
 }

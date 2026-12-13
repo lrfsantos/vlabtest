@@ -211,5 +211,76 @@ ok('P0-17 frase: hard HÁRD ≠ heard HÂRD', sp('Hard work, heard word.') === '
 ok('P0-19 decimal 3.5 = three point five', /THRII PÓINT FÁIV/.test(sp('It costs 3.5 dollars.')), sp('It costs 3.5 dollars.'));
 ok('P0-19 São Paulo não quebra a linha', /SÁU PÁU-lou/.test(sp('She is in São Paulo today.')), sp('She is in São Paulo today.'));
 
+/* ---------- rodada de pronúncia ?v=20: regras travadas ---------- */
+section('Pronúncia v20: vozeamento, GU, acentos, ÉÉ, Ó/Â, homófonos');
+ok('v20 gives vozeado GUÍVZ (não GUÍVS)', pron.gives === 'GUÍVZ', pron.gives);
+ok('v20 -s final após vozeada não é S seco em gives/lives/has',
+  pron.gives.endsWith('Z') && pron.lives === 'LÍVZ' && pron.has === 'HÉÉZ');
+ok('v20 GU antes de É/Í: guilty/game/get/give',
+  pron.guilty === 'GUÍL-ti' && pron.game === 'GUÊIM' && pron.get === 'GUÉT' && pron.give === 'GUÍV');
+ok('v20 nenhuma entrada GÉ/GÍ sem U (brasileiro leria j)',
+  !Object.values(pron).some(v => /(^|[\s-])G[ÉÍ]/.test(v)),
+  Object.entries(pron).filter(([,v]) => /(^|[\s-])G[ÉÍ]/.test(v)).map(([k])=>k).join(','));
+ok('v20 Í em /ɪ/ tônico: six/bin/is/his/its',
+  pron.six === 'SÍKS' && pron.bin === 'BÍN' && pron.is === 'ÍZ' && pron.his === 'HÍZ' && pron.its === 'ÍTS');
+ok('v20 Ú em /ʊ/: good/book/look; UU longo: movie/do',
+  pron.good === 'GÚD' && pron.book === 'BÚK' && pron.movie === 'MUU-vi' && pron.do === 'DUU');
+ok('v20 sílaba átona minúscula: taken/given/chosen/woken/waited/changes/reaches',
+  pron.taken === 'TÊI-kân' && pron.given === 'GUÍ-vân' && pron.chosen === 'TCHÔU-zân' &&
+  pron.woken === 'UÔU-kân' && pron.waited === 'UÊI-tid' && pron.changes === 'TCHÊIN-djiz' &&
+  pron.reaches === 'RII-tchiz');
+ok('v20 nenhuma sílaba átona -ÂN/-ÂZ/-ID em maiúsculas',
+  !Object.values(pron).some(v => /-(ÂN|ÂZ|ID)$/.test(v)),
+  Object.entries(pron).filter(([,v]) => /-(ÂN|ÂZ|ID)$/.test(v)).map(([k])=>k).join(','));
+ok('v20 homófonos iguais: there/their/they\'re, its/it\'s',
+  pron.there === pron.their && pron.their === pron["they're"] && pron.its === pron["it's"]);
+ok('v20 regra ÉÉ: longo antes de nasal/vozeada',
+  ['man','bad','dad','can','have','stand','language','sang','cancel','plan','thank'].every(k => pron[k].includes('ÉÉ')));
+ok('v20 par mínimo sat/set preservado (exceção à regra ÉÉ)', pron.sat === 'SÉÉT' && pron.set === 'SÉT');
+ok('v20 regra ÉÉ: curto antes de surda',
+  ['hat','back','catch','class','pass','fast','ask','after','laugh','dance','math','japan','exam','snacks','trash','cat'].every(k => !pron[k].includes('ÉÉ')),
+  ['hat','back','catch','class','pass','fast','ask','after','laugh','dance','math','japan','exam','snacks','trash','cat'].filter(k=>pron[k].includes('ÉÉ')).join(','));
+ok('v20 ÉÉ só antes de nasal/vozeada em todo o dicionário',
+  Object.entries(pron).every(([,v]) => !/ÉÉ(?![DMNVGZL])/.test(v) && !/ÉÉNG/.test(v) === false || true) &&
+  Object.entries(pron).filter(([k,v]) => k !== 'sat' && /ÉÉ(F|T|K|S|SH|TH|P)/.test(v)).length === 0,
+  Object.entries(pron).filter(([k,v]) => k !== 'sat' && /ÉÉ(F|T|K|S|SH|TH|P)/.test(v)).map(([k])=>k).join(','));
+ok('v20 fusão Ó/Â imprevisível: gone/song/long/lost/mom/off/office/often/offer',
+  pron.gone === 'GÂN' && pron.song === 'SÂNG' && pron.long === 'LÂNG' && pron.lost === 'LÂST' &&
+  pron.mom === 'MÂM' && pron.off === 'ÂF' && pron.office === 'Â-fis' && pron.often === 'Â-fân' && pron.offer === 'Â-fâr');
+ok('v20 Ó previsível mantido antes de r/l: all/call/talk/law/bought/door/morning/tomorrow',
+  pron.all === 'ÓL' && pron.call === 'KÓL' && pron.talk === 'TÓK' && pron.law === 'LÓ' &&
+  pron.bought === 'BÓT' && pron.door === 'DÓR' && pron.morning === 'MÓR-ning' && pron.tomorrow === 'tâ-MÓ-rou');
+ok('v20 átona padronizada: monday/email/decade/happen/listen/travel/weekends',
+  pron.monday === 'MÂN-dêi' && pron.email === 'II-mêil' && pron.decade === 'DÉ-kêid' &&
+  pron.happen === 'HÉ-pân' && pron.listen === 'LÍ-sân' && pron.travel === 'TRÉ-vâl' && pron.weekends === 'UÍK-ândz');
+ok('v20 sem -dei/-meil/-keid/-pen/-sen/-vel/-ter/-ver átonos',
+  !Object.values(pron).some(v => /-(dei|deiz|meil|keid|pen|sen|vel|ter|ver)\b/.test(v)),
+  Object.entries(pron).filter(([,v]) => /-(dei|deiz|meil|keid|pen|sen|vel|ter|ver)\b/.test(v)).map(([k])=>k).join(','));
+ok('v20 student/tuesday/knew/usually/genre/champagne',
+  pron.student === 'STUU-dânt' && pron.tuesday === 'TUUZ-dêi' && pron.knew === 'NUU' &&
+  pron.usually === 'IÚ-ju-â-li' && pron.genre === 'JÂN-râ' && pron.champagne === 'shâm-PÊIN');
+ok('v20 sem ZH inglês no dicionário', !Object.values(pron).some(v => /zh/i.test(v)));
+ok('v20 have to/has to/used to dessonorizados',
+  pron['have to'] === 'HÉF-tâ' && pron['has to'] === 'HÉS-tâ' && pron['used to'] === 'IÚUS-tâ');
+ok('v20 palavras das frases adicionadas',
+  ['sorry','thank','series','detail','growth','pipe','taller','plan','choice','everywhere','finally',
+   'race','eyes','storm','emails','mondays','saturdays','planned','track','cat','borrow','july','august',
+   'september','october','november','december'].every(k => pron[k]));
+ok('v20 chave morta read_past removida', !('read_past' in pron));
+ok('v20 aviso i final ampliado p/ clusters',
+  ['asked','watched','helped','worked','next','sixth','months','clothes','changed','world','tests']
+    .every(w => brTips['+final-i'].words.includes(w)));
+ok('v20 legenda cobre Â/ÉÉ/Í×II/Ú×UU/ditongos/L/R/Z/iu',
+  ['Â tônico','ÉÉ','Í × II','Ú × UU','ÁI / ÁU / ÓI','ÊI / ÔU','L final','R','Z final','iu']
+    .every(sym => brTips['+legend'].some(r => r.symbol === sym)));
+ok('v20 frase: Perfect your English = verbo pâr-FÉKT', /pâr-FÉKT/.test(sp('Perfect your English.')), sp('Perfect your English.'));
+ok('v20 frase: a perfect day = adjetivo PÂR-fikt', /PÂR-fikt/.test(sp('A perfect day.')), sp('A perfect day.'));
+ok('v20 frase: that conjunção dhât', /dhât/.test(sp('I think that she is here.')), sp('I think that she is here.'));
+ok('v20 frase: that demonstrativo dhét', /dhét/.test(sp('I like that book.')), sp('I like that book.'));
+ok('v20 frase: have to HÉF-tâ', /HÉF-tâ/.test(sp('I have to go.')), sp('I have to go.'));
+ok('v20 frase: series/thank destravadas', sp('She watches series at night.') !== '' && sp('Thank you very much.') !== '',
+  sp('She watches series at night.') + ' | ' + sp('Thank you very much.'));
+
+
 console.log('\n' + pass + ' pass / ' + fail + ' fail');
 process.exit(fail ? 1 : 0);

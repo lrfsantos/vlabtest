@@ -58,7 +58,18 @@
       "great",
       "blood",
       "life",
-      "loose"
+      "loose",
+      "asked",
+      "watched",
+      "helped",
+      "worked",
+      "next",
+      "sixth",
+      "months",
+      "clothes",
+      "changed",
+      "world",
+      "tests"
     ]
   },
   "+heteronyms": {
@@ -234,8 +245,38 @@
   "+legend": [
     {
       "symbol": "MAIÚSCULAS",
-      "pt": "sílaba forte da palavra",
-      "example": "present = PRÉ-zânt"
+      "pt": "sílaba forte da palavra; uma segunda maiúscula é acento secundário, mais fraco",
+      "example": "present = PRÉ-zânt, afternoon = ÉF-târ-NUUN"
+    },
+    {
+      "symbol": "Â tônico",
+      "pt": "som curto entre “á” e “â”, boca relaxada; em minúsculas (â) é o som apagado de sílaba fraca",
+      "example": "bus = BÂS, about = â-BÁUT"
+    },
+    {
+      "symbol": "ÉÉ",
+      "pt": "“é” longo e tenso, antes de som nasal ou vozeado; É sozinho é curto",
+      "example": "man = MÉÉN, bad = BÉÉD, hat = HÉT, bed = BÉD"
+    },
+    {
+      "symbol": "Í × II",
+      "pt": "Í curto e relaxado; II longo, segure o som",
+      "example": "ship = SHÍP, sheep = SHIIP"
+    },
+    {
+      "symbol": "Ú × UU",
+      "pt": "Ú curto; UU longo, segure o som",
+      "example": "book = BÚK, do = DUU"
+    },
+    {
+      "symbol": "ÁI / ÁU / ÓI",
+      "pt": "ditongos: deslize de uma vogal para a outra sem pausa",
+      "example": "my = MÁI, now = NÁU, boy = BÓI"
+    },
+    {
+      "symbol": "ÊI / ÔU",
+      "pt": "“ê” deslizando para “i”; “ô” deslizando para “u”, sem virar só “ô”",
+      "example": "day = DÊI, go = GÔU"
     },
     {
       "symbol": "ÁR",
@@ -269,13 +310,13 @@
     },
     {
       "symbol": "DJ",
-      "pt": "som de “dj” em “djin”/“dj” de “adjetivo” rápido",
+      "pt": "som de “dj” em “adjetivo” rápido",
       "example": "judge = DJÂDJ"
     },
     {
       "symbol": "NG",
-      "pt": "som nasal final, sem “g” solto depois",
-      "example": "sing = SÍNG"
+      "pt": "som nasal final, sem “g” solto depois; em english o g aparece",
+      "example": "sing = SÍNG, english = ÍNG-glish"
     },
     {
       "symbol": "H",
@@ -283,9 +324,24 @@
       "example": "home = HÔUM"
     },
     {
-      "symbol": "II / UU / ÉÉ",
-      "pt": "vogal longa: segure um pouco mais o som",
-      "example": "see = SII, do = DUU"
+      "symbol": "R",
+      "pt": "língua enrolada para trás, sem tocar e sem vibrar; não é o “r” de “rato”",
+      "example": "read = RIID, car = KÁR, very = VÉ-ri"
+    },
+    {
+      "symbol": "L final",
+      "pt": "língua encosta no céu da boca; não vire “u” de vez",
+      "example": "feel = FIIL, school = SKUUL"
+    },
+    {
+      "symbol": "Z final",
+      "pt": "“z” de verdade, com voz; não vira “s”",
+      "example": "gives = GUÍVZ, has = HÉÉZ"
+    },
+    {
+      "symbol": "iu",
+      "pt": "“iu” rápido, como em “viu”",
+      "example": "university = iu-nâ-VÂR-sâ-ti, use = IÚUZ"
     },
     {
       "symbol": "U / I no início",
