@@ -1,9 +1,9 @@
-import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=14';
-import {D,loadData,loadAllLessons} from './data.js?v=14';
-import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,isLessonStudied,lessonState,today} from './store.js?v=14';
-import {speak} from './speech.js?v=14';
-import * as V from './views.js?v=14';
-import * as Q from './quiz.js?v=14';
+import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=15';
+import {D,loadData,loadAllLessons} from './data.js?v=15';
+import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,isLessonStudied,lessonState,today} from './store.js?v=15';
+import {speak} from './speech.js?v=15';
+import * as V from './views.js?v=15';
+import * as Q from './quiz.js?v=15';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
 let verbQ='',verbCat='Todos',lessonQ='',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';
@@ -76,7 +76,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  else if(a==='goal'){const r=setDailyGoal(parseInt(el.dataset.value,10));
   toast('Meta de hoje: '+r.goal+' XP');route()}
  else if(a==='speak')speak(el.dataset.text,el,1);
- else if(a==='speak-slow')speak(el.dataset.text,el,.5);
+ else if(a==='speak-slow')speak(el.dataset.text,el,.42);
  else if(a==='ts-reset'){tsIdx=0;setPref('ts',1);applyPrefs();toast('Texto em 100%')}
  else if(a==='ts-up'||a==='ts-down'){tsIdx=Math.min(TS.length-1,Math.max(0,tsIdx+(a==='ts-up'?1:-1)));setPref('ts',TS[tsIdx]);applyPrefs();toast('Texto em '+Math.round(TS[tsIdx]*100)+'%')}
  else if(a==='keep')Q.startQuiz(await Q.keepQuiz(),{mode:'keep',done:()=>route({focus:true})});

@@ -1,8 +1,8 @@
-import {$,esc,shuffle,normalize,announce,toast,icon,openDialog,closeDialog,progressBar} from './utils.js?v=14';
-import {D,loadLesson,loadAllLessons} from './data.js?v=14';
-import {S,save,today,awardXp,recordSrs,finishAttempt,progressSummary,pruneSrs,srsQueueToday} from './store.js?v=14';
-import {speaker,pronCue,sentencePron,speak,canRecognize,recognizeOnce} from './speech.js?v=14';
-import {checkProduction,spokenMatch,reportText,buildValidSrsIds,canonicalSrsId,parseExampleSrsId,sentenceTokens} from './study.js?v=14';
+import {$,esc,shuffle,normalize,announce,toast,icon,openDialog,closeDialog,progressBar} from './utils.js?v=15';
+import {D,loadLesson,loadAllLessons} from './data.js?v=15';
+import {S,save,today,awardXp,recordSrs,finishAttempt,progressSummary,pruneSrs,srsQueueToday} from './store.js?v=15';
+import {speaker,pronCue,sentencePron,speak,canRecognize,recognizeOnce} from './speech.js?v=15';
+import {checkProduction,spokenMatch,reportText,buildValidSrsIds,canonicalSrsId,parseExampleSrsId,sentenceTokens} from './study.js?v=15';
 let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null,skill=0,bank=[],built=[],listenShown=false,forcedFormat=null,recognition=null,dragBuilt=null,suppressBuildClick=false,sessionId=null,finished=false;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],
