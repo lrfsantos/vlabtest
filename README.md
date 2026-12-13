@@ -25,3 +25,4 @@ node tests/content-validation.js
 - `sw.js` / `manifest.webmanifest` — PWA offline
 
 Veja `OVERHAUL.md` para a mescla v39 (live) + v40, paridade de recursos e como publicar.
+
