@@ -1,9 +1,9 @@
-import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=18';
-import {D,loadData,loadAllLessons} from './data.js?v=18';
-import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,isLessonStudied,lessonState,today} from './store.js?v=18';
-import {speak} from './speech.js?v=18';
-import * as V from './views.js?v=18';
-import * as Q from './quiz.js?v=18';
+import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=19';
+import {D,loadData,loadAllLessons} from './data.js?v=19';
+import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,isLessonStudied,lessonState,today} from './store.js?v=19';
+import {speak} from './speech.js?v=19';
+import * as V from './views.js?v=19';
+import * as Q from './quiz.js?v=19';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
 let verbQ='',verbCat='Todos',lessonQ='',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';
@@ -140,8 +140,8 @@ addEventListener('hashchange',()=>route({focus:true}));
  if(tabs){const a=tabs.split(',').filter(t=>['pres','past','part','prep'].includes(t));
   if(a.length){S.tabs=a;save();location.hash='#/dia/'+a[0]}}
  try{await loadData();
-  try{await loadAllLessons();pruneSrs(Q.validSrsIds())}catch{}
-  await route();
+  await route();window.__verbLabBooted=true;
+  loadAllLessons().then(()=>{pruneSrs(Q.validSrsIds());V.header()}).catch(()=>{});
   if(!S.tabs&&!localStorage.getItem('verb-lab-v41-level')&&!localStorage.getItem('verb-lab-v36-level'))
    setTimeout(()=>openSheet(V.welcomeSheet()),400);
  }catch(e){$('main').innerHTML=`<section class="card"><h1>Não consegui carregar os dados</h1><p>Confira a internet e tente de novo.</p><div class="actions"><button class="btn-primary" data-action="retry-route">Tentar de novo</button></div></section>`}

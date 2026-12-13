@@ -1,5 +1,10 @@
 export const D={curriculum:null,verbs:[],prep:[],pron:{},brTips:{},colloc:{},micro:[],stative:[],alt:{},lessons:{}};
-const j=p=>fetch(p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status+' em '+p);return r.json()});
+const j=async p=>{let last;for(let i=0;i<2;i++){try{
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+ const r=await fetch(p,{cache:'no-cache',signal:c.signal});clearTimeout(t);
+ if(!r.ok)throw new Error('HTTP '+r.status+' em '+p);
+ const txt=await r.text();if(!txt.trim())throw new Error('Arquivo vazio em '+p);
+ return JSON.parse(txt)}catch(e){last=e}}throw last};
 export async function loadData(){
  const [curriculum,verbs,prep,pron,brTips,colloc,micro,stative,alt]=await Promise.all([
   j('data/curriculum.json'),j('data/verbs.json'),j('data/prep.json'),j('data/pronunciation.json'),
