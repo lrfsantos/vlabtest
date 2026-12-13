@@ -193,3 +193,81 @@ mostrar a frase" como alternativa acessível).
 - Conta/sincronização entre aparelhos (exigiria servidor/custo).
 - Teste em navegador/aparelhos reais desta rodada (áudio do Ouvir, toque no montar
   frase em celular/tablet/PC velho) — fazer antes de publicar.
+
+## Auditoria de pronúncia + escada do quiz (assets ?v=8)
+
+### Convenção final do respelling
+- Sílaba forte em **MAIÚSCULAS**, átonas em minúsculas, sílabas separadas por hífen
+  (monossílabo inteiro em maiúsculas). Tônica secundária também em maiúsculas
+  (afternoon, January/February) e cada palavra de phrasal verb mantém sua força.
+- Schwa (som fraco de "about/teacher") = **â**; vogal de "cup/love" tônica = **Â**.
+- **æ** (cat/bad/man) = **ÉÉ**, mais aberto/longo que o **É** de bed/men/set —
+  pares mínimos deixaram de ser idênticos na escrita.
+- I curto (sit/ship) = **Í**; I longo (seat/sheep) = **II**. U curto (full/look)
+  = **Ú**; U longo (fool/food) = **UU**. Ditongo "iu" tônico = **IÚ** (use, music).
+- **TH** = th surdo (think, three, thanks); **DH** = th sonoro (they, this, mother).
+- **-ing** átono sempre em minúsculas (GUÉ-ting, não GUÉTING); **-ed** após t/d
+  vira -id (needed = NII-did, wanted = UÂN-tid), não -âd.
+- R americano mantido (work = UÂRK); vogais antes de R: ÉÂR (care/wear), ÍÂR
+  (here/near), ÚÂR (poor/sure), ÁU-âr (hour).
+
+### Números da auditoria
+- Dicionário: 1.095 → **1.263 entradas** (**413 corrigidas**, **168 adicionadas**,
+  nenhuma removida). Todas as 478 formas dos 115 verbos seguem cobertas.
+- Piores casos corrigidos: comfortable KÂM-fâr-tâ-bâl → **KÂMF-tâ-bâl** (3 sílabas);
+  studied STÂDÍD → **STÂ-di**d (tônica na primeira); needed NÍIDÂD → **NII-did**;
+  answer ÉN-ser → **ÉÉN-sâr**; bad/bed e man/men eram idênticos → **BÉÉD/BÉD**,
+  **MÉÉN/MÉN**; create KRÍIÊIT → **kri-ÊIT**; phrasal verbs com -s na partícula
+  (looks at LÚK ÉTZ → **LÚKS ÉT**, get home GUÉT RÔUM → **GUÉT HÔUM**);
+  study STÂDÍI → **STÂ-di**; use (verbo) IÚUS → **IÚUZ**.
+- Adicionadas: pares mínimos (ship/sheep, sit/seat, full/fool, sink, tree, berry,
+  loose, quiet/quite, advice/advise, breath/breathe...), traiçoeiras frequentes
+  (though, tough, honest, island, vegetable, business, heart, head, blood, queue,
+  debt, receipt, muscle, science, knowledge, church, judge, age, large, orange,
+  college, life, whole, sword, months, width, sixth, chocolate, camera, library,
+  colonel, choir, stomach, schedule, machine, tongue, doubt, aisle, autumn, column,
+  foreign, patient, special...) e números por extenso (thirteen–ninety, million...).
+- Frases: cobertura de exemplos com linha de pronúncia segue **406/423 (96%)**
+  no critério dos testes; palavras fracas agora reduzidas em minúsculas
+  (the = dhâ, have = hâv) para a tônica se destacar, e números viram pronúncia
+  por extenso (2020 = TUÊN-ti TUÊN-ti; 1995 = nain-TIIN NÁIN-ti FÁIV).
+  Linha só aparece com ≥85% de cobertura; palavra desconhecida nunca é inventada.
+
+### Aviso de "i" final
+- Lista curada de **49 palavras** terminadas em consoante seca/cluster em que
+  brasileiro comprovadamente adiciona i: like, make, take, wake, break, speak,
+  check, pick, look, book, cook, stop, help, want, work, think, ask, need, read,
+  watch, teach, wash, finish, park, start, test, text, lunch, church, judge, age,
+  large, bridge, college, language, orange, message, practice, office, english,
+  fish, wish, push, heart, head, great, blood, life, loose.
+- Gatilho em `pronCue`: só na **forma exata** da lista, nunca em palavra terminada
+  em som vocálico (do, go, see, day — testado), nunca em forma derivada
+  (likes não mostra) e nunca em frase inteira (`sentencePron` não avisa).
+  Dica duplicada de "want" em br-tips.json foi removida.
+
+### Escada de formatos alcançável
+- Quiz da lição completa **6 perguntas**: no básico só há 3 perguntas "basic"
+  por lição, então completa com a prática guiada do mesmo nível e, se faltar,
+  com o degrau seguinte de dificuldade em ordem crescente; garante frases
+  montáveis/ouvíveis nos últimos degraus quando existem.
+- Degrau inicial por nível (básico 0, intermediário 1, avançado 2), acerto direto
+  sobe, erro desce — lógica exportada (`startSkill`/`nextSkill`/`pickFormatFor`)
+  e simulada em Node: básico com acertos seguidos vai
+  escolha → digitar → montar → **ouvir** já na 4ª pergunta; intermediário chega
+  ao ouvir na 3ª e avançado na 2ª. Com erro no meio, desce e volta a subir.
+
+### Testes
+- `node tests/content-validation.js`: **PASS 51, FAIL 0** (10 validações novas de
+  pronúncia: sem vazias/duplicadas, tônica marcada, -ing átono, II/UU longos,
+  polissílaba não toda em maiúsculas, 16 pares mínimos diferenciados, aviso de i
+  só em consoante e nunca em som vocálico, escada alcançável).
+- Simulação em Node da escada e de `sentencePron`/`pronCue` com frases reais.
+
+### Limitações honestas do respelling
+- Português não tem th, æ, vogal curta i nem schwa: a escrita aproxima e
+  diferencia os pares, mas quem ensina o som de verdade é o áudio (Ouvir/Devagar).
+- Palavras com duas pronúncias (live morar/ao vivo, read presente/passado,
+  close verbo/adjetivo, wind, tear) têm uma forma no dicionário; live e read já
+  têm dica/entrada separada (read_past), as demais ficam na pronúncia mais comum.
+- Ligação entre palavras e redução forte da fala rápida são simplificadas de
+  propósito: a linha ensina palavra por palavra, sem ensinar errado.

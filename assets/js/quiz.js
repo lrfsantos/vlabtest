@@ -1,13 +1,30 @@
-import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=7';
-import {D,loadLesson,loadAllLessons} from './data.js?v=7';
-import {S,save,today,yesterday,gainXp} from './store.js?v=7';
-import {speaker,pronCue,sentencePron,speak} from './speech.js?v=7';
+import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=8';
+import {D,loadLesson,loadAllLessons} from './data.js?v=8';
+import {S,save,today,yesterday,gainXp} from './store.js?v=8';
+import {speaker,pronCue,sentencePron,speak} from './speech.js?v=8';
 let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null,skill=0,bank=[],built=[],listenShown=false;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],accept:q.accept||[q.answer],full:q.full||q.answer,pt:q.pt||'',explanation:q.explanation||'',label,tries:0});
+const RANK={basic:0,intermediate:1,advanced:2};
 export async function lessonQuiz(id,scope='review'){const l=await loadLesson(id);
- const pool=(scope==='guided'?l.guidedPractice:l.reviewQuiz).filter(q=>diffs().includes(q.difficulty));
- return shuffle(pool).slice(0,scope==='guided'?4:6).map(q=>fromItem(q,l.namePt))}
+ if(scope==='guided')return shuffle(l.guidedPractice.filter(q=>diffs().includes(q.difficulty))).slice(0,4).map(q=>fromItem(q,l.namePt));
+ /* Quiz da lição com 6 perguntas para a escada de formatos ser alcançável
+    (escolha -> digitar -> montar -> ouvir): no nível básico só há 3 perguntas
+    "basic" por lição, então completamos com a prática guiada do mesmo nível e,
+    se ainda faltar, com o degrau seguinte de dificuldade — em ordem crescente. */
+ const seen=new Set(),pool=[];
+ const add=qs=>qs.forEach(q=>{if(!seen.has(q.id)){seen.add(q.id);pool.push(q)}});
+ add(shuffle(l.reviewQuiz.filter(q=>diffs().includes(q.difficulty))));
+ if(pool.length<6)add(shuffle((l.guidedPractice||[]).filter(q=>diffs().includes(q.difficulty))));
+ if(pool.length<6)add(shuffle(l.reviewQuiz.filter(q=>!diffs().includes(q.difficulty)))
+   .sort((a,b)=>RANK[a.difficulty]-RANK[b.difficulty]));
+ pool.sort((a,b)=>RANK[a.difficulty]-RANK[b.difficulty]);
+ /* garante frases montáveis/ouvíveis nos últimos degraus, se existirem */
+ const chosen=pool.slice(0,6),rest=pool.slice(6);
+ for(let i=chosen.length-1;i>=3&&rest.length;i--){
+  if(!buildable(fromItem(chosen[i],''))){const j=rest.findIndex(q=>buildable(fromItem(q,'')));
+   if(j>=0)[chosen[i],rest[j]]=[rest[j],chosen[i]]}}
+ return chosen.map(q=>fromItem(q,l.namePt))}
 export async function keepQuiz(){await loadAllLessons();const pool=[];
  const allowed=S.level==='basic'?['present-simple','present-continuous','past-simple','going-to']
   :S.level==='intermediate'?['present-simple','present-continuous','present-perfect','past-simple','past-continuous','future-simple','going-to','modals']:null;
@@ -51,17 +68,20 @@ export async function missedQuiz(){await loadAllLessons();const qs=[];const byId
 export function startQuiz(qs,{mode:m,form=null,reviewMode=false,done=null}={}){
  if(!qs.length){toast('Nada para praticar aqui ainda');return}
  quiz=qs;idx=0;score=0;xpEarned=0;mode=m;formId=form;review=reviewMode;onDone=done;lastFocus=document.activeElement;
- skill=S.level==='advanced'?2:S.level==='intermediate'?1:0;
+ skill=startSkill(S.level);
  $('quiz').hidden=false;$('quiz').style.display='block';document.body.style.overflow='hidden';show()}
 const cleanFull=q=>String(q.full||'').replace(/\s+/g,' ').trim();
 const buildable=q=>{const f=cleanFull(q);const w=f.replace(/[.,!?;:"]/g,'').split(/\s+/);
  return w.length>=3&&w.length<=9&&!/[A-Z]:|\//.test(f)};
-function pickFormat(q){
- if(skill>=3&&buildable(q))return'listen';
- if(skill===2&&buildable(q))return'build';
- if(skill>=1)return'typed';
+export const startSkill=level=>level==='advanced'?2:level==='intermediate'?1:0;
+export const nextSkill=(sk,correct,firstTry)=>correct&&firstTry?Math.min(3,sk+1):!correct?Math.max(0,sk-1):sk;
+export function pickFormatFor(sk,q){
+ if(sk>=3&&buildable(q))return'listen';
+ if(sk===2&&buildable(q))return'build';
+ if(sk>=1)return'typed';
  return q.options?.length?'mc':'typed';
 }
+function pickFormat(q){return pickFormatFor(skill,q)}
 function show(){const q=quiz[idx];$('qbar').style.width=(idx/quiz.length*100)+'%';
  $('qProgress').setAttribute('aria-valuenow',Math.round(idx/quiz.length*100));
  $('qcount').textContent=(idx+1)+' de '+quiz.length;
@@ -117,11 +137,11 @@ export function submitTyped(){const v=$('typed')?.value.trim();if(!v)return;cons
  else handle(q,q.accept.some(a=>normalize(a)===normalize(v)),v)}
 function handle(q,correct,attempted){
  let goalJustMet=false;
- if(correct){score++;if(!q.tries)skill=Math.min(3,skill+1);
+ if(correct){score++;skill=nextSkill(skill,true,!q.tries);
   if(!review){const g=q.tries?5:10;xpEarned+=g;goalJustMet=gainXp(g).goalJustMet;
    const pill=$('xpPill');if(pill)pill.textContent=S.xp+' XP'}else gainXp(0);
   if(S.wrong[q.id]){S.wrong[q.id]--;if(S.wrong[q.id]<=0)delete S.wrong[q.id]}}
- else{q.tries++;if(q.tries===1)skill=Math.max(0,skill-1);S.wrong[q.id]=(S.wrong[q.id]||0)+1;
+ else{q.tries++;if(q.tries===1)skill=nextSkill(skill,false,false);S.wrong[q.id]=(S.wrong[q.id]||0)+1;
   if(q.tries<2){save();const hint=hintFor(q,attempted);
    $('quizBody').insertAdjacentHTML('afterbegin','<div class="feedback try" role="alert"><strong>↻ Quase!</strong> '+esc(hint)+' Tente mais uma vez.</div>');
    announce('Quase. '+hint);return}}

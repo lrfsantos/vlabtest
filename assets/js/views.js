@@ -1,7 +1,7 @@
-import {esc,shuffle} from './utils.js?v=7';
-import {D,allForms,loadLesson,pronFor} from './data.js?v=7';
-import {S,levelName,xpLevel,today,last7Days} from './store.js?v=7';
-import {speaker,pronCue,sentencePron} from './speech.js?v=7';
+import {esc,shuffle} from './utils.js?v=8';
+import {D,allForms,loadLesson,pronFor} from './data.js?v=8';
+import {S,levelName,xpLevel,today,last7Days} from './store.js?v=8';
+import {speaker,pronCue,sentencePron} from './speech.js?v=8';
 export const lessonDone=id=>!!(S.lessonsDone[id]||S.done.scores[id]||S.seen[today+'_'+id+'_seen']);
 export function header(){document.getElementById('xpPill').textContent=S.xp+' XP';
  document.getElementById('streakPill').textContent='Sequência '+S.streak+(S.streak===1?' dia':' dias');

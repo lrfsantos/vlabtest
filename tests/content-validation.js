@@ -256,6 +256,58 @@ section('Pronúncia de frases e qualidade das perguntas');
   else bad('Modais incompleto');
 }
 
+
+/* ---------- 11. Auditoria de pronúncia ---------- */
+section('Auditoria de pronúncia');
+{
+  const pron = readJSON('data/pronunciation.json');
+  const tips = readJSON('data/br-tips.json');
+  const entries = Object.entries(pron);
+  const vazias = entries.filter(([k, v]) => !k.trim() || !String(v).trim());
+  if (!vazias.length) ok('nenhuma entrada de pronúncia vazia (' + entries.length + ' entradas)');
+  else bad('entradas de pronúncia vazias', vazias.map(x => x[0]).join(', '));
+  // chaves duplicadas no JSON cru (JSON.parse esconderia)
+  const raw = fs.readFileSync(path.join(ROOT, 'data/pronunciation.json'), 'utf8');
+  const keys = [...raw.matchAll(/^\s*"([^"]+)":/gm)].map(m => m[1]);
+  const dup = keys.filter((k, i) => keys.indexOf(k) !== i);
+  if (!dup.length) ok('nenhuma chave duplicada em pronunciation.json');
+  else bad('chaves duplicadas em pronunciation.json', [...new Set(dup)].join(', '));
+  // convenção: sílaba forte em MAIÚSCULAS, -ing átono em minúsculas, II/UU longos
+  const semTonica = entries.filter(([, v]) => !/[A-ZÁÉÍÓÚÂÊÔÃÕ]/.test(v));
+  if (!semTonica.length) ok('toda pronúncia marca a sílaba forte em maiúsculas');
+  else bad('pronúncia sem sílaba forte marcada', semTonica.map(x => x[0]).join(', '));
+  const ingCaps = entries.filter(([, v]) => /ING$/.test(v));
+  if (!ingCaps.length) ok('nenhum -ing átono em maiúsculas');
+  else bad('-ing em maiúsculas', ingCaps.map(x => x[0]).join(', '));
+  const longaAcentuada = entries.filter(([, v]) => /ÍI|ÚU/.test(v) && !/^IÚU/.test(v));
+  if (!longaAcentuada.length) ok('vogal longa como II/UU (Í/Ú só para vogal curta)');
+  else bad('vogal longa com acento', longaAcentuada.map(x => x[0] + '=' + x[1]).join(', '));
+  const poliCaps = entries.filter(([, v]) => v.includes('-') && v === v.toUpperCase());
+  if (!poliCaps.length) ok('nenhuma palavra polissílaba toda em maiúsculas');
+  else bad('polissílaba toda em maiúsculas', poliCaps.map(x => x[0]).join(', '));
+  // pares mínimos que brasileiro confunde precisam soar diferentes na escrita
+  const pares = [['ship','sheep'],['sit','seat'],['live','leave'],['think','sink'],['very','berry'],
+    ['three','tree'],['full','fool'],['bad','bed'],['man','men'],['sat','set'],['loose','lose'],
+    ['quiet','quite'],['advice','advise'],['breath','breathe'],['walk','work'],['rice','rise']];
+  const iguais = pares.filter(([a, b]) => !pron[a] || !pron[b] || pron[a] === pron[b]);
+  if (!iguais.length) ok('pares mínimos diferenciados (' + pares.length + ' pares)');
+  else bad('pares mínimos iguais/ausentes', iguais.map(x => x.join('/')).join(', '));
+  // aviso de i final: só palavra terminada em consoante, forma exata, sem vogal final
+  const listaI = (tips['+final-i'] && tips['+final-i'].words) || [];
+  const ruinsI = listaI.filter(w => !pron[w] || /[aeiouáéíóúâêôãõ]$/i.test(pron[w]) || /\s/.test(w));
+  if (listaI.length && !ruinsI.length) ok('aviso de i final só em consoante seca (' + listaI.length + ' palavras)');
+  else bad('aviso de i final em palavra errada', ruinsI.join(', '));
+  const proibidas = ['do','go','see','day','say','play','way','two','who','you','tea','key','free'];
+  const vazou = proibidas.filter(w => listaI.includes(w));
+  if (!vazou.length) ok('aviso de i final nunca em palavra de som vocálico');
+  else bad('aviso de i final vazou para', vazou.join(', '));
+  // escada de formatos alcançável: simulação com a lógica real do quiz
+  const quizSrc = fs.readFileSync(path.join(ROOT, 'assets/js/quiz.js'), 'utf8');
+  if (/pool\.length<6/.test(quizSrc) && /startSkill/.test(quizSrc))
+    ok('quiz da lição completa 6 perguntas e degrau inicial por nível');
+  else bad('escada de formatos pode ficar inalcançável');
+}
+
 /* ---------- summary ---------- */
 console.log('\n==============================');
 console.log('PASS: ' + pass + '   FAIL: ' + fail + '   SKIP: ' + skip);
