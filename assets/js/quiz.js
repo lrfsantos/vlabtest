@@ -1,7 +1,7 @@
-import {$,esc,shuffle,normalize,announce,toast} from './utils.js';
-import {D,loadLesson,loadAllLessons} from './data.js';
-import {S,save,today,yesterday} from './store.js';
-import {speaker,pronCue} from './speech.js';
+import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=4';
+import {D,loadLesson,loadAllLessons} from './data.js?v=4';
+import {S,save,today,yesterday} from './store.js?v=4';
+import {speaker,pronCue} from './speech.js?v=4';
 let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],accept:q.accept||[q.answer],full:q.full||q.answer,pt:q.pt||'',explanation:q.explanation||'',label,tries:0});
@@ -32,7 +32,7 @@ export async function missedQuiz(){await loadAllLessons();const qs=[];const byId
 export function startQuiz(qs,{mode:m,form=null,reviewMode=false,done=null}={}){
  if(!qs.length){toast('Nada para praticar aqui ainda');return}
  quiz=qs;idx=0;score=0;xpEarned=0;mode=m;formId=form;review=reviewMode;onDone=done;lastFocus=document.activeElement;
- $('quiz').hidden=false;document.body.style.overflow='hidden';show()}
+ $('quiz').hidden=false;$('quiz').style.display='block';document.body.style.overflow='hidden';show()}
 function show(){const q=quiz[idx];$('qbar').style.width=(idx/quiz.length*100)+'%';
  $('qProgress').setAttribute('aria-valuenow',Math.round(idx/quiz.length*100));
  $('qcount').textContent=(idx+1)+' de '+quiz.length;
@@ -82,4 +82,4 @@ export function report(){const q=quiz[idx];const text='Verb Lab — reportar per
  if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Texto copiado. Envie para o professor.'),()=>toast(text));
  else toast(text)}
 export function quit(){close()}
-export function close(){$('quiz').hidden=true;document.body.style.overflow='';lastFocus?.focus?.();onDone&&onDone()}
+export function close(){$('quiz').hidden=true;$('quiz').style.display='none';document.body.style.overflow='';lastFocus?.focus?.();onDone&&onDone()}

@@ -1,9 +1,9 @@
-import {$,esc,toast,announce} from './utils.js';
-import {D,loadData,loadAllLessons} from './data.js';
-import {S,save,setPref,levelName} from './store.js';
-import {speak} from './speech.js';
-import * as V from './views.js';
-import * as Q from './quiz.js';
+import {$,esc,toast,announce} from './utils.js?v=4';
+import {D,loadData,loadAllLessons} from './data.js?v=4';
+import {S,save,setPref,levelName} from './store.js?v=4';
+import {speak} from './speech.js?v=4';
+import * as V from './views.js?v=4';
+import * as Q from './quiz.js?v=4';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
 let verbQ='',verbCat='Todos',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';
@@ -53,9 +53,9 @@ async function route(){const h=(location.hash||'#/inicio').replace(/^#\//,'');co
   else main.innerHTML=V.home();
  }catch(e){main.innerHTML=`<section class="card"><h1>Não consegui carregar</h1><p>Abra o app por um servidor (GitHub Pages ou localhost). Erro: ${esc(e.message)}</p></section>`}
  V.header();window.scrollTo(0,0)}
-function openSheet(html){lastFocus=document.activeElement;$('sheetBody').innerHTML=html;$('sheet').hidden=false;
+function openSheet(html){lastFocus=document.activeElement;$('sheetBody').innerHTML=html;$('sheet').hidden=false;$('sheet').style.display='flex';
  $('sheet').querySelector('button')?.focus()}
-function closeSheet(){$('sheet').hidden=true;lastFocus?.focus?.()}
+function closeSheet(){$('sheet').hidden=true;$('sheet').style.display='none';lastFocus?.focus?.()}
 async function selftest(){await loadAllLessons();let bad=0,total=0;
  for(const l of Object.values(D.lessons))for(const q of [...l.guidedPractice,...l.reviewQuiz]){total++;
   if(!q.prompt?.includes('___')||!q.options?.includes(q.answer))bad++}

@@ -12,10 +12,10 @@
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Verb Lab">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<link rel="stylesheet" href="assets/css/views.css">
+<link rel="stylesheet" href="assets/css/tokens.css?v=4">
+<link rel="stylesheet" href="assets/css/base.css?v=4">
+<link rel="stylesheet" href="assets/css/components.css?v=4">
+<link rel="stylesheet" href="assets/css/views.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -37,7 +37,7 @@
  <a href="#/erros" data-nav="erros"><span aria-hidden="true">↻</span>Revisar <b id="wrongBadge" hidden></b></a>
  <a href="#/opcoes" data-nav="opcoes"><span aria-hidden="true">⚙</span>Opções</a>
 </nav>
-<div id="quiz" class="quiz" role="dialog" aria-modal="true" aria-labelledby="quizTitle" hidden>
+<div id="quiz" class="quiz" style="display:none" role="dialog" aria-modal="true" aria-labelledby="quizTitle" hidden>
  <div class="quiz-shell">
   <div class="quiz-head"><button type="button" class="icon-btn" data-action="quit-quiz" aria-label="Sair do exercício">✕</button>
   <div class="progress" role="progressbar" aria-label="Progresso do exercício" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qProgress"><i id="qbar"></i></div>
@@ -46,8 +46,8 @@
   <div id="quizBody"></div>
  </div>
 </div>
-<div id="sheet" class="sheet-backdrop" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><button type="button" class="icon-btn sheet-close" data-action="close-sheet" aria-label="Fechar">✕</button><div id="sheetBody"></div></div></div>
+<div id="sheet" class="sheet-backdrop" hidden style="display:none"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><button type="button" class="icon-btn sheet-close" data-action="close-sheet" aria-label="Fechar">✕</button><div id="sheetBody"></div></div></div>
 <div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="assets/js/app.js"></script>
+<script type="module" src="assets/js/app.js?v=4"></script>
 </body></html>
