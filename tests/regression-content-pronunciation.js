@@ -212,7 +212,7 @@ ok('v21 frase: hard work, heard word', sp('Hard work, heard word.') === 'HÁRD U
 ok('P0-19 decimal 3.5 = three point five', /THRÍI PÓINT FÁIV/.test(sp('It costs 3.5 dollars.')), sp('It costs 3.5 dollars.'));
 ok('P0-19 São Paulo não quebra a linha', /SÁU PÁU-lou/.test(sp('She is in São Paulo today.')), sp('She is in São Paulo today.'));
 
-/* ---------- rodada de pronúncia ?v=21: regras travadas ---------- */
+/* ---------- rodada de pronúncia ?v=22: regras travadas ---------- */
 section('Pronúncia v20/v21: vozeamento, GU, acentos, ÉÉ, sons brasileiros, homófonos');
 ok('v20 gives vozeado GUÊVZ (não GUÊVS)', pron.gives === 'GUÊVZ', pron.gives);
 ok('v20 -s final após vozeada não é S seco em gives/lives/has',
@@ -322,6 +322,21 @@ ok('v21 frase: lost LÓST, bus BÂS, work UÂRK',
 ok('v21 legenda sem jargão (sem schwa) e com exemplo brasileiro em cada símbolo',
   !JSON.stringify(brTips['+legend']).match(/schwa/) &&
   brTips['+legend'].every(r => r.symbol && r.pt && r.example));
+
+ok('v22 dicionário expandido: pelo menos 1.570 entradas', Object.keys(pron).length >= 1570,
+  String(Object.keys(pron).length));
+ok('v22 palavras das frases que faltavam: interested/mistake/earlier/agree/lie/lying',
+  pron.interested === 'ÊN-trâs-tid' && pron.mistake === 'mês-TÊIK' && pron.earlier === 'ÂR-li-âr' &&
+  pron.agree === 'â-GRÍI' && pron.lie === 'LÁI' && pron.lying === 'LÁI-ing');
+ok('v22 vocabulário iniciante: husband/bedroom/banana/notebook/weather/supermarket/blue/horse/pants',
+  pron.husband === 'HÂZ-bând' && pron.bedroom === 'BÉD-ruum' && pron.banana === 'bâ-NÉ-nâ' &&
+  pron.notebook === 'NÔUT-bûk' && pron.weather === 'UÉ-dhâr' && pron.supermarket === 'SÚU-pâr-már-kât' &&
+  pron.blue === 'BLÚU' && pron.horse === 'HÓRS' && pron.pants === 'PÉÉNTS');
+ok('v22 convenção nas novas: Â câmera, Ó porta, Ê/ÍI, Û/ÚU, TH/DH',
+  pron.son === 'SÂN' && pron.lock === 'LÓK' && pron.fish === 'FÊSH' && pron.niece === 'NÍIS' &&
+  pron.foot === 'FÛT' && pron.soup === 'SÚUP' && pron.thirsty === 'THÂR-sti' && pron.weather.includes('dh'));
+ok('v22 frase com palavras novas tem linha de pronúncia',
+  sp('My husband is in the bedroom.').includes('HÂZ-bând'), sp('My husband is in the bedroom.'));
 
 console.log('\n' + pass + ' pass / ' + fail + ' fail');
 process.exit(fail ? 1 : 0);
