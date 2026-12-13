@@ -1,7 +1,7 @@
 /* Regressão da integração final (quiz/app/views/utils/data).
    Uso: node tests/regression-integration.js
    Cada teste é nomeado pelo P0 da bateria rigorosa que ele protege.
-   Importa com ?v=20, igual ao navegador, para compartilhar a instância de D. */
+   Importa com ?v=21, igual ao navegador, para compartilhar a instância de D. */
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -21,7 +21,7 @@ function eq(actual,expected,label=''){
   throw new Error(label+' esperado '+JSON.stringify(expected)+', veio '+JSON.stringify(actual));
 }
 
-const {D}=await import('../assets/js/data.js?v=20');
+const {D}=await import('../assets/js/data.js?v=21');
 D.verbs=json('data/verbs.json');D.prep=json('data/prep.json');
 D.alt=json('data/alt-forms.json');D.brTips=json('data/br-tips.json');
 D.pron=json('data/pronunciation.json');D.micro=json('data/micro-keep.json');
@@ -224,7 +224,7 @@ await test('P0-3/P0-16..20 views: também-correto, pronForForm, legenda, estudad
  ok(viewsSrc.includes('em 5 passos'),'Ajuda ainda diz 4 passos');
  const read=D.verbs.find(v=>v.base==='read');
  const sheet=V.verbSheet(read);
- ok(sheet.includes('RÉD')&&sheet.includes('RIID'),'ficha do read sem RIID/RÉD: '+sheet.slice(0,200));
+ ok(sheet.includes('RÉD')&&sheet.includes('RÍID'),'ficha do read sem RÍID/RÉD: '+sheet.slice(0,200));
  ok(sheet.includes('Como ler a pronúncia'),'ficha sem legenda');
 });
 

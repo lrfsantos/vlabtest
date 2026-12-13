@@ -5,7 +5,7 @@
   "pt": "olhar para",
   "exEn": "I look at my phone.",
   "exPt": "Olho para meu celular.",
-  "pron": "LÚK ÉT",
+  "pron": "LÛK ÉT",
   "verb": "look"
  },
  {
@@ -14,7 +14,7 @@
   "pt": "procurar",
   "exEn": "I look for my keys.",
   "exPt": "Procuro minhas chaves.",
-  "pron": "LÚK FÓR",
+  "pron": "LÛK FÓR",
   "verb": "look"
  },
  {
@@ -23,7 +23,7 @@
   "pt": "tomar conta de (criança, animal, casa)",
   "exEn": "I look after my dog.",
   "exPt": "Cuido do meu cachorro.",
-  "pron": "LÚK ÉF-târ",
+  "pron": "LÛK ÉF-târ",
   "verb": "look",
   "synonyms": [
    "take_care"
@@ -53,7 +53,7 @@
   "pt": "superar",
   "exEn": "I get over a cold fast.",
   "exPt": "Me recupero de um resfriado rápido.",
-  "pron": "GUÉT ÔU-ver",
+  "pron": "GUÉT ÔU-vâr",
   "verb": "get"
  },
  {
@@ -62,7 +62,7 @@
   "pt": "vestir / colocar",
   "exEn": "I put on my shoes.",
   "exPt": "Calço meus sapatos.",
-  "pron": "PÚT ÂN",
+  "pron": "PÛT ÓN",
   "verb": "put"
  },
  {
@@ -80,7 +80,7 @@
   "pt": "ligar",
   "exEn": "I turn on the light.",
   "exPt": "Ligo a luz.",
-  "pron": "TÂRN ÂN",
+  "pron": "TÂRN ÓN",
   "verb": "turn"
  },
  {
@@ -128,7 +128,7 @@
   "pt": "arrumar / limpar",
   "exEn": "I clean up my room.",
   "exPt": "Arrumo meu quarto.",
-  "pron": "KLÍIN ÂP",
+  "pron": "KLÊIN ÂP",
   "verb": "clean"
  },
  {
@@ -137,7 +137,7 @@
   "pt": "trabalhar em",
   "exEn": "I work on my English.",
   "exPt": "Trabalho no meu inglês.",
-  "pron": "UÂRK ÂN",
+  "pron": "UÂRK ÓN",
   "verb": "work"
  },
  {
@@ -146,7 +146,7 @@
   "pt": "cuidar de (pessoa, saúde, problema)",
   "exEn": "I take care of my mom.",
   "exPt": "Cuido da minha mãe.",
-  "pron": "TÊIK KÉÂR âv",
+  "pron": "TÊIK KÉR âv",
   "verb": "take",
   "synonyms": [
    "look_after"
@@ -170,7 +170,7 @@
   "pt": "entrar",
   "exEn": "I come in after lunch.",
   "exPt": "Entro depois do almoço.",
-  "pron": "KÂM ÍN",
+  "pron": "KÂM ÊN",
   "verb": "come"
  },
  {
@@ -179,7 +179,7 @@
   "pt": "adiar",
   "exEn": "I put off my trip.",
   "exPt": "Adio minha viagem.",
-  "pron": "PÚT ÓF",
+  "pron": "PÛT ÓF",
   "verb": "put"
  },
  {
@@ -188,7 +188,7 @@
   "pt": "aguardar com expectativa",
   "exEn": "I look forward to Sunday.",
   "exPt": "Aguardo ansioso por domingo.",
-  "pron": "LÚK FÓR-uârd tâ",
+  "pron": "LÛK FÓR-uârd tâ",
   "verb": "look"
  }
 ]

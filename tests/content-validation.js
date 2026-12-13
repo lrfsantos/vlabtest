@@ -204,7 +204,7 @@ else {
 /* ---------- 9. Service worker cache version ---------- */
 section('Service worker');
 const sw = fs.existsSync(path.join(ROOT, 'sw.js')) ? fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8') : '';
-if (/VERSION = 'v20'/.test(sw) && /verb-lab:/.test(sw)) ok('cache versionado e com escopo (v20)');
+if (/VERSION = 'v21'/.test(sw) && /verb-lab:/.test(sw)) ok('cache versionado e com escopo (v21)');
 else bad('sw.js: cache sem versão v41');
 
 
@@ -272,15 +272,15 @@ section('Auditoria de pronúncia');
   const dup = keys.filter((k, i) => keys.indexOf(k) !== i);
   if (!dup.length) ok('nenhuma chave duplicada em pronunciation.json');
   else bad('chaves duplicadas em pronunciation.json', [...new Set(dup)].join(', '));
-  // convenção: sílaba forte em MAIÚSCULAS, -ing átono em minúsculas, II/UU longos
-  const semTonica = entries.filter(([, v]) => !/[A-ZÁÉÍÓÚÂÊÔÃÕ]/.test(v));
+  // convenção: sílaba forte em MAIÚSCULAS, -ing átono em minúsculas, ÍI/ÚU longos
+  const semTonica = entries.filter(([, v]) => !/[A-ZÁÉÊÓÛÂÊÔÃÕ]/.test(v));
   if (!semTonica.length) ok('toda pronúncia marca a sílaba forte em maiúsculas');
   else bad('pronúncia sem sílaba forte marcada', semTonica.map(x => x[0]).join(', '));
   const ingCaps = entries.filter(([, v]) => /ING$/.test(v));
   if (!ingCaps.length) ok('nenhum -ing átono em maiúsculas');
   else bad('-ing em maiúsculas', ingCaps.map(x => x[0]).join(', '));
-  const longaAcentuada = entries.filter(([, v]) => /ÍI|ÚU/.test(v) && !/^IÚU/.test(v));
-  if (!longaAcentuada.length) ok('vogal longa como II/UU (Í/Ú só para vogal curta)');
+  const longaAcentuada = entries.filter(([, v]) => /ÛU|ÊÊ/.test(v));
+  if (!longaAcentuada.length) ok('vogal longa como ÍI/ÚU (Ê/Û só para vogal curta)');
   else bad('vogal longa com acento', longaAcentuada.map(x => x[0] + '=' + x[1]).join(', '));
   const poliCaps = entries.filter(([, v]) => v.includes('-') && v === v.toUpperCase());
   if (!poliCaps.length) ok('nenhuma palavra polissílaba toda em maiúsculas');
@@ -390,8 +390,8 @@ section('Revisão espaçada, produção e reportar erro');
   if (/verb-lab-v41-srs|set\(P,'srs'/.test(storeSrc) && !/set\('verb-lab-v3[56]-','srs'/.test(storeSrc))
     ok('SRS persiste só na chave v41 nova (rollback sem perda de progresso)');
   else bad('SRS persistência');
-  if (/VERSION = 'v20'/.test(sw) && /study\.js\?v=20/.test(sw) && /\?v=20/.test(html) && !/\?v=12/.test(html + sw))
-    ok('assets em ?v=20 e study.js no cache do service worker');
+  if (/VERSION = 'v21'/.test(sw) && /study\.js\?v=21/.test(sw) && /\?v=21/.test(html) && !/\?v=12/.test(html + sw))
+    ok('assets em ?v=21 e study.js no cache do service worker');
   else bad('versão de assets/cache');
   // toda lição tem frases produzíveis suficientes reaproveitando conteúdo
   const producivel = (full, pt) => {
@@ -602,7 +602,7 @@ section('Redesign: caderno de laboratório editorial');
 }
 
 
-/* ---------- 16. Regressões P0 da bateria rigorosa (?v=20) ---------- */
+/* ---------- 16. Regressões P0 da bateria rigorosa (?v=13) ---------- */
 section('Regressões P0 nomeadas');
 {
   const {execFileSync}=require('child_process');
@@ -613,7 +613,7 @@ section('Regressões P0 nomeadas');
   const files=['index.html','sw.js',...fs.readdirSync(path.join(ROOT,'assets/js')).map(f=>'assets/js/'+f)];
   const versions=new Set();
   files.forEach(f=>{const s=fs.readFileSync(path.join(ROOT,f),'utf8');[...s.matchAll(/\?v=(\d+)/g)].forEach(m=>versions.add(m[1]));});
-  if(versions.size===1&&versions.has('20'))ok('consistência ?v=20 em index, SW e todos os imports JS');
+  if(versions.size===1&&versions.has('21'))ok('consistência ?v=21 em index, SW e todos os imports JS');
   else bad('consistência ?v=',[...versions].join(','));
 }
 

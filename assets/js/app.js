@@ -1,9 +1,9 @@
-import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=20';
-import {D,loadData,loadAllLessons} from './data.js?v=20';
-import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,isLessonStudied,lessonState,today} from './store.js?v=20';
-import {speak} from './speech.js?v=20';
-import * as V from './views.js?v=20';
-import * as Q from './quiz.js?v=20';
+import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=21';
+import {D,loadData,loadAllLessons} from './data.js?v=21';
+import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,isLessonStudied,lessonState,today} from './store.js?v=21';
+import {speak} from './speech.js?v=21';
+import * as V from './views.js?v=21';
+import * as Q from './quiz.js?v=21';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
 let verbQ='',verbCat='Todos',lessonQ='',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';

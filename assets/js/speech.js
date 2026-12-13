@@ -1,4 +1,4 @@
-import {esc,toast,icon} from './utils.js?v=20';import {pronFor,D} from './data.js?v=20';
+import {esc,toast,icon} from './utils.js?v=21';import {pronFor,D} from './data.js?v=21';
 let voice=null,local=[];
 function init(){try{const vs=speechSynthesis.getVoices();local=vs.filter(v=>v.localService&&v.lang?.toLowerCase().startsWith('en'));
  voice=vs.find(v=>v.lang?.toLowerCase().replace('_','-')==='en-us'&&v.localService)||vs.find(v=>v.lang?.toLowerCase().startsWith('en'))||null}catch{}}
@@ -55,12 +55,12 @@ const WEAK={the:'dhâ',a:'â',an:'ân',to:'tâ',of:'âv',for:'fâr',at:'ât',by:
  has:'hâz',had:'hâd',do:'dâ',does:'dâz',did:'did',will:'uil',would:'uúd',can:'kân',could:'kúd',
  should:'shúd',must:'mâst',may:'mêi',might:'máit',shall:'shâl',he:'hii',she:'shii',it:'it',
  we:'uii',they:'dhêi',you:'iuu',i:'ái',me:'mii',him:'him',her:'hâr',us:'âs',them:'dhêm',
- my:'mái',your:'iór',his:'hiz',its:'its',our:'áu-âr',their:'dhéâr',this:'dhis',that:'dhât',
- there:'dhéâr',here:'híâr',in:'in',on:'ân',with:'uidh',from:'frâm',about:'â-báut',into:'ín-tu',
- been:'bin',being:'bii-ing',because:'bi-kâz',so:'sôu',when:'uén',where:'uéâr',what:'uât'};
-const STRONG={have:'HÉÉV',has:'HÉÉZ',had:'HÉÉD',do:'DUU',does:'DÂZ',did:'DÍD',can:'KÉÉN',
- will:'UÍL',would:'UÚD',could:'KÚD',should:'SHÚD',must:'MÂST',may:'MÊI',might:'MÁIT',
- am:'ÉÉM',is:'ÍZ',are:'ÂR',was:'UÂZ',were:'UÂR',shall:'SHÉÉL'};
+ my:'mái',your:'iór',his:'hiz',its:'its',our:'áu-âr',their:'dhâr',this:'dhis',that:'dhât',
+ there:'dhâr',here:'hîâr',in:'in',on:'ân',with:'uidh',from:'frâm',about:'â-báut',into:'ín-tu',
+ been:'bin',being:'bii-ing',because:'bi-kâz',so:'sôu',when:'uén',where:'uâr',what:'uót'};
+const STRONG={have:'HÉÉV',has:'HÉÉZ',had:'HÉÉD',do:'DÚU',does:'DÂZ',did:'DÊD',can:'KÉÉN',
+ will:'UÊL',would:'UÛD',could:'KÛD',should:'SHÛD',must:'MÂST',may:'MÊI',might:'MÁIT',
+ am:'ÉÉM',is:'ÊZ',are:'ÁR',was:'UÓZ',were:'UÂR',shall:'SHÉÉL'};
 const NUM1=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve',
  'thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
 const NUM10=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
@@ -112,19 +112,19 @@ function heteronymPron(low,prev,next,all){
  const has=(...ws)=>ws.some(w=>all.includes(w));
  switch(low){
   case 'read': /* passado/particípio RÉD: have/has/had read ou marcador de passado */
-   return (['have','has','had'].includes(prev)||has('yesterday','ago')||/last (night|week|month|year)/.test(all.join(' ')))?'RÉD':'RIID';
-  case 'live': return ['music','show','concert','tv','broadcast','performance','stream','game','news','football'].includes(next)||(prev==='on'&&next==='tv')?'LÁIV':'LÍV';
+   return (['have','has','had'].includes(prev)||has('yesterday','ago')||/last (night|week|month|year)/.test(all.join(' ')))?'RÉD':'RÍID';
+  case 'live': return ['music','show','concert','tv','broadcast','performance','stream','game','news','football'].includes(next)||(prev==='on'&&next==='tv')?'LÁIV':'LÊV';
   case 'close': return next==='to'||(['is','are','was','were','am','be','very','so','too'].includes(prev)&&(!next||['to','now','today'].includes(next)))?'KLÔUS':'KLÔUZ';
   case 'use': return ['no','the','a','an','any','much'].includes(prev)&&(!next||['to','of','for'].includes(next))?'IÚUS':'IÚUZ';
   case 'present': return ['perfect','day','time','situation'].includes(next)||['a','an','the','this','that','my','your','his','her','our','their'].includes(prev)?'PRÉ-zânt':'pri-ZÉNT';
-  case 'project': return AUX_PREV.has(prev)?'prâ-DJÉKT':'PRÂ-djekt';
+  case 'project': return AUX_PREV.has(prev)?'prâ-DJÉKT':'PRÓ-djekt';
   case 'perfect': /* imperativo inicial: Perfect your English = verbo; a perfect day = adjetivo */
    return (AUX_PREV.has(prev)||(!prev&&['your','my','his','her','their','our','the','it','this','that'].includes(next)))?'pâr-FÉKT':'PÂR-fikt';
   case 'lead': return ['pipe','poisoning','paint'].includes(next)||prev==='of'?'LÉD':'LIID';
-  case 'wind': return next==='up'||AUX_PREV.has(prev)?'UÁIND':'UÍND';
-  case 'tear': return next==='up'||AUX_PREV.has(prev)?'TÉR':'TÉÂR';
+  case 'wind': return next==='up'||AUX_PREV.has(prev)?'UÁIND':'UÊND';
+  case 'tear': return next==='up'||AUX_PREV.has(prev)?'TÉR':'TÉR';
   case 'minute': return ['detail','difference','amount'].includes(next)?'mai-NIÚUT':'MÍ-nit';
-  case 'lives': return ['their','our','many','the','these','those'].includes(prev)?'LÁIVZ':'LÍVZ';
+  case 'lives': return ['their','our','many','the','these','those'].includes(prev)?'LÁIVZ':'LÊVZ';
   case 'wound': return next==='up'?'UÁUND':'UUND';
   case 'graduate': return ['student','students','school','degree'].includes(next)?'GRÉ-dju-ât':'GRÉ-dju-êit';
   case 'that': /* conjunção fraca dhât; demonstrativo antes de substantivo dhét */
