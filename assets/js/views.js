@@ -1,8 +1,8 @@
-import {esc,shuffle} from './utils.js?v=10';
-import {D,allForms,loadLesson,pronFor} from './data.js?v=10';
-import {S,levelName,xpLevel,today,last7Days} from './store.js?v=10';
-import {speaker,pronCue,sentencePron,canRecognize} from './speech.js?v=10';
-import {srsSummary} from './study.js?v=10';
+import {esc,shuffle} from './utils.js?v=11';
+import {D,allForms,loadLesson,pronFor,curriculumLevels,curriculumPath,lessonMeta} from './data.js?v=11';
+import {S,levelName,xpLevel,today,last7Days} from './store.js?v=11';
+import {speaker,pronCue,sentencePron,canRecognize} from './speech.js?v=11';
+import {srsSummary,levelProgress,currentLevel,nextInPath} from './study.js?v=11';
 export const lessonDone=id=>!!(S.lessonsDone[id]||S.done.scores[id]||S.seen[today+'_'+id+'_seen']);
 export function header(){document.getElementById('xpPill').textContent=S.xp+' XP';
  document.getElementById('streakPill').textContent='Sequência '+S.streak+(S.streak===1?' dia':' dias');
@@ -11,10 +11,14 @@ export function header(){document.getElementById('xpPill').textContent=S.xp+' XP
  b.hidden=!n;b.textContent=n}
 const PT={'present-simple':'Presente simples','present-continuous':'Presente contínuo','present-perfect':'Presente perfeito','present-perfect-continuous':'Presente perfeito contínuo','past-simple':'Passado simples','past-continuous':'Passado contínuo','past-perfect':'Passado perfeito','past-perfect-continuous':'Passado perfeito contínuo','future-simple':'Futuro com will','future-continuous':'Futuro contínuo','future-perfect':'Futuro perfeito','future-perfect-continuous':'Futuro perfeito contínuo','going-to':'Futuro com going to','present-for-future':'Presente com valor de futuro','modals':'Verbos modais','conditionals':'Condicionais','passive':'Voz passiva','verb-patterns':'Padrões com verbos','phrasal-verbs':'Phrasal verbs'};
 export const formPt=f=>PT[f.id]||f.name;
-function nextLesson(){if(!S.xp&&!allForms().some(f=>lessonDone(f.id)))return allForms()[0];return allForms().find(f=>f.id===S.form&&!lessonDone(f.id))||allForms().find(f=>!lessonDone(f.id))||allForms()[0]}
+const doneIds=()=>allForms().filter(f=>lessonDone(f.id)).map(f=>f.id);
+function nextLesson(){const n=nextInPath(curriculumPath('verbs'),doneIds(),'verbs');
+ return allForms().find(f=>f.id===(n&&n.id))||allForms()[0]}
 export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDone(f.id)).length,total=allForms().length;
  const dueN=srsSummary(S.srs,today).due,first=!S.xp&&!done,nxtDone=lessonDone(nxt.id);
- return `<section class="card hero"><span class="tag">${first?'Comece aqui':esc(levelName())}</span>
+ const cur=currentLevel(curriculumLevels(),curriculumPath('verbs'),doneIds(),'verbs');
+ const curTag=cur?`Nível ${cur.level.order} • ${esc(cur.level.name)}`:esc(levelName());
+ return `<section class="card hero"><span class="tag">${first?'Comece aqui • ':''}${curTag}</span>
  <h1>${esc(formPt(nxt))}</h1><p class="muted" lang="en">${esc(nxt.name)}</p>
  <div class="actions">${nxtDone
   ?`<button class="btn-primary" data-action="quiz-lesson" data-id="${nxt.id}">Praticar</button>
@@ -22,7 +26,7 @@ export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDo
   :`<a class="btn-primary" href="#/licao/${nxt.id}">▶ ${first?'Estudar a primeira lição':'Estudar a lição'}</a>
     <button class="btn-soft" data-action="quiz-lesson" data-id="${nxt.id}">Praticar</button>`}</div>
  <div class="progress" role="progressbar" aria-label="Lições concluídas" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" style="margin-top:1.2rem"><i style="width:${done/total*100}%"></i></div>
- <p class="muted">${done} de ${total} lições concluídas</p>
+ <p class="muted">${done} de ${total} lições concluídas${cur?` • Neste nível: ${cur.done} de ${cur.total}`:''}</p>
  <div class="goal-line"><div class="progress" role="progressbar" aria-label="Meta de XP de hoje" aria-valuemin="0" aria-valuemax="${S.daily.goal}" aria-valuenow="${Math.min(S.daily.xp,S.daily.goal)}"><i style="width:${Math.min(100,S.daily.xp/S.daily.goal*100)}%"></i></div>
  <span>${S.daily.xp>=S.daily.goal?'✓ Meta de hoje cumprida':'Meta de hoje'}: ${S.daily.xp} de ${S.daily.goal} XP</span>
  <span class="week-dots" role="img" aria-label="Últimos 7 dias: ${last7Days().filter(d=>d.practiced).length} com prática">${last7Days().map(d=>`<span class="day-dot${d.practiced?' on':''}${d.isToday?' today':''}" title="${d.label}${d.practiced?' — praticou':''}">${d.label[0].toUpperCase()}</span>`).join('')}</span></div>
@@ -32,26 +36,45 @@ export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDo
   <a class="lesson-row" href="#/dia/pres"><span><strong>Verbos de hoje</strong><small>3 verbos para estudar e praticar</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>
   <button class="lesson-row" data-action="keep" style="text-align:left"><span><strong>Revisão rápida</strong><small>Perguntas do seu nível, cerca de 5 minutos</small></span><span aria-hidden="true" style="margin-left:auto">›</span></button>
   ${dueN?`<a class="lesson-row" href="#/erros"><span><strong>Revisão de hoje</strong><small>${dueN} item(ns) vencendo hoje</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>`:''}
-  <a class="lesson-row" href="#/licoes"><span><strong>Todas as lições</strong><small>Presente, passado, futuro e construções</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>
+  <a class="lesson-row" href="#/licoes"><span><strong>Todas as lições</strong><small>19 lições em 4 níveis, na ordem de estudo</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>
  </div>`}
-function groupHtml(g,forms=g.forms){const done=g.forms.filter(f=>lessonDone(f.id)).length;
- return `<section aria-labelledby="g-${g.id}"><div class="group-head"><div><h3 id="g-${g.id}">${esc(g.name)}</h3>
- <p class="muted">${esc(g.desc)}</p></div><span class="tag">${done} de ${g.forms.length} concluídas</span></div>
- <div class="progress" role="progressbar" aria-label="Progresso em ${esc(g.name)}" aria-valuemin="0" aria-valuemax="${g.forms.length}" aria-valuenow="${done}"><i style="width:${g.forms.length?done/g.forms.length*100:0}%"></i></div>
- <div class="grid" style="margin-top:1rem">${forms.map((f,i)=>`<a class="lesson-row ${lessonDone(f.id)?'done':''}" href="#/licao/${f.id}">
-  <span class="num" aria-hidden="true">${lessonDone(f.id)?'✓':i+1}</span><span><strong>${esc(f.name)}</strong>
-  <small>${lessonDone(f.id)?'Concluída — toque para revisar ou praticar':'Toque para estudar a lição'}</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>`).join('')}</div></section>`}
+/* Lista agrupada pelo mapa de níveis, na ordem de estudo recomendada.
+   Pré-requisito é orientação, não trava: toda lição continua abrindo. */
+function levelHtml(prog,forms){
+ const {level,total,done}=prog;
+ const byId=new Map(allForms().map(f=>[f.id,f]));
+ const rows=forms.map(f=>{
+  const missing=(f.prerequisites||[]).filter(id=>!lessonDone(id))
+   .map(id=>formPt(byId.get(id)||{id,name:id}));
+  const status=lessonDone(f.id)?'Concluída — toque para revisar ou praticar'
+   :missing.length?'Antes desta: '+missing.join(', '):'Toque para estudar a lição';
+  return `<a class="lesson-row ${lessonDone(f.id)?'done':''}" href="#/licao/${f.id}">
+  <span class="num" aria-hidden="true">${lessonDone(f.id)?'✓':f.order}</span><span><strong>${esc(formPt(f))}</strong>
+  <small lang="en">${esc(f.name)}</small><small>${esc(status)}</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>`}).join('');
+ return `<section aria-labelledby="lv-${level.id}"><div class="group-head"><div>
+ <h3 id="lv-${level.id}">Nível ${level.order} • ${esc(level.name)}</h3>
+ <p class="muted">${esc(level.desc)}</p></div><span class="tag">${done} de ${total} concluídas</span></div>
+ <div class="progress" role="progressbar" aria-label="Progresso no nível ${esc(level.name)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${total?done/total*100:0}%"></i></div>
+ <div class="grid" style="margin-top:1rem">${rows}</div></section>`}
 export function lessonsPage(q=''){const query=q.trim().toLowerCase();
- const groups=D.curriculum.groups.map(g=>({g,forms:g.forms.filter(f=>!query||(f.name+' '+formPt(f)).toLowerCase().includes(query))})).filter(x=>x.forms.length);
- return `<h1>Lições</h1><label for="lessonSearch">Buscar lição</label>
+ const forms=allForms(),byId=new Map(forms.map(f=>[f.id,f]));
+ const prog=levelProgress(curriculumLevels(),curriculumPath('verbs'),doneIds(),'verbs')
+  .map(g=>({...g,forms:g.items.map(p=>byId.get(p.id)).filter(Boolean)
+   .filter(f=>!query||(f.name+' '+formPt(f)+' '+(f.level?f.level.name:'')).toLowerCase().includes(query))}))
+  .filter(g=>g.forms.length);
+ return `<h1>Lições</h1><p class="muted">Na ordem de estudo recomendada, do Nível 1 ao Nível 4. Você pode abrir qualquer lição.</p>
+ <label for="lessonSearch">Buscar lição</label>
  <input id="lessonSearch" type="search" value="${esc(q)}" placeholder="Ex.: present, passado, modais" autocomplete="off">
- ${groups.map(x=>groupHtml(x.g,x.forms)).join('')||'<p>Nenhuma lição encontrada.</p>'}`}
+ ${prog.map(g=>levelHtml(g,g.forms)).join('')||'<p>Nenhuma lição encontrada.</p>'}`}
 const ex=(en,pt)=>`<div class="example"><div class="en" lang="en">${esc(en)}</div>${sentencePron(en)}<div class="muted">${esc(pt||'')}</div><div class="actions">${speaker(en)}</div></div>`;
 const acc=(title,open,body)=>body?`<details class="acc" ${open?'open':''}><summary>${esc(title)}<span aria-hidden="true">⌄</span></summary><div class="acc-body">${body}</div></details>`:'';
 export async function lessonPage(id){const l=await loadLesson(id);S.form=id;const done=lessonDone(id);
+ const meta=lessonMeta(id),total=allForms().length;
+ const pre=(meta&&meta.prerequisites||[]).map(pid=>allForms().find(f=>f.id===pid)).filter(Boolean);
  const rows=a=>(a||[]).map(x=>`<p><strong>${esc(x.pt||x.section||'')}</strong></p>${x.pattern?`<p class="tag" lang="en">${esc(x.pattern)}</p>`:''}${x.example?ex(x.example,''):''}${(x.examples||[]).map(e=>ex(e.en,e.pt)).join('')}`).join('');
  return `<p><a href="#/licoes">← Todas as lições</a></p><section class="card hero">
- <span class="tag">${esc(l.namePt)}</span><h1 lang="en">${esc(l.name)}</h1><p>${esc(l.summaryPt)}</p>
+ <span class="tag">${esc(l.namePt)}</span>${meta&&meta.level?` <span class="tag">Nível ${meta.level.order} • ${esc(meta.level.name)} • Lição ${meta.order} de ${total}</span>`:''}<h1 lang="en">${esc(l.name)}</h1><p>${esc(l.summaryPt)}</p>
+ ${pre.length?`<p class="muted">Antes desta: ${pre.map(f=>`<a href="#/licao/${f.id}">${esc(formPt(f))}</a>${lessonDone(f.id)?' ✓':''}`).join(' • ')}</p>`:''}
  ${l.aux?`<p>Forma-chave: <strong lang="en">${esc(l.aux)}</strong></p>`:''}
  <div class="actions">${done
   ?`<button class="btn-primary" data-action="quiz-lesson" data-id="${l.id}">Praticar</button>
@@ -139,7 +162,7 @@ export function chartPage(){const rows=D.verbs.filter(v=>v.irr).map(v=>`<tr><td 
  <thead><tr><th scope="col">Base</th><th scope="col">Passado</th><th scope="col">Particípio</th><th scope="col">Português</th></tr></thead><tbody>${rows}</tbody></table></div>`}
 export function helpPage(){return `<h1>Ajuda e guia</h1><section class="card">
  <h2>Como usar, em 4 passos</h2><ol>
- <li><strong>Início:</strong> toque em “Estudar a lição” para abrir a próxima lição.</li>
+ <li><strong>Início:</strong> toque em “Estudar a lição” para abrir a próxima lição do seu nível. As lições seguem a ordem do Nível 1 ao Nível 4, mas você pode abrir qualquer uma.</li>
  <li><strong>Estude:</strong> leia os usos e ouça os exemplos com o botão “Ouvir”.</li>
  <li><strong>Pratique:</strong> responda às perguntas. Você tem uma segunda chance em cada pergunta.</li>
  <li><strong>Revise:</strong> o que você erra ou pratica volta na aba “Revisar” depois de 1, 3, 7 e 21 dias, até fixar.</li>

@@ -411,3 +411,80 @@ elogiado) sem regressão.
   cobrem quem não consegue arrastar.
 - Ouvir a frase-alvo no montar facilita a ordem (é ajuda de escuta pedida
   pelo usuário); quem quiser desafio pode simplesmente não tocar.
+
+## Mapa de níveis / currículo (?v=11) — só ambiente de teste
+
+As 19 lições ganharam nível, ordem de estudo recomendada e pré-requisitos em
+`data/curriculum.json` (`levels` + `path`), sem renomear id nem tocar no
+progresso salvo. Pré-requisito é orientação, não trava: toda lição continua
+abrindo para quem quer pular.
+
+### Mapa (5/5/5/4)
+
+- **Nível 1 • Começando** — presente, passado e futuro para o dia a dia:
+  1. Presente simples · 2. Presente contínuo (antes: 1) ·
+  3. Passado simples (antes: 1) · 4. Futuro com going to (antes: 2) ·
+  5. Futuro com will (antes: 4)
+- **Nível 2 • Básico** — andamento no passado, experiências, modais:
+  6. Passado contínuo (antes: 3, 2) · 7. Presente perfeito (antes: 3) ·
+  8. Verbos modais (antes: 1, 3) · 9. Padrões com verbos (antes: 1, 2) ·
+  10. Phrasal verbs (antes: 1, 3)
+- **Nível 3 • Intermediário** — planos, duração até agora, hipóteses, passiva:
+  11. Presente com valor de futuro (antes: 1, 2, 4) ·
+  12. Presente perfeito contínuo (antes: 2, 7) ·
+  13. Passado perfeito (antes: 3, 7) ·
+  14. Condicionais (antes: 3, 5, 8, 13) ·
+  15. Voz passiva (antes: 1, 3, 7)
+- **Nível 4 • Avançado** — formas perfeitas e contínuas de prazo/duração:
+  16. Futuro contínuo (antes: 5, 2) · 17. Futuro perfeito (antes: 5, 7) ·
+  18. Passado perfeito contínuo (antes: 6, 13, 12) ·
+  19. Futuro perfeito contínuo (antes: 16, 17, 12)
+
+### Onde aparece
+
+- **Lista de lições:** agrupada por nível (cabeçalho "Nível N • nome",
+  descrição funcional, selo e barra "X de Y concluídas"), lições na ordem
+  1–19 com nome em português primeiro, inglês embaixo e "Antes desta: …"
+  quando falta pré-requisito. Busca continua funcionando e também acha pelo
+  nome do nível.
+- **Home:** selo compacto "Nível N • nome" no cartão principal (com
+  "Comece aqui" para quem nunca usou) e "Neste nível: X de Y" na linha de
+  progresso existente — nenhum cartão novo. A próxima lição é a primeira não
+  concluída na ordem recomendada; nível atual é o nível dela (tudo concluído:
+  Nível 4).
+- **Página da lição:** selo "Nível N • nome • Lição K de 19" e linha
+  "Antes desta:" com links para os pré-requisitos (✓ nos já concluídos).
+- **Ajuda:** passo 1 explica a ordem Nível 1→4 sem travar a escolha livre.
+
+### Como uma trilha nova entra (vocabulário, escuta, leitura)
+
+Níveis são globais (`levels`); cada lição do `path` tem `track`, `level`,
+`order` e `prerequisites`. Para uma trilha nova: criar os JSONs das lições,
+adicionar os itens ao `path` com o novo `track` (ex.: `"vocabulary"`),
+registrar a trilha em `tracks` e ligar a navegação à trilha. Só trilha com
+lição aparece (`tracksWithLessons()` em `data.js`; `pathByLevel`/`levelProgress`
+em `study.js` já filtram por trilha) — nada de tela "em breve" vazia. A lógica
+pura do mapa mora em `assets/js/study.js` (testável em Node, sem DOM/rede).
+
+### Testes
+
+- `node tests/content-validation.js`: **PASS 77, FAIL 0** (9 validações novas:
+  4 níveis únicos, toda lição com nível/ordem únicos, pré-requisitos válidos
+  e anteriores, ordem 1–19, progresso por nível 5/5/5/4 + nível atual +
+  próxima lição com a lógica real de `study.js`, pulo sem trava, trilha
+  futura sem tela vazia, interface por nível, ids/progresso intactos;
+  assets ?v=11).
+- `node --check` em todos os JS + sw.js: OK. Home, lista e página de lição
+  renderizadas em Node para conferir os textos do mapa.
+
+### Limitações honestas
+
+- O nível é do currículo de verbos, não uma certificação (não é CEFR): diz
+  onde o aluno está neste programa, não o nível geral de inglês dele.
+- Quem já tinha progresso espalhado (ex.: concluiu lição avançada sem as
+  básicas) vê a próxima lição voltar à primeira não concluída — é a
+  orientação do mapa; nada é apagado nem travado.
+- O selo do topo (Começando/Construindo/Avançado) continua sendo o nível de
+  prática escolhido pelo aluno para a dificuldade das perguntas; o nível do
+  mapa é o da trilha de lições. São coisas diferentes com nomes parecidos —
+  se confundir em teste real, renomear um dos dois.

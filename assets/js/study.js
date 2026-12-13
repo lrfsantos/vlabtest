@@ -138,3 +138,37 @@ export function reportText(q){
  if(q.pt)lines.push('Tradução: '+q.pt);
  return lines.join('\n');
 }
+
+/* ---------- Mapa de níveis (currículo) ---------- */
+/* levels: [{id,name,order,desc}] globais; path: [{id,track,level,order,
+   prerequisites}] na ordem de estudo recomendada. Trilha futura (vocabulário,
+   escuta, leitura) entra como itens novos no path com outro track, reusando
+   os mesmos níveis — sem tela vazia: só aparece trilha que tem lição. */
+export function pathByLevel(levels,path,track){
+ const items=(path||[]).filter(p=>!track||p.track===track)
+  .slice().sort((a,b)=>a.order-b.order);
+ return (levels||[]).slice().sort((a,b)=>a.order-b.order)
+  .map(level=>({level,items:items.filter(p=>p.level===level.id)}))
+  .filter(g=>g.items.length);
+}
+export function levelProgress(levels,path,doneIds,track){
+ const done=new Set(doneIds||[]);
+ return pathByLevel(levels,path,track).map(({level,items})=>({
+  level,items,total:items.length,
+  done:items.filter(p=>done.has(p.id)).length,
+  next:items.find(p=>!done.has(p.id))||null,
+ }));
+}
+/* Nível atual = nível da próxima lição não concluída na ordem recomendada.
+   Tudo concluído: último nível, com next=null. */
+export function currentLevel(levels,path,doneIds,track){
+ const prog=levelProgress(levels,path,doneIds,track);
+ if(!prog.length)return null;
+ return prog.find(g=>g.next)||prog[prog.length-1];
+}
+export function nextInPath(path,doneIds,track){
+ const done=new Set(doneIds||[]);
+ const items=(path||[]).filter(p=>!track||p.track===track)
+  .slice().sort((a,b)=>a.order-b.order);
+ return items.find(p=>!done.has(p.id))||items[0]||null;
+}

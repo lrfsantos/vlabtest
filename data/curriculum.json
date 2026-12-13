@@ -2,6 +2,222 @@
   "app": "Verb Lab",
   "version": "v41-overhaul",
   "lang": "pt-BR",
+  "levels": [
+    {
+      "id": "comecando",
+      "name": "Começando",
+      "order": 1,
+      "desc": "Presente, passado e futuro para falar do dia a dia e de planos."
+    },
+    {
+      "id": "basico",
+      "name": "Básico",
+      "order": 2,
+      "desc": "Ações em andamento no passado, experiências, modais e combinações comuns."
+    },
+    {
+      "id": "intermediario",
+      "name": "Intermediário",
+      "order": 3,
+      "desc": "Planos com presente, duração até agora, hipóteses e voz passiva."
+    },
+    {
+      "id": "avancado",
+      "name": "Avançado",
+      "order": 4,
+      "desc": "Formas perfeitas e contínuas para prazos e duração no passado e no futuro."
+    }
+  ],
+  "path": [
+    {
+      "id": "present-simple",
+      "track": "verbs",
+      "level": "comecando",
+      "order": 1,
+      "prerequisites": []
+    },
+    {
+      "id": "present-continuous",
+      "track": "verbs",
+      "level": "comecando",
+      "order": 2,
+      "prerequisites": [
+        "present-simple"
+      ]
+    },
+    {
+      "id": "past-simple",
+      "track": "verbs",
+      "level": "comecando",
+      "order": 3,
+      "prerequisites": [
+        "present-simple"
+      ]
+    },
+    {
+      "id": "going-to",
+      "track": "verbs",
+      "level": "comecando",
+      "order": 4,
+      "prerequisites": [
+        "present-continuous"
+      ]
+    },
+    {
+      "id": "future-simple",
+      "track": "verbs",
+      "level": "comecando",
+      "order": 5,
+      "prerequisites": [
+        "going-to"
+      ]
+    },
+    {
+      "id": "past-continuous",
+      "track": "verbs",
+      "level": "basico",
+      "order": 6,
+      "prerequisites": [
+        "past-simple",
+        "present-continuous"
+      ]
+    },
+    {
+      "id": "present-perfect",
+      "track": "verbs",
+      "level": "basico",
+      "order": 7,
+      "prerequisites": [
+        "past-simple"
+      ]
+    },
+    {
+      "id": "modals",
+      "track": "verbs",
+      "level": "basico",
+      "order": 8,
+      "prerequisites": [
+        "present-simple",
+        "past-simple"
+      ]
+    },
+    {
+      "id": "verb-patterns",
+      "track": "verbs",
+      "level": "basico",
+      "order": 9,
+      "prerequisites": [
+        "present-simple",
+        "present-continuous"
+      ]
+    },
+    {
+      "id": "phrasal-verbs",
+      "track": "verbs",
+      "level": "basico",
+      "order": 10,
+      "prerequisites": [
+        "present-simple",
+        "past-simple"
+      ]
+    },
+    {
+      "id": "present-for-future",
+      "track": "verbs",
+      "level": "intermediario",
+      "order": 11,
+      "prerequisites": [
+        "present-simple",
+        "present-continuous",
+        "going-to"
+      ]
+    },
+    {
+      "id": "present-perfect-continuous",
+      "track": "verbs",
+      "level": "intermediario",
+      "order": 12,
+      "prerequisites": [
+        "present-continuous",
+        "present-perfect"
+      ]
+    },
+    {
+      "id": "past-perfect",
+      "track": "verbs",
+      "level": "intermediario",
+      "order": 13,
+      "prerequisites": [
+        "past-simple",
+        "present-perfect"
+      ]
+    },
+    {
+      "id": "conditionals",
+      "track": "verbs",
+      "level": "intermediario",
+      "order": 14,
+      "prerequisites": [
+        "past-simple",
+        "future-simple",
+        "modals",
+        "past-perfect"
+      ]
+    },
+    {
+      "id": "passive",
+      "track": "verbs",
+      "level": "intermediario",
+      "order": 15,
+      "prerequisites": [
+        "present-simple",
+        "past-simple",
+        "present-perfect"
+      ]
+    },
+    {
+      "id": "future-continuous",
+      "track": "verbs",
+      "level": "avancado",
+      "order": 16,
+      "prerequisites": [
+        "future-simple",
+        "present-continuous"
+      ]
+    },
+    {
+      "id": "future-perfect",
+      "track": "verbs",
+      "level": "avancado",
+      "order": 17,
+      "prerequisites": [
+        "future-simple",
+        "present-perfect"
+      ]
+    },
+    {
+      "id": "past-perfect-continuous",
+      "track": "verbs",
+      "level": "avancado",
+      "order": 18,
+      "prerequisites": [
+        "past-continuous",
+        "past-perfect",
+        "present-perfect-continuous"
+      ]
+    },
+    {
+      "id": "future-perfect-continuous",
+      "track": "verbs",
+      "level": "avancado",
+      "order": 19,
+      "prerequisites": [
+        "future-continuous",
+        "future-perfect",
+        "present-perfect-continuous"
+      ]
+    }
+  ],
   "groups": [
     {
       "id": "present",
@@ -118,6 +334,12 @@
         "past",
         "future",
         "related"
+      ],
+      "levels": [
+        "comecando",
+        "basico",
+        "intermediario",
+        "avancado"
       ]
     }
   ]

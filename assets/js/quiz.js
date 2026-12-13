@@ -1,8 +1,8 @@
-import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=10';
-import {D,loadLesson,loadAllLessons} from './data.js?v=10';
-import {S,save,today,yesterday,gainXp,recordSrs} from './store.js?v=10';
-import {speaker,pronCue,sentencePron,speak,canRecognize,recognizeOnce} from './speech.js?v=10';
-import {dueIds,checkProduction,spokenMatch,reportText} from './study.js?v=10';
+import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=11';
+import {D,loadLesson,loadAllLessons} from './data.js?v=11';
+import {S,save,today,yesterday,gainXp,recordSrs} from './store.js?v=11';
+import {speaker,pronCue,sentencePron,speak,canRecognize,recognizeOnce} from './speech.js?v=11';
+import {dueIds,checkProduction,spokenMatch,reportText} from './study.js?v=11';
 let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null,skill=0,bank=[],built=[],listenShown=false,forcedFormat=null,recognition=null,dragBuilt=null,suppressBuildClick=false;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],accept:q.accept||[q.answer],full:q.full||q.answer,pt:q.pt||'',explanation:q.explanation||'',label,tries:0});
