@@ -390,8 +390,8 @@ section('Revisão espaçada, produção e reportar erro');
   if (/verb-lab-v41-srs|set\(P,'srs'/.test(storeSrc) && !/set\('verb-lab-v3[56]-','srs'/.test(storeSrc))
     ok('SRS persiste só na chave v41 nova (rollback sem perda de progresso)');
   else bad('SRS persistência');
-  if (/VERSION = 'v17'/.test(sw) && /study\.js\?v=17/.test(sw) && /\?v=17/.test(html) && !/\?v=12/.test(html + sw))
-    ok('assets em ?v=17 e study.js no cache do service worker');
+  if (/VERSION = 'v17'/.test(sw) && /study\.js\?v=18/.test(sw) && /\?v=18/.test(html) && !/\?v=12/.test(html + sw))
+    ok('assets em ?v=18 e study.js no cache do service worker');
   else bad('versão de assets/cache');
   // toda lição tem frases produzíveis suficientes reaproveitando conteúdo
   const producivel = (full, pt) => {
@@ -602,7 +602,7 @@ section('Redesign: caderno de laboratório editorial');
 }
 
 
-/* ---------- 16. Regressões P0 da bateria rigorosa (?v=17) ---------- */
+/* ---------- 16. Regressões P0 da bateria rigorosa (?v=18) ---------- */
 section('Regressões P0 nomeadas');
 {
   const {execFileSync}=require('child_process');
@@ -613,7 +613,7 @@ section('Regressões P0 nomeadas');
   const files=['index.html','sw.js',...fs.readdirSync(path.join(ROOT,'assets/js')).map(f=>'assets/js/'+f)];
   const versions=new Set();
   files.forEach(f=>{const s=fs.readFileSync(path.join(ROOT,f),'utf8');[...s.matchAll(/\?v=(\d+)/g)].forEach(m=>versions.add(m[1]));});
-  if(versions.size===1&&versions.has('17'))ok('consistência ?v=17 em index, SW e todos os imports JS');
+  if(versions.size===1&&versions.has('18'))ok('consistência ?v=18 em index, SW e todos os imports JS');
   else bad('consistência ?v=',[...versions].join(','));
 }
 
