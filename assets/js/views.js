@@ -1,35 +1,31 @@
-import {esc,shuffle} from './utils.js?v=5';
-import {D,allForms,loadLesson,pronFor} from './data.js?v=5';
-import {S,levelName,xpLevel,today} from './store.js?v=5';
-import {speaker,pronCue} from './speech.js?v=5';
+import {esc,shuffle} from './utils.js?v=6';
+import {D,allForms,loadLesson,pronFor} from './data.js?v=6';
+import {S,levelName,xpLevel,today} from './store.js?v=6';
+import {speaker,pronCue} from './speech.js?v=6';
 export const lessonDone=id=>!!(S.lessonsDone[id]||S.done.scores[id]||S.seen[today+'_'+id+'_seen']);
 export function header(){document.getElementById('xpPill').textContent=S.xp+' XP';
  document.getElementById('streakPill').textContent='Sequência '+S.streak+(S.streak===1?' dia':' dias');
  document.getElementById('levelPill').textContent=levelName()+' • Nv '+xpLevel();
  const n=Object.values(S.wrong).filter(v=>v>0).length,b=document.getElementById('wrongBadge');
  b.hidden=!n;b.textContent=n}
-function nextLesson(){return allForms().find(f=>f.id===S.form&&!lessonDone(f.id))||allForms().find(f=>!lessonDone(f.id))||allForms()[0]}
+const PT={'present-simple':'Presente simples','present-continuous':'Presente contínuo','present-perfect':'Presente perfeito','present-perfect-continuous':'Presente perfeito contínuo','past-simple':'Passado simples','past-continuous':'Passado contínuo','past-perfect':'Passado perfeito','past-perfect-continuous':'Passado perfeito contínuo','future-simple':'Futuro com will','future-continuous':'Futuro contínuo','future-perfect':'Futuro perfeito','future-perfect-continuous':'Futuro perfeito contínuo','going-to':'Futuro com going to','present-for-future':'Presente com valor de futuro','modals':'Verbos modais','conditionals':'Condicionais','passive':'Voz passiva','verb-patterns':'Padrões com verbos','phrasal-verbs':'Phrasal verbs'};
+export const formPt=f=>PT[f.id]||f.name;
+function nextLesson(){if(!S.xp&&!allForms().some(f=>lessonDone(f.id)))return allForms()[0];return allForms().find(f=>f.id===S.form&&!lessonDone(f.id))||allForms().find(f=>!lessonDone(f.id))||allForms()[0]}
 export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDone(f.id)).length,total=allForms().length;
- const wrongN=Object.values(S.wrong).filter(v=>v>0).length;
- return `<section class="card hero"><span class="tag">${esc(levelName())}</span>
- <h1 lang="en">${esc(nxt.name)}</h1>
- <div class="actions"><a class="btn-primary" href="#/licao/${nxt.id}">▶ Continuar: ${esc(nxt.name)}</a>
- <button class="btn-soft" data-action="keep">Keep Your English • 5 min</button></div></section>
- <div class="stat-grid">
-  <div class="card stat"><b>${S.xp}</b>XP total<div class="progress" aria-hidden="true"><i style="width:${S.xp%100}%"></i></div><span class="muted">${S.xp%100}/100 para o nível ${xpLevel()+1}</span></div>
-  <div class="card stat"><b>${S.streak}</b>dias de sequência</div>
-  <div class="card stat"><b>${done}/${total}</b>lições concluídas</div>
-  <div class="card stat"><b>${wrongN}</b>itens para revisar</div></div>
- <div class="grid grid2" style="margin-top:1rem">
-  <section class="card"><h3>Verbos de hoje</h3><p class="muted">Presente, passado, particípio ou combinações.</p>
-   <div class="actions"><a class="btn-primary" href="#/dia/pres">Começar</a></div></section>
-  <section class="card"><h3>Revisar erros</h3><p class="muted">${wrongN?'Você tem '+wrongN+' item(ns) esperando revisão.':'Nenhum erro guardado.'}</p>
-   <div class="actions"><a class="btn-soft" href="#/erros">Revisar agora</a></div></section>
-  <section class="card"><h3>Explorar verbos</h3><p class="muted">${D.verbs.length} verbos com formas, pronúncia e exemplos.</p>
-   <div class="actions"><a class="btn-soft" href="#/verbos">Explorar</a><a class="btn-soft" href="#/tabela">Tabela de irregulares</a></div></section>
-  <section class="card"><h3>Ajuda</h3>
-   <div class="actions"><a class="btn-soft" href="#/ajuda">Ajuda e guia</a></div></section></div>
- <h2>Lições</h2>${D.curriculum.groups.map(groupHtml).join('')}`}
+ const wrongN=Object.values(S.wrong).filter(v=>v>0).length,first=!S.xp&&!done;
+ return `<section class="card hero"><span class="tag">${first?'Comece aqui':esc(levelName())}</span>
+ <h1>${esc(formPt(nxt))}</h1><p class="muted" lang="en">${esc(nxt.name)}</p>
+ <div class="actions"><a class="btn-primary" href="#/licao/${nxt.id}">▶ ${first?'Começar a primeira lição':'Continuar esta lição'}</a></div>
+ <div class="progress" role="progressbar" aria-label="Lições concluídas" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" style="margin-top:1.2rem"><i style="width:${done/total*100}%"></i></div>
+ <p class="muted">${done} de ${total} lições concluídas</p>
+ ${first?'<p class="muted">XP são os pontos que você ganha ao acertar. Sequência são os dias seguidos praticando. A+ deixa a letra maior.</p>':''}
+ </section>
+ <div class="grid" style="margin-top:1rem">
+  <a class="lesson-row" href="#/dia/pres"><span><strong>Verbos de hoje</strong><small>3 verbos para estudar e praticar</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>
+  <button class="lesson-row" data-action="keep" style="text-align:left"><span><strong>Revisão rápida</strong><small>Perguntas do seu nível, cerca de 5 minutos</small></span><span aria-hidden="true" style="margin-left:auto">›</span></button>
+  ${wrongN?`<a class="lesson-row" href="#/erros"><span><strong>Revisar erros</strong><small>${wrongN} item(ns) para revisar</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>`:''}
+  <a class="lesson-row" href="#/licoes"><span><strong>Todas as lições</strong><small>Presente, passado, futuro e construções</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>
+ </div>`}
 function groupHtml(g,forms=g.forms){const done=g.forms.filter(f=>lessonDone(f.id)).length;
  return `<section aria-labelledby="g-${g.id}"><div class="group-head"><div><h3 id="g-${g.id}">${esc(g.name)}</h3>
  <p class="muted">${esc(g.desc)}</p></div><span class="tag">${done} de ${g.forms.length} concluídas</span></div>
@@ -38,7 +34,7 @@ function groupHtml(g,forms=g.forms){const done=g.forms.filter(f=>lessonDone(f.id
   <span class="num" aria-hidden="true">${lessonDone(f.id)?'✓':i+1}</span><span><strong>${esc(f.name)}</strong>
   <small>${lessonDone(f.id)?'Concluída — toque para revisar':'Toque para estudar e praticar'}</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>`).join('')}</div></section>`}
 export function lessonsPage(q=''){const query=q.trim().toLowerCase();
- const groups=D.curriculum.groups.map(g=>({g,forms:g.forms.filter(f=>!query||(f.name+' '+f.namePt).toLowerCase().includes(query))})).filter(x=>x.forms.length);
+ const groups=D.curriculum.groups.map(g=>({g,forms:g.forms.filter(f=>!query||(f.name+' '+formPt(f)).toLowerCase().includes(query))})).filter(x=>x.forms.length);
  return `<h1>Lições</h1><label for="lessonSearch">Buscar lição</label>
  <input id="lessonSearch" type="search" value="${esc(q)}" placeholder="Ex.: present, passado, modais" autocomplete="off">
  ${groups.map(x=>groupHtml(x.g,x.forms)).join('')||'<p>Nenhuma lição encontrada.</p>'}`}
@@ -52,16 +48,16 @@ export async function lessonPage(id){const l=await loadLesson(id);S.form=id;
  <div class="actions"><button class="btn-primary" data-action="quiz-lesson" data-id="${l.id}">Praticar esta lição</button>
  <button class="btn-soft" data-action="quiz-guided" data-id="${l.id}">Prática guiada</button></div></section>
  <div class="lesson-cols"><div>
- ${acc('Usos e significados',true,(l.meaningUses||[]).map(u=>`<p><strong>${esc(u.pt)}</strong></p>${ex(u.en,u.enPt)}`).join(''))}
- ${acc('Como formar',false,rows(l.formation))}
- ${acc('Concordância com o sujeito',false,rows(l.subjectAgreement))}
- ${acc('Ortografia',false,rows(l.spelling))}
+ ${acc('Quando usar',true,(l.meaningUses||[]).map(u=>`<p><strong>${esc(u.pt)}</strong></p>${ex(u.en,u.enPt)}`).join(''))}
+ ${acc('Como montar as frases',true,rows(l.formation))}
+ ${acc('Quem faz a ação',false,rows(l.subjectAgreement))}
+ ${acc('Como escrever',false,rows(l.spelling))}
  </div><div>
  ${acc('Pronúncia',false,rows(l.pronunciation))}
- ${acc('Erros comuns de quem fala português',false,(l.commonErrors||[]).map(e=>`<p><strong>${esc(e.pt)}</strong></p><p><span class="wrong-line" lang="en">✕ ${esc(e.wrong)}</span><br><span class="right-line" lang="en">✓ ${esc(e.right)}</span></p>`).join(''))}
- ${acc('Compare com outra forma',false,(l.contrast||[]).map(c=>`<p>${esc(c.pt)}</p>${c.en?ex(c.en,c.enPt):''}`).join(''))}
+ ${acc('Erros comuns',false,(l.commonErrors||[]).map(e=>`<p><strong>${esc(e.pt)}</strong></p><p><span class="wrong-line" lang="en">✕ ${esc(e.wrong)}</span><br><span class="right-line" lang="en">✓ ${esc(e.right)}</span></p>`).join(''))}
+ ${acc('Não confunda',false,(l.contrast||[]).map(c=>`<p>${esc(c.pt)}</p>${c.en?ex(c.en,c.enPt):''}`).join(''))}
  ${acc('Exemplos',true,(l.examples||[]).map(e=>ex(e.en,e.pt)).join(''))}
- ${acc('Prática guiada (ver resposta)',false,(l.guidedPractice||[]).map((q,i)=>`<p lang="en"><strong>${esc(q.prompt)}</strong></p><p class="muted">${esc(q.pt||'')}</p>
+ ${acc('Prática guiada',false,(l.guidedPractice||[]).map((q,i)=>`<p lang="en"><strong>${esc(q.prompt)}</strong></p><p class="muted">${esc(q.pt||'')}</p>
    <button class="chip" data-action="reveal" data-i="${i}" aria-expanded="false">Ver resposta</button>
    <p id="reveal-${i}" hidden><strong lang="en">${esc(q.answer)}</strong> — ${q.explanation||''}</p>`).join(''))}
  </div></div>
@@ -114,7 +110,7 @@ export function errorsPage(){const n=Object.values(S.wrong).filter(v=>v>0).lengt
  return `<h1>Revisar erros</h1><section class="card hero"><h2>${n?n+' item(ns) para revisar':'Nenhum erro guardado'}</h2>
  <p>${n?'Pratique só o que você errou. Ao acertar, o item sai da lista.':'Quando errar uma pergunta, ela aparece aqui para você treinar de novo.'}</p>
  ${n?'<div class="actions"><button class="btn-primary" data-action="quiz-missed">Revisar agora</button></div>':''}
- <div class="actions"><button class="btn-soft" data-action="keep">Keep Your English • 5 min</button></div></section>`}
+ <div class="actions"><button class="btn-soft" data-action="keep">Revisão rápida • 5 min</button></div></section>`}
 export function chartPage(){const rows=D.verbs.filter(v=>v.irr).map(v=>`<tr><td lang="en"><strong>${esc(v.base)}</strong></td><td lang="en">${esc(v.pastFull||v.past)}</td><td lang="en">${esc(v.part)}</td><td>${esc(v.pt)}</td></tr>`).join('');
  return `<h1>Tabela de irregulares</h1><p class="muted">${D.verbs.filter(v=>v.irr).length} verbos irregulares.</p>
  <div class="actions no-print"><button class="btn-primary" data-action="print">Imprimir / salvar PDF</button></div>

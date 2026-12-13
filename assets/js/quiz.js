@@ -1,7 +1,7 @@
-import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=5';
-import {D,loadLesson,loadAllLessons} from './data.js?v=5';
-import {S,save,today,yesterday} from './store.js?v=5';
-import {speaker,pronCue} from './speech.js?v=5';
+import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=6';
+import {D,loadLesson,loadAllLessons} from './data.js?v=6';
+import {S,save,today,yesterday} from './store.js?v=6';
+import {speaker,pronCue} from './speech.js?v=6';
 let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],accept:q.accept||[q.answer],full:q.full||q.answer,pt:q.pt||'',explanation:q.explanation||'',label,tries:0});
@@ -9,9 +9,25 @@ export async function lessonQuiz(id,scope='review'){const l=await loadLesson(id)
  const pool=(scope==='guided'?l.guidedPractice:l.reviewQuiz).filter(q=>diffs().includes(q.difficulty));
  return shuffle(pool).slice(0,scope==='guided'?4:6).map(q=>fromItem(q,l.namePt))}
 export async function keepQuiz(){await loadAllLessons();const pool=[];
- for(const l of Object.values(D.lessons))for(const q of l.reviewQuiz)if(diffs().includes(q.difficulty))pool.push(fromItem(q,'Keep Your English • '+l.namePt));
- for(const m of D.micro)pool.push(fromItem({id:'micro-'+m.prompt,kind:'mc',prompt:m.prompt,options:[m.ans,...(m.bad||[])],answer:m.ans,full:m.full,pt:m.pt,explanation:m.note},'Keep Your English'));
+ const allowed=S.level==='basic'?['present-simple','present-continuous','past-simple','going-to']
+  :S.level==='intermediate'?['present-simple','present-continuous','present-perfect','past-simple','past-continuous','future-simple','going-to','modals']:null;
+ for(const l of Object.values(D.lessons)){if(allowed&&!allowed.includes(l.id))continue;
+  for(const q of l.reviewQuiz)if(diffs().includes(q.difficulty))pool.push(fromItem(q,'Revisão rápida • '+l.namePt))}
+ if(S.level!=='basic')for(const m of D.micro)pool.push(fromItem({id:'micro-'+m.prompt,kind:'mc',prompt:m.prompt,options:[m.ans,...(m.bad||[])],answer:m.ans,full:m.full,pt:m.pt,explanation:m.note},'Revisão rápida'));
  return shuffle(pool).slice(0,6)}
+function hintFor(q,attempted){
+ const a=String(attempted||'').toLowerCase(),ans=String(q.answer||'').toLowerCase();
+ if(a&&ans&&Math.abs(a.length-ans.length)<=2&&[...a].filter((c,i)=>c!==ans[i]).length<=2)
+  return 'Você chegou perto: confira a grafia da palavra.';
+ const p=q.prompt.toLowerCase();
+ if(/\b(have|has|had)\b/.test(p))return 'Depois de have/has/had vem o particípio: a terceira forma do verbo (go → gone, see → seen).';
+ if(/\b(does|do|did)\b/.test(p))return 'Com do/does/did, o verbo principal fica na forma base, sem -s e sem passado.';
+ if(/\b(will|would|can|could|should|must|may|might)\b/.test(p))return 'Depois de will/can/should/must, o verbo fica na forma base, sem to e sem -s.';
+ if(/\b(am|is|are|was|were|be|been)\b/.test(p))return 'Depois de am/is/are/was/were, em ação em andamento o verbo ganha -ing.';
+ if(ans.endsWith('ies'))return 'Verbo terminado em consoante + y troca o y por -ies com he/she/it.';
+ if(ans.endsWith('es'))return 'Com he/she/it, verbo terminado em ch, sh, s, x ou o ganha -es.';
+ if(ans.endsWith('s'))return 'Com he/she/it no presente, o verbo ganha -s.';
+ return q.pt?'Pense no sentido da frase: '+q.pt:'Olhe a palavra antes do espaço: ela indica o tempo da frase.'}
 export function verbQuestions(verbs,tab){const qs=[];
  for(const v of verbs){const ans=tab==='pres'?v.third:tab==='past'?v.past:tab==='part'?v.part:null;
   if(tab==='prep'){qs.push({id:v.id,kind:'mc',prompt:'Complete: I ___ . ('+v.pt+')',answer:v.base,options:shuffle([v.base,...shuffle(D.prep.filter(p=>p.id!==v.id)).slice(0,3).map(p=>p.base)]),accept:[v.base],full:v.exEn,pt:v.exPt,explanation:v.base+' = '+v.pt,label:'Combinações',tries:0});continue}
@@ -51,8 +67,9 @@ function handle(q,correct,attempted){
    const pill=$('xpPill');if(pill)pill.textContent=S.xp+' XP'}
   if(S.wrong[q.id]){S.wrong[q.id]--;if(S.wrong[q.id]<=0)delete S.wrong[q.id]}}
  else{q.tries++;S.wrong[q.id]=(S.wrong[q.id]||0)+1;
-  if(q.tries<2){save();$('quizBody').insertAdjacentHTML('afterbegin','<div class="feedback try" role="alert"><strong>↻ Quase!</strong> Tente mais uma vez.</div>');
-   announce('Quase. Tente mais uma vez.');return}}
+  if(q.tries<2){save();const hint=hintFor(q,attempted);
+   $('quizBody').insertAdjacentHTML('afterbegin','<div class="feedback try" role="alert"><strong>↻ Quase!</strong> '+esc(hint)+' Tente mais uma vez.</div>');
+   announce('Quase. '+hint);return}}
  save();
  const gain=q.tries?5:10;
  $('quizBody').innerHTML=`<div class="feedback ${correct?'good':'bad'}" role="alert">

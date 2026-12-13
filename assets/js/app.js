@@ -1,9 +1,9 @@
-import {$,esc,toast,announce} from './utils.js?v=5';
-import {D,loadData,loadAllLessons} from './data.js?v=5';
-import {S,save,setPref,levelName} from './store.js?v=5';
-import {speak} from './speech.js?v=5';
-import * as V from './views.js?v=5';
-import * as Q from './quiz.js?v=5';
+import {$,esc,toast,announce} from './utils.js?v=6';
+import {D,loadData,loadAllLessons} from './data.js?v=6';
+import {S,save,setPref,levelName} from './store.js?v=6';
+import {speak} from './speech.js?v=6';
+import * as V from './views.js?v=6';
+import * as Q from './quiz.js?v=6';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
 let verbQ='',verbCat='Todos',lessonQ='',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';
@@ -17,10 +17,10 @@ function optionsPage(){const seg=(name,opts,cur)=>`<div class="seg" role="group"
  <div class="option-row"><div><h2>Nível</h2><p class="muted">Ajusta a dificuldade das perguntas.</p></div>
  ${seg('level',[['basic','Começando'],['intermediate','Construindo'],['advanced','Avançado']],S.level)}</div>
  <div class="option-row"><div><h2>Tamanho do texto</h2><p class="muted">Também fica no topo: A− e A+.</p></div>
- <div class="seg"><button data-action="ts-down">A− menor</button><button data-action="ts-up">A+ maior</button></div></div>
+ <div class="seg"><button data-action="ts-down">A− menor</button><button data-action="ts-up">A+ maior</button><button data-action="ts-reset">Tamanho normal</button></div></div>
  <div class="option-row"><div><h2>Tema</h2></div>${seg('theme',[['auto','Automático'],['light','Claro'],['dark','Escuro'],['contrast','Alto contraste']],S.theme)}</div>
- <div class="option-row"><div><h2>Transparência</h2><p class="muted">Reduza se o efeito de vidro atrapalhar a leitura.</p></div>
- ${seg('transparency',[['auto','Automática'],['reduced','Reduzida']],S.transparency)}</div>
+ <div class="option-row"><div><h2>Fundo das telas</h2><p class="muted">Reduza se o fundo transparente atrapalhar a leitura.</p></div>
+ ${seg('transparency',[['auto','Automático'],['reduced','Mais sólido']],S.transparency)}</div>
  <div class="option-row"><div><h2>Espaçamento</h2></div>${seg('spacing',[['normal','Normal'],['roomy','Amplo']],S.spacing||'normal')}</div>
  <div class="option-row"><div><h2>Confete ao terminar</h2></div>${seg('noConfetti',[['false','Ligado'],['true','Desligado']],String(S.noConfetti))}</div>
  </section>
@@ -65,6 +65,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  const a=el.dataset.action;
  if(a==='speak')speak(el.dataset.text,el,1);
  else if(a==='speak-slow')speak(el.dataset.text,el,.72);
+ else if(a==='ts-reset'){tsIdx=0;setPref('ts',1);applyPrefs();toast('Texto em 100%')}
  else if(a==='ts-up'||a==='ts-down'){tsIdx=Math.min(TS.length-1,Math.max(0,tsIdx+(a==='ts-up'?1:-1)));setPref('ts',TS[tsIdx]);applyPrefs();toast('Texto em '+Math.round(TS[tsIdx]*100)+'%')}
  else if(a==='keep')Q.startQuiz(await Q.keepQuiz(),{mode:'keep',done:route});
  else if(a==='quiz-lesson')Q.startQuiz(await Q.lessonQuiz(el.dataset.id),{mode:'lesson',form:el.dataset.id,reviewMode:!!S.done.scores[el.dataset.id],done:route});
