@@ -1,11 +1,11 @@
-import {$,esc,toast,announce} from './utils.js?v=4';
-import {D,loadData,loadAllLessons} from './data.js?v=4';
-import {S,save,setPref,levelName} from './store.js?v=4';
-import {speak} from './speech.js?v=4';
-import * as V from './views.js?v=4';
-import * as Q from './quiz.js?v=4';
+import {$,esc,toast,announce} from './utils.js?v=5';
+import {D,loadData,loadAllLessons} from './data.js?v=5';
+import {S,save,setPref,levelName} from './store.js?v=5';
+import {speak} from './speech.js?v=5';
+import * as V from './views.js?v=5';
+import * as Q from './quiz.js?v=5';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
-let verbQ='',verbCat='Todos',deferredInstall=null,lastFocus=null;
+let verbQ='',verbCat='Todos',lessonQ='',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';
  document.documentElement.dataset.transparency=S.transparency||'auto';
  document.documentElement.style.setProperty('--ts',TS[tsIdx]);
@@ -41,7 +41,8 @@ async function route(){const h=(location.hash||'#/inicio').replace(/^#\//,'');co
   x.toggleAttribute('aria-current',x.dataset.nav===({inicio:'inicio',licoes:'licoes',licao:'licoes',verbos:'verbos',dia:'verbos',erros:'erros',opcoes:'opcoes',tabela:'verbos',ajuda:'opcoes'}[page]||'')));
  try{
   if(page==='inicio'||page==='')main.innerHTML=V.home();
-  else if(page==='licoes')main.innerHTML=V.lessonsPage();
+  else if(page==='licoes'){main.innerHTML=V.lessonsPage(lessonQ);
+   const inp=$('lessonSearch');inp.addEventListener('input',()=>{lessonQ=inp.value;const pos=inp.selectionStart;route().then(()=>{const n=$('lessonSearch');n.focus();n.setSelectionRange(pos,pos)})})}
   else if(page==='licao'){main.innerHTML='<div class="loading">Carregando lição…</div>';main.innerHTML=await V.lessonPage(a);save()}
   else if(page==='verbos'){main.innerHTML=V.verbsPage(verbQ,verbCat);
    const inp=$('verbSearch');inp.addEventListener('input',()=>{verbQ=inp.value;const pos=inp.selectionStart;route().then(()=>{const n=$('verbSearch');n.focus();n.setSelectionRange(pos,pos)})})}

@@ -1,7 +1,7 @@
-import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=4';
-import {D,loadLesson,loadAllLessons} from './data.js?v=4';
-import {S,save,today,yesterday} from './store.js?v=4';
-import {speaker,pronCue} from './speech.js?v=4';
+import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=5';
+import {D,loadLesson,loadAllLessons} from './data.js?v=5';
+import {S,save,today,yesterday} from './store.js?v=5';
+import {speaker,pronCue} from './speech.js?v=5';
 let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],accept:q.accept||[q.answer],full:q.full||q.answer,pt:q.pt||'',explanation:q.explanation||'',label,tries:0});

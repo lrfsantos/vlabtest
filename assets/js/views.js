@@ -1,7 +1,7 @@
-import {esc,shuffle} from './utils.js?v=4';
-import {D,allForms,loadLesson,pronFor} from './data.js?v=4';
-import {S,levelName,xpLevel,today} from './store.js?v=4';
-import {speaker,pronCue} from './speech.js?v=4';
+import {esc,shuffle} from './utils.js?v=5';
+import {D,allForms,loadLesson,pronFor} from './data.js?v=5';
+import {S,levelName,xpLevel,today} from './store.js?v=5';
+import {speaker,pronCue} from './speech.js?v=5';
 export const lessonDone=id=>!!(S.lessonsDone[id]||S.done.scores[id]||S.seen[today+'_'+id+'_seen']);
 export function header(){document.getElementById('xpPill').textContent=S.xp+' XP';
  document.getElementById('streakPill').textContent='Sequência '+S.streak+(S.streak===1?' dia':' dias');
@@ -30,14 +30,18 @@ export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDo
   <section class="card"><h3>Ajuda</h3>
    <div class="actions"><a class="btn-soft" href="#/ajuda">Ajuda e guia</a></div></section></div>
  <h2>Lições</h2>${D.curriculum.groups.map(groupHtml).join('')}`}
-function groupHtml(g){const done=g.forms.filter(f=>lessonDone(f.id)).length;
+function groupHtml(g,forms=g.forms){const done=g.forms.filter(f=>lessonDone(f.id)).length;
  return `<section aria-labelledby="g-${g.id}"><div class="group-head"><div><h3 id="g-${g.id}">${esc(g.name)}</h3>
  <p class="muted">${esc(g.desc)}</p></div><span class="tag">${done} de ${g.forms.length} concluídas</span></div>
  <div class="progress" role="progressbar" aria-label="Progresso em ${esc(g.name)}" aria-valuemin="0" aria-valuemax="${g.forms.length}" aria-valuenow="${done}"><i style="width:${g.forms.length?done/g.forms.length*100:0}%"></i></div>
- <div class="grid" style="margin-top:1rem">${g.forms.map((f,i)=>`<a class="lesson-row ${lessonDone(f.id)?'done':''}" href="#/licao/${f.id}">
+ <div class="grid" style="margin-top:1rem">${forms.map((f,i)=>`<a class="lesson-row ${lessonDone(f.id)?'done':''}" href="#/licao/${f.id}">
   <span class="num" aria-hidden="true">${lessonDone(f.id)?'✓':i+1}</span><span><strong>${esc(f.name)}</strong>
   <small>${lessonDone(f.id)?'Concluída — toque para revisar':'Toque para estudar e praticar'}</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>`).join('')}</div></section>`}
-export const lessonsPage=()=>`<h1>Lições</h1>${D.curriculum.groups.map(groupHtml).join('')}`;
+export function lessonsPage(q=''){const query=q.trim().toLowerCase();
+ const groups=D.curriculum.groups.map(g=>({g,forms:g.forms.filter(f=>!query||(f.name+' '+f.namePt).toLowerCase().includes(query))})).filter(x=>x.forms.length);
+ return `<h1>Lições</h1><label for="lessonSearch">Buscar lição</label>
+ <input id="lessonSearch" type="search" value="${esc(q)}" placeholder="Ex.: present, passado, modais" autocomplete="off">
+ ${groups.map(x=>groupHtml(x.g,x.forms)).join('')||'<p>Nenhuma lição encontrada.</p>'}`}
 const ex=(en,pt)=>`<div class="example"><div class="en" lang="en">${esc(en)}</div><div class="muted">${esc(pt||'')}</div><div class="actions">${speaker(en)}</div></div>`;
 const acc=(title,open,body)=>body?`<details class="acc" ${open?'open':''}><summary>${esc(title)}<span aria-hidden="true">⌄</span></summary><div class="acc-body">${body}</div></details>`:'';
 export async function lessonPage(id){const l=await loadLesson(id);S.form=id;
