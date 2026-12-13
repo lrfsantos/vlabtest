@@ -1,8 +1,8 @@
-import {esc,shuffle} from './utils.js?v=9';
-import {D,allForms,loadLesson,pronFor} from './data.js?v=9';
-import {S,levelName,xpLevel,today,last7Days} from './store.js?v=9';
-import {speaker,pronCue,sentencePron,canRecognize} from './speech.js?v=9';
-import {srsSummary} from './study.js?v=9';
+import {esc,shuffle} from './utils.js?v=10';
+import {D,allForms,loadLesson,pronFor} from './data.js?v=10';
+import {S,levelName,xpLevel,today,last7Days} from './store.js?v=10';
+import {speaker,pronCue,sentencePron,canRecognize} from './speech.js?v=10';
+import {srsSummary} from './study.js?v=10';
 export const lessonDone=id=>!!(S.lessonsDone[id]||S.done.scores[id]||S.seen[today+'_'+id+'_seen']);
 export function header(){document.getElementById('xpPill').textContent=S.xp+' XP';
  document.getElementById('streakPill').textContent='Sequência '+S.streak+(S.streak===1?' dia':' dias');
@@ -13,10 +13,14 @@ const PT={'present-simple':'Presente simples','present-continuous':'Presente con
 export const formPt=f=>PT[f.id]||f.name;
 function nextLesson(){if(!S.xp&&!allForms().some(f=>lessonDone(f.id)))return allForms()[0];return allForms().find(f=>f.id===S.form&&!lessonDone(f.id))||allForms().find(f=>!lessonDone(f.id))||allForms()[0]}
 export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDone(f.id)).length,total=allForms().length;
- const dueN=srsSummary(S.srs,today).due,first=!S.xp&&!done;
+ const dueN=srsSummary(S.srs,today).due,first=!S.xp&&!done,nxtDone=lessonDone(nxt.id);
  return `<section class="card hero"><span class="tag">${first?'Comece aqui':esc(levelName())}</span>
  <h1>${esc(formPt(nxt))}</h1><p class="muted" lang="en">${esc(nxt.name)}</p>
- <div class="actions"><a class="btn-primary" href="#/licao/${nxt.id}">▶ ${first?'Começar a primeira lição':'Continuar esta lição'}</a></div>
+ <div class="actions">${nxtDone
+  ?`<button class="btn-primary" data-action="quiz-lesson" data-id="${nxt.id}">Praticar</button>
+    <a class="btn-soft" href="#/licao/${nxt.id}">Estudar a lição</a>`
+  :`<a class="btn-primary" href="#/licao/${nxt.id}">▶ ${first?'Estudar a primeira lição':'Estudar a lição'}</a>
+    <button class="btn-soft" data-action="quiz-lesson" data-id="${nxt.id}">Praticar</button>`}</div>
  <div class="progress" role="progressbar" aria-label="Lições concluídas" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" style="margin-top:1.2rem"><i style="width:${done/total*100}%"></i></div>
  <p class="muted">${done} de ${total} lições concluídas</p>
  <div class="goal-line"><div class="progress" role="progressbar" aria-label="Meta de XP de hoje" aria-valuemin="0" aria-valuemax="${S.daily.goal}" aria-valuenow="${Math.min(S.daily.xp,S.daily.goal)}"><i style="width:${Math.min(100,S.daily.xp/S.daily.goal*100)}%"></i></div>
@@ -36,7 +40,7 @@ function groupHtml(g,forms=g.forms){const done=g.forms.filter(f=>lessonDone(f.id
  <div class="progress" role="progressbar" aria-label="Progresso em ${esc(g.name)}" aria-valuemin="0" aria-valuemax="${g.forms.length}" aria-valuenow="${done}"><i style="width:${g.forms.length?done/g.forms.length*100:0}%"></i></div>
  <div class="grid" style="margin-top:1rem">${forms.map((f,i)=>`<a class="lesson-row ${lessonDone(f.id)?'done':''}" href="#/licao/${f.id}">
   <span class="num" aria-hidden="true">${lessonDone(f.id)?'✓':i+1}</span><span><strong>${esc(f.name)}</strong>
-  <small>${lessonDone(f.id)?'Concluída — toque para revisar':'Toque para estudar e praticar'}</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>`).join('')}</div></section>`}
+  <small>${lessonDone(f.id)?'Concluída — toque para revisar ou praticar':'Toque para estudar a lição'}</small></span><span aria-hidden="true" style="margin-left:auto">›</span></a>`).join('')}</div></section>`}
 export function lessonsPage(q=''){const query=q.trim().toLowerCase();
  const groups=D.curriculum.groups.map(g=>({g,forms:g.forms.filter(f=>!query||(f.name+' '+formPt(f)).toLowerCase().includes(query))})).filter(x=>x.forms.length);
  return `<h1>Lições</h1><label for="lessonSearch">Buscar lição</label>
@@ -44,16 +48,17 @@ export function lessonsPage(q=''){const query=q.trim().toLowerCase();
  ${groups.map(x=>groupHtml(x.g,x.forms)).join('')||'<p>Nenhuma lição encontrada.</p>'}`}
 const ex=(en,pt)=>`<div class="example"><div class="en" lang="en">${esc(en)}</div>${sentencePron(en)}<div class="muted">${esc(pt||'')}</div><div class="actions">${speaker(en)}</div></div>`;
 const acc=(title,open,body)=>body?`<details class="acc" ${open?'open':''}><summary>${esc(title)}<span aria-hidden="true">⌄</span></summary><div class="acc-body">${body}</div></details>`:'';
-export async function lessonPage(id){const l=await loadLesson(id);S.form=id;
+export async function lessonPage(id){const l=await loadLesson(id);S.form=id;const done=lessonDone(id);
  const rows=a=>(a||[]).map(x=>`<p><strong>${esc(x.pt||x.section||'')}</strong></p>${x.pattern?`<p class="tag" lang="en">${esc(x.pattern)}</p>`:''}${x.example?ex(x.example,''):''}${(x.examples||[]).map(e=>ex(e.en,e.pt)).join('')}`).join('');
  return `<p><a href="#/licoes">← Todas as lições</a></p><section class="card hero">
  <span class="tag">${esc(l.namePt)}</span><h1 lang="en">${esc(l.name)}</h1><p>${esc(l.summaryPt)}</p>
  ${l.aux?`<p>Forma-chave: <strong lang="en">${esc(l.aux)}</strong></p>`:''}
- <div class="actions"><button class="btn-primary" data-action="quiz-lesson" data-id="${l.id}">Praticar esta lição</button>
- <button class="btn-soft" data-action="quiz-guided" data-id="${l.id}">Prática guiada</button></div>
- <div class="actions"><button class="btn-soft" data-action="quiz-write" data-id="${l.id}">✎ Escrever frases</button>
- ${canRecognize()?`<button class="btn-soft" data-action="quiz-speak" data-id="${l.id}">🎙 Falar frases</button>`:''}</div></section>
- <div class="lesson-cols"><div>
+ <div class="actions">${done
+  ?`<button class="btn-primary" data-action="quiz-lesson" data-id="${l.id}">Praticar</button>
+    <button class="btn-soft" data-action="study-lesson">Estudar a lição</button>`
+  :`<button class="btn-primary" data-action="study-lesson">▶ Estudar a lição</button>
+    <button class="btn-soft" data-action="quiz-lesson" data-id="${l.id}">Praticar</button>`}</div></section>
+ <div class="lesson-cols" id="lessonStudy" tabindex="-1" aria-label="Estudo da lição"><div>
  ${acc('Quando usar',true,(l.meaningUses||[]).map(u=>`<p><strong>${esc(u.pt)}</strong></p>${ex(u.en,u.enPt)}`).join(''))}
  ${acc('Como montar as frases',true,rows(l.formation))}
  ${acc('Quem faz a ação',false,rows(l.subjectAgreement))}
@@ -67,7 +72,12 @@ export async function lessonPage(id){const l=await loadLesson(id);S.form=id;
    <button class="chip" data-action="reveal" data-i="${i}" aria-expanded="false">Ver resposta</button>
    <p id="reveal-${i}" hidden><strong lang="en">${esc(q.answer)}</strong> — ${q.explanation||''}</p>`).join(''))}
  </div></div>
- <div class="actions"><button class="btn-primary" data-action="quiz-lesson" data-id="${l.id}">Praticar e ganhar XP</button></div>`}
+ <section class="card" style="margin-top:1rem"><h2>Praticar</h2>
+ <p class="muted">Depois de estudar, pratique para ganhar XP.</p>
+ <div class="actions"><button class="btn-primary" data-action="quiz-lesson" data-id="${l.id}">Praticar</button>
+ <button class="btn-soft" data-action="quiz-guided" data-id="${l.id}">Prática guiada</button></div>
+ <div class="actions"><button class="btn-soft" data-action="quiz-write" data-id="${l.id}">✎ Escrever frases</button>
+ ${canRecognize()?`<button class="btn-soft" data-action="quiz-speak" data-id="${l.id}">🎙 Falar frases</button>`:''}</div></section>`}
 export function verbsPage(q='',cat='Todos'){const cats=['Todos','Irregulares',...new Set(D.verbs.map(v=>v.cat).filter(Boolean))];
  const list=D.verbs.filter(v=>(cat==='Todos'||(cat==='Irregulares'?v.irr:v.cat===cat))&&
   (!q||[v.base,v.pt,v.past,v.part,v.exEn].join(' ').toLowerCase().includes(q.toLowerCase())));
@@ -129,7 +139,7 @@ export function chartPage(){const rows=D.verbs.filter(v=>v.irr).map(v=>`<tr><td 
  <thead><tr><th scope="col">Base</th><th scope="col">Passado</th><th scope="col">Particípio</th><th scope="col">Português</th></tr></thead><tbody>${rows}</tbody></table></div>`}
 export function helpPage(){return `<h1>Ajuda e guia</h1><section class="card">
  <h2>Como usar, em 4 passos</h2><ol>
- <li><strong>Início:</strong> toque em “Continuar” para seguir a trilha.</li>
+ <li><strong>Início:</strong> toque em “Estudar a lição” para abrir a próxima lição.</li>
  <li><strong>Estude:</strong> leia os usos e ouça os exemplos com o botão “Ouvir”.</li>
  <li><strong>Pratique:</strong> responda às perguntas. Você tem uma segunda chance em cada pergunta.</li>
  <li><strong>Revise:</strong> o que você erra ou pratica volta na aba “Revisar” depois de 1, 3, 7 e 21 dias, até fixar.</li>

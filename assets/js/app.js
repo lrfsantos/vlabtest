@@ -1,9 +1,9 @@
-import {$,esc,toast,announce} from './utils.js?v=9';
-import {D,loadData,loadAllLessons} from './data.js?v=9';
-import {S,save,setPref,levelName} from './store.js?v=9';
-import {speak} from './speech.js?v=9';
-import * as V from './views.js?v=9';
-import * as Q from './quiz.js?v=9';
+import {$,esc,toast,announce} from './utils.js?v=10';
+import {D,loadData,loadAllLessons} from './data.js?v=10';
+import {S,save,setPref,levelName} from './store.js?v=10';
+import {speak} from './speech.js?v=10';
+import * as V from './views.js?v=10';
+import * as Q from './quiz.js?v=10';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
 let verbQ='',verbCat='Todos',lessonQ='',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';
@@ -83,6 +83,8 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  else if(a==='answer')Q.answer(parseInt(el.dataset.i,10));
  else if(a==='submit-typed')Q.submitTyped();
  else if(a==='build-word')Q.buildWord(parseInt(el.dataset.i,10));
+ else if(a==='build-remove')Q.buildRemove(parseInt(el.dataset.pos,10));
+ else if(a==='study-lesson'){const s=$('lessonStudy');if(s){s.scrollIntoView({behavior:'smooth',block:'start'});s.focus({preventScroll:true})}}
  else if(a==='build-undo')Q.buildUndo();
  else if(a==='submit-build')Q.submitBuild();
  else if(a==='listen-show')Q.listenShow();
@@ -111,6 +113,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  else if(a==='reset'){if(confirm('Apagar XP, sequência e escolhas deste aparelho?')){localStorage.clear();location.reload()}}
 });
 document.addEventListener('keydown',e=>{
+ if(Q.buildKey(e))return;
  if(e.key==='Enter'&&e.target.id==='typed')Q.submitTyped();
  if(e.key==='Escape'){if(!$('quiz').hidden)Q.quit();else if(!$('sheet').hidden)closeSheet()}});
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});

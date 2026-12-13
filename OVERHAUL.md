@@ -350,3 +350,64 @@ sem conta, sem loja de aplicativo e sem custo. Nada de escola/monitoramento.
 - A correção escrita é por comparação com a frase-alvo: frase correta mas
   muito diferente da esperada pode ser marcada errada (a dica e a 2ª chance
   reduzem o atrito; variações comuns já são aceitas).
+
+## Correções do teste real do usuário (?v=10)
+
+Feedback literal do usuário testando no celular; conteúdo (Present Simple
+elogiado) sem regressão.
+
+### 1. Ouvir/Devagar no montar a frase
+- O formato montar não tinha botão de áudio. Agora tem **Ouvir/Devagar** da
+  frase-alvo, igual ao ouvir-e-digitar.
+- Conferidos os demais formatos: ouvir já tinha; a dica da 2ª chance agora
+  traz Ouvir/Devagar em **todos** os formatos (antes só no falar); o feedback
+  já tinha e continua. Escolha/digitar/escrever/falar não tocam a resposta
+  antes da tentativa — o áudio da frase certa entra na dica e no feedback.
+
+### 2. Arrastar palavras no montar
+- Palavra já colocada pode ser **arrastada para reordenar** com pointer
+  events (toque e mouse, sem drag HTML5, que não funciona em toque), com
+  alvo destacado durante o arrasto e limiar de 10px para não confundir com toque.
+- Alternativas mantidas e acessíveis: **tocar na palavra colocada tira** ela
+  de volta para o banco; **setas ←/→** movem a palavra focada, **Delete/
+  Backspace** tira; **Desfazer** continua. Cada palavra colocada é botão
+  grande (52px) com rótulo descrevendo posição e gestos; mudanças são
+  anunciadas (`aria-live` via announce).
+
+### 3. Reportar erro diz para onde vai
+- Painel agora se chama **"Reportar erro ao professor"**, com instrução
+  funcional: "Envie esta mensagem para o seu professor pelo WhatsApp ou cole
+  onde ele pediu. Nada é enviado automaticamente: você escolhe o contato."
+- Botões: **Enviar pelo WhatsApp** (principal, mensagem pronta, sem número
+  embutido), **Copiar mensagem** e **Compartilhar** quando o navegador tem.
+  O aviso ao copiar também nomeia o destino.
+
+### 4. Estudar antes de praticar
+- Home: lição nova tem **"Estudar a lição"** (primeira: "Estudar a primeira
+  lição") como botão principal, abrindo a tela de estudo; **"Praticar"** é o
+  botão secundário, nomeado, sem esconder a prática.
+- Página da lição nova: principal é **"▶ Estudar a lição"**, que rola até o
+  estudo (explicação e exemplos com pronúncia); a prática completa
+  (Praticar, Prática guiada, Escrever frases, Falar frases) fica numa seção
+  **"Praticar" ao fim do estudo**, não mais no topo antes de estudar.
+- Lição já concluída: **"Praticar"** vira o principal (revisão direta) e
+  "Estudar a lição" continua acessível ao lado — na home e na lição.
+- Lista de lições: "Toque para estudar a lição" / "Concluída — toque para
+  revisar ou praticar". Ajuda atualizada para o mesmo fluxo.
+
+### Testes
+- `node tests/content-validation.js`: **PASS 68, FAIL 0** (5 validações novas:
+  Ouvir/Devagar no montar/ouvir/dica/feedback, `moveItem` real simulado em
+  Node + pointer events/toque/setas, textos do reportar ao professor, fluxo
+  estudar-antes na home e na lição, prática direta em lição concluída).
+- `node --check` em todos os JS + sw.js: OK. Servidor local: HTTP 200 em
+  index, JS/CSS ?v=10, sw.js e manifest.
+
+### Limitações honestas
+- Arrastar em toque não foi testado em aparelho real nesta rodada: pointer
+  events + `touch-action:none` nas palavras colocadas é o caminho padrão, mas
+  gesto fino em celular/tablet/PC velho e leitor de tela precisam de
+  conferência real. As alternativas (tocar para tirar, setas, Desfazer)
+  cobrem quem não consegue arrastar.
+- Ouvir a frase-alvo no montar facilita a ordem (é ajuda de escuta pedida
+  pelo usuário); quem quiser desafio pode simplesmente não tocar.

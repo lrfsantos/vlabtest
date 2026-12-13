@@ -46,6 +46,10 @@ table{width:100%;border-collapse:collapse;background:var(--surface-solid)}th,td{
 .day-dot.today{outline:3px solid var(--focus);outline-offset:2px}
 .word-bank,.word-built{display:flex;flex-wrap:wrap;gap:.55rem;margin:.8rem 0;min-height:3.6rem}
 .word-built{border:2px dashed var(--line);border-radius:20px;padding:.6rem;background:var(--surface-solid)}
+.chip-built{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.chip-built:active{cursor:grabbing}
+.chip-built.dragging{opacity:.55;outline:3px solid var(--focus);outline-offset:2px}
+.chip-built.drop-target{outline:3px dashed var(--accent);outline-offset:2px}
 .goal-done{animation:goal-pop .6s ease}
 @keyframes goal-pop{0%{transform:scale(.92)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.goal-done{animation:none}}

@@ -390,8 +390,8 @@ section('Revisão espaçada, produção e reportar erro');
   if (/verb-lab-v41-srs|set\(P,'srs'/.test(storeSrc) && !/set\('verb-lab-v3[56]-','srs'/.test(storeSrc))
     ok('SRS persiste só na chave v41 nova (rollback sem perda de progresso)');
   else bad('SRS persistência');
-  if (/verb-lab-v41-v9/.test(sw) && /study\.js\?v=9/.test(sw) && /\?v=9/.test(html) && !/\?v=8/.test(html + sw))
-    ok('assets em ?v=9 e study.js no cache do service worker');
+  if (/verb-lab-v41-v10/.test(sw) && /study\.js\?v=10/.test(sw) && /\?v=10/.test(html) && !/\?v=9/.test(html + sw))
+    ok('assets em ?v=10 e study.js no cache do service worker');
   else bad('versão de assets/cache');
   // toda lição tem frases produzíveis suficientes reaproveitando conteúdo
   const producivel = (full, pt) => {
@@ -406,6 +406,58 @@ section('Revisão espaçada, produção e reportar erro');
   }).map(([id]) => id);
   if (!fracas.length) ok('toda lição tem 5+ frases para escrever/falar do conteúdo existente');
   else bad('lição sem frases produzíveis', fracas.join(', '));
+}
+
+/* ---------- 13. Correções do teste real do usuário (?v=10) ---------- */
+section('Ouvir no montar, arrastar, reportar ao professor, estudar antes');
+{
+  const quizSrc = fs.readFileSync(path.join(ROOT, 'assets/js/quiz.js'), 'utf8');
+  const viewsSrc = fs.readFileSync(path.join(ROOT, 'assets/js/views.js'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'assets/css/components.css'), 'utf8');
+  // 1) montar a frase tem Ouvir/Devagar da frase-alvo; dica e feedback também
+  const buildBlock = quizSrc.slice(quizSrc.indexOf('Monte a frase em inglês'), quizSrc.indexOf("q.format==='typed'"));
+  if (/speaker\(cleanFull\(q\)\)/.test(buildBlock) &&
+      /const extra='<div class="actions">'\+speaker\(cleanFull\(q\)\)/.test(quizSrc) &&
+      /speaker\(q\.full\)/.test(quizSrc) && /speaker\(cleanFull\(q\)\)/.test(quizSrc.slice(quizSrc.indexOf('Ouça e digite a frase em inglês'), quizSrc.indexOf('Monte a frase em inglês'))))
+    ok('Ouvir/Devagar no montar, no ouvir, na dica da 2ª chance e no feedback');
+  else bad('Ouvir/Devagar ausente em algum formato');
+  // 2) arrastar para reordenar (pointer events) + tocar tira + setas movem
+  const vm = require('vm');
+  const moveLines = quizSrc.split('\n'); const mi = moveLines.findIndex(l => l.startsWith('export const moveItem'));
+  const moveSrc = moveLines.slice(mi, mi + 2).join('\n').replace('export ', '');
+  const sandbox = { module: { exports: {} } };
+  vm.runInNewContext(moveSrc + 'module.exports={moveItem};', sandbox);
+  const mv = sandbox.module.exports.moveItem;
+  if (mv(['a','b','c','d'], 0, 2).join('') === 'bcad' && mv(['a','b','c'], 2, 0).join('') === 'cab' &&
+      mv(['a','b'], 0, 5).join('') === 'ab' &&
+      /pointerdown/.test(quizSrc) && /setPointerCapture/.test(quizSrc) &&
+      /buildRemove/.test(quizSrc) && /ArrowLeft/.test(quizSrc) && /ArrowRight/.test(quizSrc) &&
+      /touch-action:none/.test(cssSrc) && /build-remove/.test(appSrc))
+    ok('montar: arrastar reordena, tocar tira, setas movem, Desfazer mantido');
+  else bad('montar arrastar/tirar/teclado');
+  // 3) reportar diz para onde vai: professor, WhatsApp ou colar onde ele pediu
+  if (/Reportar erro ao professor/.test(quizSrc) &&
+      /Envie esta mensagem para o seu professor pelo WhatsApp ou cole onde ele pediu/.test(quizSrc) &&
+      /Enviar pelo WhatsApp/.test(quizSrc) && /Copiar mensagem/.test(quizSrc) &&
+      /Nada é enviado automaticamente/.test(quizSrc))
+    ok('reportar erro nomeia o destino (professor/WhatsApp) e os botões');
+  else bad('reportar erro sem destino claro');
+  // 4) estudar antes de praticar: home e lição nova têm Estudar como principal
+  const homeBlock = viewsSrc.slice(viewsSrc.indexOf('export function home'), viewsSrc.indexOf('function groupHtml'));
+  const lessonBlock = viewsSrc.slice(viewsSrc.indexOf('export async function lessonPage'), viewsSrc.indexOf('export function verbsPage'));
+  if (/Estudar a primeira lição/.test(homeBlock) && /Estudar a lição/.test(homeBlock) &&
+      homeBlock.slice(homeBlock.indexOf('Estudar a primeira lição')).indexOf('btn-primary') < homeBlock.slice(homeBlock.indexOf('Estudar a primeira lição')).indexOf('>Praticar</button>') &&
+      /data-action="study-lesson">▶ Estudar a lição/.test(lessonBlock) &&
+      /id="lessonStudy"/.test(lessonBlock) && /<h2>Praticar<\/h2>/.test(lessonBlock) &&
+      lessonBlock.indexOf('id="lessonStudy"') < lessonBlock.indexOf('<h2>Praticar</h2>') &&
+      /study-lesson/.test(appSrc))
+    ok('lição nova: Estudar a lição é o caminho principal, Praticar depois do estudo');
+  else bad('fluxo estudar antes de praticar');
+  // lição concluída pode ir direto à prática, sem esconder o estudo
+  if (/const done=lessonDone\(id\)/.test(lessonBlock) && /nxtDone/.test(homeBlock))
+    ok('lição concluída pode praticar direto, com Estudar a lição acessível');
+  else bad('lição concluída sem prática direta');
 }
 
 /* ---------- summary ---------- */

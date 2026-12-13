@@ -1,9 +1,9 @@
-import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=9';
-import {D,loadLesson,loadAllLessons} from './data.js?v=9';
-import {S,save,today,yesterday,gainXp,recordSrs} from './store.js?v=9';
-import {speaker,pronCue,sentencePron,speak,canRecognize,recognizeOnce} from './speech.js?v=9';
-import {dueIds,checkProduction,spokenMatch,reportText} from './study.js?v=9';
-let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null,skill=0,bank=[],built=[],listenShown=false,forcedFormat=null,recognition=null;
+import {$,esc,shuffle,normalize,announce,toast} from './utils.js?v=10';
+import {D,loadLesson,loadAllLessons} from './data.js?v=10';
+import {S,save,today,yesterday,gainXp,recordSrs} from './store.js?v=10';
+import {speaker,pronCue,sentencePron,speak,canRecognize,recognizeOnce} from './speech.js?v=10';
+import {dueIds,checkProduction,spokenMatch,reportText} from './study.js?v=10';
+let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null,skill=0,bank=[],built=[],listenShown=false,forcedFormat=null,recognition=null,dragBuilt=null,suppressBuildClick=false;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],accept:q.accept||[q.answer],full:q.full||q.answer,pt:q.pt||'',explanation:q.explanation||'',label,tries:0});
 const RANK={basic:0,intermediate:1,advanced:2};
@@ -147,7 +147,9 @@ function show(){const q=quiz[idx];$('qbar').style.width=(idx/quiz.length*100)+'%
   bank=shuffle(words.map((w,i)=>({w,i})));
   if(words.length>2&&bank.every((b,i)=>b.w===words[i]))bank.reverse();
   h+=`<p class="q-prompt">Monte a frase em inglês.</p>${q.pt?`<p class="muted">${esc(q.pt)}</p>`:''}
-  <div class="word-built" id="wordBuilt" aria-live="polite" aria-label="Frase montada"></div>
+  <div class="actions">${speaker(cleanFull(q))}</div>
+  <p class="muted">Toque nas palavras na ordem certa. Para corrigir, arraste uma palavra já colocada ou toque nela para tirar.</p>
+  <div class="word-built" id="wordBuilt" aria-label="Frase montada"></div>
   <div class="word-bank" id="wordBank">${bank.map((b,i)=>`<button class="chip" data-action="build-word" data-i="${i}" lang="en">${esc(b.w)}</button>`).join('')}</div>
   <div class="actions"><button class="btn-soft" data-action="build-undo">Desfazer</button>
   <button class="btn-primary" data-action="submit-build">Verificar</button></div>`;
@@ -162,12 +164,61 @@ function show(){const q=quiz[idx];$('qbar').style.width=(idx/quiz.length*100)+'%
  announce('Pergunta '+(idx+1)+' de '+quiz.length+'. '+(q.format==='listen'?'Ouça e digite a frase.':q.format==='build'?'Monte a frase. '+q.pt:q.format==='write'?'Escreva em inglês: '+q.pt:q.format==='speak'?'Fale em inglês: '+q.pt:q.prompt));
  if(q.format==='listen')speak(cleanFull(q),null,1);
  ($('speakBtn')||($('typed')&&!$('typed').closest('[hidden]')?$('typed'):null)||document.querySelector('.q-opt,.word-bank .chip'))?.focus()}
-export function buildWord(i){const b=bank[i];if(!b||b.used)return;b.used=true;built.push(b);
- document.querySelector(`[data-action="build-word"][data-i="${i}"]`)?.setAttribute('disabled','');
- $('wordBuilt').innerHTML=built.map(x=>`<span class="chip" lang="en">${esc(x.w)}</span>`).join('')}
-export function buildUndo(){const b=built.pop();if(!b)return;b.used=false;
- const i=bank.indexOf(b);document.querySelector(`[data-action="build-word"][data-i="${i}"]`)?.removeAttribute('disabled');
- $('wordBuilt').innerHTML=built.map(x=>`<span class="chip" lang="en">${esc(x.w)}</span>`).join('')}
+/* Montar a frase: tocar adiciona; palavra colocada pode ser arrastada para
+   reordenar (pointer events: toque e mouse), tocada para tirar, ou movida
+   com as setas do teclado quando focada. Desfazer continua existindo. */
+export const moveItem=(arr,from,to)=>{const a=[...arr];if(from<0||to<0||from>=a.length||to>=a.length)return a;
+ const[x]=a.splice(from,1);a.splice(to,0,x);return a};
+function renderBuilt(focusPos=null){const box=$('wordBuilt');if(!box)return;
+ box.innerHTML=built.map((x,pos)=>`<button type="button" class="chip chip-built" data-action="build-remove" data-pos="${pos}" lang="en"
+  aria-label="Palavra ${esc(x.w)}, posição ${pos+1} de ${built.length}. Toque para tirar, arraste para mudar de lugar, setas do teclado movem.">${esc(x.w)}</button>`).join('');
+ box.querySelectorAll('.chip-built').forEach(el=>el.addEventListener('pointerdown',onBuiltPointerDown));
+ if(focusPos!==null)box.querySelector(`[data-pos="${focusPos}"]`)?.focus()}
+function syncBank(){bank.forEach((b,i)=>{const el=document.querySelector(`[data-action="build-word"][data-i="${i}"]`);
+ if(el){if(b.used)el.setAttribute('disabled','');else el.removeAttribute('disabled')}})}
+const builtText=()=>built.map(b=>b.w).join(' ');
+export function buildWord(i){const b=bank[i];if(!b||b.used)return;b.used=true;built.push(b);syncBank();renderBuilt();
+ announce('Frase montada: '+builtText())}
+export function buildUndo(){const b=built.pop();if(!b)return;b.used=false;syncBank();renderBuilt();
+ announce(built.length?'Frase montada: '+builtText():'Frase montada vazia.')}
+export function buildRemove(pos){if(suppressBuildClick){suppressBuildClick=false;return}
+ const b=built[pos];if(!b)return;built.splice(pos,1);b.used=false;syncBank();
+ renderBuilt(Math.min(pos,built.length-1)>=0?Math.min(pos,built.length-1):null);
+ announce('Tirei '+b.w+'. '+(built.length?'Frase montada: '+builtText():'Frase montada vazia.'))}
+export function buildMove(pos,dir){const to=pos+dir;if(to<0||to>=built.length)return;
+ built=moveItem(built,pos,to);renderBuilt(to);
+ announce(built[pos].w+' agora é a palavra '+(to+1)+' de '+built.length+'. Frase montada: '+builtText())}
+export function buildKey(e){const pos=parseInt(e.target?.dataset?.pos,10);if(Number.isNaN(pos))return false;
+ if(e.key==='ArrowLeft'){e.preventDefault();buildMove(pos,-1);return true}
+ if(e.key==='ArrowRight'){e.preventDefault();buildMove(pos,1);return true}
+ if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();buildRemove(pos);return true}
+ return false}
+function onBuiltPointerDown(e){if(e.button!==undefined&&e.button!==0)return;
+ const el=e.currentTarget,pos=parseInt(el.dataset.pos,10);
+ dragBuilt={pos,x:e.clientX,y:e.clientY,to:pos,active:false,el};
+ try{el.setPointerCapture(e.pointerId)}catch{}
+ el.addEventListener('pointermove',onBuiltPointerMove);
+ el.addEventListener('pointerup',onBuiltPointerUp,{once:true});
+ el.addEventListener('pointercancel',onBuiltPointerCancel,{once:true})}
+function onBuiltPointerMove(e){if(!dragBuilt)return;
+ if(!dragBuilt.active&&Math.hypot(e.clientX-dragBuilt.x,e.clientY-dragBuilt.y)<10)return;
+ dragBuilt.active=true;dragBuilt.el.classList.add('dragging');
+ let best=dragBuilt.pos,bestDist=Infinity;
+ document.querySelectorAll('#wordBuilt .chip-built').forEach(el=>{
+  const r=el.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
+  if(d<bestDist){bestDist=d;best=parseInt(el.dataset.pos,10)}});
+ dragBuilt.to=best;
+ document.querySelectorAll('#wordBuilt .chip-built').forEach(el=>
+  el.classList.toggle('drop-target',parseInt(el.dataset.pos,10)===best&&best!==dragBuilt.pos))}
+function endBuiltDrag(commit){if(!dragBuilt)return;const{pos,to,active,el}=dragBuilt;dragBuilt=null;
+ el.classList.remove('dragging');el.removeEventListener('pointermove',onBuiltPointerMove);
+ document.querySelectorAll('#wordBuilt .chip-built').forEach(x=>x.classList.remove('drop-target'));
+ if(commit&&active){suppressBuildClick=true;
+  if(to!==pos){built=moveItem(built,pos,to);renderBuilt(to);
+   announce('Frase montada: '+builtText())}
+  setTimeout(()=>{suppressBuildClick=false},350)}}
+function onBuiltPointerUp(){endBuiltDrag(true)}
+function onBuiltPointerCancel(){endBuiltDrag(false)}
 export function listenShow(){listenShown=true;const t=$('listenText');if(t)t.hidden=false;$('typed')?.focus()}
 export function submitBuild(){if(!built.length)return;const q=quiz[idx];
  const attempt=built.map(b=>b.w).join(' ');
@@ -209,7 +260,7 @@ function handle(q,correct,attempted){
   if(S.wrong[q.id]){S.wrong[q.id]--;if(S.wrong[q.id]<=0)delete S.wrong[q.id]}}
  else{q.tries++;if(q.tries===1)skill=nextSkill(skill,false,false);
   if(q.tries<2){const hint=hintFor(q,attempted);
-   const extra=q.format==='speak'?'<div class="actions">'+speaker(cleanFull(q))+'</div>':'';
+   const extra='<div class="actions">'+speaker(cleanFull(q))+'</div>';
    $('quizBody').insertAdjacentHTML('afterbegin','<div class="feedback try" role="alert"><strong>↻ Quase!</strong> '+esc(hint)+' Tente mais uma vez.'+extra+'</div>');
    announce('Quase. '+hint);return}
   recordSrs(q.id,'wrong');S.wrong[q.id]=(S.wrong[q.id]||0)+1}
@@ -225,11 +276,12 @@ function handle(q,correct,attempted){
   <div class="actions">${speaker(q.full)}</div></div>
   <div class="actions"><button class="btn-primary" data-action="next-q">Continuar</button>
   <button class="btn-soft" data-action="report-q" aria-expanded="false">Reportar erro nesta pergunta</button></div>
-  <div id="reportPanel" hidden><p class="muted">Escolha para onde enviar. Nada é enviado automaticamente.</p>
+  <div id="reportPanel" hidden><h3>Reportar erro ao professor</h3>
+  <p class="muted">Envie esta mensagem para o seu professor pelo WhatsApp ou cole onde ele pediu. Nada é enviado automaticamente: você escolhe o contato.</p>
   <div class="actions">
-  ${navigator.share?'<button class="btn-soft" data-action="report-share">Compartilhar</button>':''}
-  <a class="btn-soft" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text=${encodeURIComponent(reportText(q))}">Enviar pelo WhatsApp</a>
-  <button class="btn-soft" data-action="report-copy">Copiar texto</button></div></div>`;
+  <a class="btn-primary" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text=${encodeURIComponent(reportText(q))}">Enviar pelo WhatsApp</a>
+  <button class="btn-soft" data-action="report-copy">Copiar mensagem</button>
+  ${navigator.share?'<button class="btn-soft" data-action="report-share">Compartilhar</button>':''}</div></div>`;
  announce(correct?'Correto. '+q.full:'Resposta certa: '+q.full);
  document.querySelector('[data-action="next-q"]')?.focus()}
 export function next(){idx++;if(idx<quiz.length)return show();
@@ -252,7 +304,7 @@ export function reportShare(){const text=reportText(quiz[idx]);
  if(navigator.share)navigator.share({title:'Verb Lab',text}).catch(()=>{});
  else reportCopy()}
 export function reportCopy(){const text=reportText(quiz[idx]);
- if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Texto copiado. Cole onde quiser enviar.'),()=>toast(text));
+ if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Mensagem copiada. Cole no WhatsApp do seu professor ou onde ele pediu.'),()=>toast(text));
  else toast(text)}
 export function quit(){try{recognition?.abort()}catch{}close()}
 export function close(){$('quiz').hidden=true;$('quiz').style.display='none';document.body.style.overflow='';lastFocus?.focus?.();onDone&&onDone()}

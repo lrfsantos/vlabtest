@@ -1,5 +1,5 @@
-import {dayStr} from './utils.js?v=9';
-import {scheduleSrs} from './study.js?v=9';
+import {dayStr} from './utils.js?v=10';
+import {scheduleSrs} from './study.js?v=10';
 /* Compatibilidade máxima: lê v35/v36 (live v39) e v40, grava em v41
    E espelha o progresso principal de volta em v36/v40, para rollback sem perda. */
 export const P='verb-lab-v41-';
