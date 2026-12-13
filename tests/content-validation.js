@@ -26,7 +26,7 @@ function section(title) { console.log('\n== ' + title + ' =='); }
 /* ---------- 1. Files exist & parse ---------- */
 section('Arquivos e JSON bem formado');
 const requiredFiles = [
-  'index.html', 'assets/styles.css', 'assets/app.js', 'manifest.webmanifest', 'sw.js',
+  'index.html','assets/css/tokens.css','assets/css/base.css','assets/css/components.css','assets/css/views.css','assets/js/app.js','assets/js/views.js','assets/js/quiz.js','assets/js/data.js','assets/js/store.js','assets/js/speech.js','assets/js/utils.js', 'manifest.webmanifest', 'sw.js',
   'LICENSE.txt', 'README.md', 'icon-192.png', 'icon-512.png',
   'data/curriculum.json', 'data/verbs.json', 'data/prep.json', 'data/pronunciation.json',
   'data/br-tips.json', 'data/collocations.json', 'data/micro-keep.json',
@@ -204,8 +204,8 @@ else {
 /* ---------- 9. Service worker cache version ---------- */
 section('Service worker');
 const sw = fs.existsSync(path.join(ROOT, 'sw.js')) ? fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8') : '';
-if (/verb-lab-v40-v1/.test(sw)) ok('cache versionado (v40)');
-else bad('sw.js: cache sem versão v40');
+if (/verb-lab-v41-v1/.test(sw)) ok('cache versionado (v41)');
+else bad('sw.js: cache sem versão v41');
 
 /* ---------- summary ---------- */
 console.log('\n==============================');
