@@ -1,4 +1,4 @@
-import {esc,toast,icon} from './utils.js?v=13';import {pronFor,D} from './data.js?v=13';
+import {esc,toast,icon} from './utils.js?v=14';import {pronFor,D} from './data.js?v=14';
 let voice=null,local=[];
 function init(){try{const vs=speechSynthesis.getVoices();local=vs.filter(v=>v.localService&&v.lang?.toLowerCase().startsWith('en'));
  voice=vs.find(v=>v.lang?.toLowerCase().replace('_','-')==='en-us'&&v.localService)||vs.find(v=>v.lang?.toLowerCase().startsWith('en'))||null}catch{}}
@@ -6,9 +6,12 @@ if(typeof window!=='undefined'&&'speechSynthesis' in window){init();speechSynthe
 export function speak(text,btn,rate=1){try{
  if(!('speechSynthesis' in window)){toast('Áudio não suportado neste navegador');return}
  speechSynthesis.cancel();btn?.classList.add('playing');
- const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;
- if(rate<.9&&(local[0]||voice?.localService))u.voice=local[0]||voice;else if(voice)u.voice=voice;
- u.onend=u.onerror=()=>btn?.classList.remove('playing');speechSynthesis.speak(u);
+ const chosen=rate<.9?(local[0]||voice):voice;
+ const parts=rate<.9?String(text).match(/[^,.;:!?]+[,.;:!?]?/g)||[text]:[text];
+ parts.forEach((part,i)=>{const u=new SpeechSynthesisUtterance(part.trim());u.lang='en-US';u.rate=rate;u.pitch=1;
+  if(chosen)u.voice=chosen;
+  if(i===parts.length-1)u.onend=u.onerror=()=>btn?.classList.remove('playing');
+  speechSynthesis.speak(u)});
 }catch{toast('Não consegui tocar o áudio')}}
 export const speaker=(text,label='Ouvir')=>`<button type="button" class="speaker" data-action="speak" data-text="${esc(text)}" aria-label="Ouvir em inglês: ${esc(text)}">${icon('sound')} ${esc(label)}</button>
  <button type="button" class="speaker" data-action="speak-slow" data-text="${esc(text)}" aria-label="Ouvir devagar: ${esc(text)}">Devagar</button>`;

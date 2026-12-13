@@ -204,7 +204,7 @@ else {
 /* ---------- 9. Service worker cache version ---------- */
 section('Service worker');
 const sw = fs.existsSync(path.join(ROOT, 'sw.js')) ? fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8') : '';
-if (/VERSION = 'v13'/.test(sw) && /verb-lab:/.test(sw)) ok('cache versionado e com escopo (v13)');
+if (/VERSION = 'v14'/.test(sw) && /verb-lab:/.test(sw)) ok('cache versionado e com escopo (v14)');
 else bad('sw.js: cache sem versão v41');
 
 
@@ -390,8 +390,8 @@ section('Revisão espaçada, produção e reportar erro');
   if (/verb-lab-v41-srs|set\(P,'srs'/.test(storeSrc) && !/set\('verb-lab-v3[56]-','srs'/.test(storeSrc))
     ok('SRS persiste só na chave v41 nova (rollback sem perda de progresso)');
   else bad('SRS persistência');
-  if (/VERSION = 'v13'/.test(sw) && /study\.js\?v=13/.test(sw) && /\?v=13/.test(html) && !/\?v=12/.test(html + sw))
-    ok('assets em ?v=13 e study.js no cache do service worker');
+  if (/VERSION = 'v14'/.test(sw) && /study\.js\?v=14/.test(sw) && /\?v=14/.test(html) && !/\?v=12/.test(html + sw))
+    ok('assets em ?v=14 e study.js no cache do service worker');
   else bad('versão de assets/cache');
   // toda lição tem frases produzíveis suficientes reaproveitando conteúdo
   const producivel = (full, pt) => {
@@ -602,7 +602,7 @@ section('Redesign: caderno de laboratório editorial');
 }
 
 
-/* ---------- 16. Regressões P0 da bateria rigorosa (?v=13) ---------- */
+/* ---------- 16. Regressões P0 da bateria rigorosa (?v=14) ---------- */
 section('Regressões P0 nomeadas');
 {
   const {execFileSync}=require('child_process');
@@ -613,7 +613,7 @@ section('Regressões P0 nomeadas');
   const files=['index.html','sw.js',...fs.readdirSync(path.join(ROOT,'assets/js')).map(f=>'assets/js/'+f)];
   const versions=new Set();
   files.forEach(f=>{const s=fs.readFileSync(path.join(ROOT,f),'utf8');[...s.matchAll(/\?v=(\d+)/g)].forEach(m=>versions.add(m[1]));});
-  if(versions.size===1&&versions.has('13'))ok('consistência ?v=13 em index, SW e todos os imports JS');
+  if(versions.size===1&&versions.has('14'))ok('consistência ?v=14 em index, SW e todos os imports JS');
   else bad('consistência ?v=',[...versions].join(','));
 }
 
