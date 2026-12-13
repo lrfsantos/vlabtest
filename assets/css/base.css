@@ -150,3 +150,17 @@ h3{font-size:1.3rem;line-height:1.2;margin:.8rem 0 .4rem}
 .tabbar a{font-size:min(.9rem,4.1vw);min-height:min(4rem,20vw);overflow-wrap:anywhere}
 .tabbar a .ic{width:min(1.5rem,7vw);height:min(1.5rem,7vw)}
 #toast{font-size:min(1rem,5vw)}
+
+/* A-/A+ sempre no mesmo lugar: grade fixa no topo, estatísticas na
+   segunda linha em tela estreita, em qualquer tamanho de texto. */
+@media(max-width:760px){
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand textsize" "stats stats";align-items:center}
+  .brand{grid-area:brand;min-width:0}
+  .text-size{grid-area:textsize;justify-self:end}
+  .top-stats{grid-area:stats;margin-left:0;justify-content:flex-start}
+}
+/* 200% sem rolagem lateral: nada passa da largura da tela. */
+html,body{overflow-x:clip}
+main,.topbar{min-width:0}
+main :is(p,li,td,th,button,a,strong,span,div){overflow-wrap:anywhere}
+img,svg,video{max-width:100%}

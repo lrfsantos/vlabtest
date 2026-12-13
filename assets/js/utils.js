@@ -53,7 +53,7 @@ export function trapDialogTab(e){
 /* Ícones próprios em SVG inline (currentColor, traço de caneta).
    Nenhum emoji como ícone de interface. */
 const ICONS={
- play:'<path d="M8 5v16l11-7z" fill="currentColor" stroke="none"/>',
+ play:'<path d="M8 5v17l11-7z" fill="currentColor" stroke="none"/>',
  sound:'<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16 9c1.2 1.6 1.2 4.4 0 6M18.5 6.5c2.3 3.2 2.3 7.8 0 11"/>',
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  pencil:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/>',
