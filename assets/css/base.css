@@ -1,4 +1,4 @@
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--font);font-size:calc(1.0625rem*var(--ts));line-height:calc(1.55*var(--space));color:var(--ink);
  background:radial-gradient(60rem 40rem at 10% -10%,var(--accent-soft),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));min-height:100dvh}
 a{color:var(--accent)}button,input,select{font:inherit;color:inherit}

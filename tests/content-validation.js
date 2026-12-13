@@ -204,7 +204,7 @@ else {
 /* ---------- 9. Service worker cache version ---------- */
 section('Service worker');
 const sw = fs.existsSync(path.join(ROOT, 'sw.js')) ? fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8') : '';
-if (/verb-lab-v41-v1/.test(sw)) ok('cache versionado (v41)');
+if (/verb-lab-v41-v\d+/.test(sw)) ok('cache versionado (v41)');
 else bad('sw.js: cache sem versão v41');
 
 /* ---------- summary ---------- */

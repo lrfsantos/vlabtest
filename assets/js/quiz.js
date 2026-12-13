@@ -47,7 +47,8 @@ export function answer(i){const q=quiz[idx];handle(q,opts[i]===q.answer,opts[i])
 export function submitTyped(){const v=$('typed')?.value.trim();if(!v)return;const q=quiz[idx];
  handle(q,q.accept.some(a=>normalize(a)===normalize(v)),v)}
 function handle(q,correct,attempted){
- if(correct){score++;if(!review)xpEarned+=q.tries?5:10;
+ if(correct){score++;if(!review){const g=q.tries?5:10;xpEarned+=g;S.xp+=g;
+   const pill=$('xpPill');if(pill)pill.textContent=S.xp+' XP'}
   if(S.wrong[q.id]){S.wrong[q.id]--;if(S.wrong[q.id]<=0)delete S.wrong[q.id]}}
  else{q.tries++;S.wrong[q.id]=(S.wrong[q.id]||0)+1;
   if(q.tries<2){save();$('quizBody').insertAdjacentHTML('afterbegin','<div class="feedback try" role="alert"><strong>↻ Quase!</strong> Tente mais uma vez.</div>');
@@ -67,7 +68,7 @@ function handle(q,correct,attempted){
  document.querySelector('[data-action="next-q"]')?.focus()}
 export function next(){idx++;if(idx<quiz.length)return show();
  $('qbar').style.width='100%';
- if(!review){S.xp+=xpEarned;if(S.last!==today){S.streak=S.last===yesterday?S.streak+1:1;S.last=today}
+ if(!review){if(S.last!==today){S.streak=S.last===yesterday?S.streak+1:1;S.last=today}
   if(formId)S.done.scores[formId]=score+' / '+quiz.length;if(formId&&S.lessonsDone)S.lessonsDone[formId]=true}
  save();
  $('quizBody').innerHTML=`<div class="card solid" style="text-align:center"><p style="font-size:3rem" aria-hidden="true">✓</p>
@@ -80,5 +81,5 @@ export function next(){idx++;if(idx<quiz.length)return show();
 export function report(){const q=quiz[idx];const text='Verb Lab — reportar pergunta: '+q.prompt+' | resposta: '+q.answer;
  if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Texto copiado. Envie para o professor.'),()=>toast(text));
  else toast(text)}
-export function quit(){if(idx<quiz.length&&!confirm('Sair agora? Você perde o XP desta rodada.'))return;close()}
+export function quit(){close()}
 export function close(){$('quiz').hidden=true;document.body.style.overflow='';lastFocus?.focus?.();onDone&&onDone()}
