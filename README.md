@@ -1,6 +1,6 @@
 # Verb Lab
 
-Aplicativo estático (HTML/CSS/JS/JSON, sem framework e sem build) para alunos brasileiros de todas as idades praticarem verbos e tempos verbais em inglês. Feito para estudo livre e não comercial. Hospedável de graça no GitHub Pages.
+Aplicativo estático (HTML/CSS/JS/JSON, sem framework e sem build) para alunos brasileiros de todas as idades praticarem verbos e tempos verbais em inglês. Feito para estudo livre e não comercial. Hospedado de graça no GitHub Pages: https://lrfsantos.github.io/verb-lab/ (teste: https://lrfsantos.github.io/vlabtest/). Sem conta, sem servidor e sem custo para o aluno; o progresso fica no aparelho.
 
 ## Licença
 PolyForm Noncommercial License 1.0.0. Veja `LICENSE.txt`.
