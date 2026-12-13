@@ -121,17 +121,20 @@
     {
       "pt": "Adicionar to depois do modal",
       "wrong": "I can to swim.",
-      "right": "I can swim."
+      "right": "I can swim.",
+      "kind": "error"
     },
     {
       "pt": "Adicionar -s na 3ª pessoa",
       "wrong": "She cans swim.",
-      "right": "She can swim."
+      "right": "She can swim.",
+      "kind": "error"
     },
     {
       "pt": "Adicionar -ed no verbo depois do modal",
       "wrong": "You should studied.",
-      "right": "You should study."
+      "right": "You should study.",
+      "kind": "error"
     }
   ],
   "contrast": [
@@ -155,7 +158,10 @@
     },
     {
       "en": "You should drink more water.",
-      "pt": "Você deveria beber mais água."
+      "pt": "Você deveria beber mais água.",
+      "acceptFull": [
+        "You ought to drink more water."
+      ]
     },
     {
       "en": "You must wear a seatbelt.",
@@ -163,7 +169,11 @@
     },
     {
       "en": "It might rain later.",
-      "pt": "Pode chover mais tarde."
+      "pt": "Pode chover mais tarde.",
+      "acceptFull": [
+        "It may rain later.",
+        "It could rain later."
+      ]
     },
     {
       "en": "Can you help me?",
@@ -171,15 +181,25 @@
     },
     {
       "en": "Could you open the window, please?",
-      "pt": "Você poderia abrir a janela, por favor?"
+      "pt": "Você poderia abrir a janela, por favor?",
+      "acceptFull": [
+        "Can you open the window, please?",
+        "Would you open the window, please?"
+      ]
     },
     {
       "en": "You don't have to hurry.",
-      "pt": "Você não precisa se apressar."
+      "pt": "Você não precisa se apressar.",
+      "acceptFull": [
+        "You don't need to hurry."
+      ]
     },
     {
       "en": "You mustn't use your phone here.",
-      "pt": "É proibido usar o celular aqui."
+      "pt": "É proibido usar o celular aqui.",
+      "acceptFull": [
+        "You can't use your phone here."
+      ]
     }
   ],
   "guidedPractice": [
@@ -194,10 +214,14 @@
         "do",
         "have"
       ],
+      "accept": [
+        "can"
+      ],
       "answer": "can",
       "full": "I can swim.",
       "pt": "Sei nadar.",
-      "explanation": "Capacidade → can + verbo base."
+      "explanation": "Capacidade → can + verbo base.",
+      "hint": "Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-g2",
@@ -210,10 +234,18 @@
         "do",
         "have"
       ],
+      "accept": [
+        "should",
+        "ought to"
+      ],
       "answer": "should",
       "full": "You should drink more water.",
+      "acceptFull": [
+        "You ought to drink more water."
+      ],
       "pt": "Você deveria beber mais água.",
-      "explanation": "Conselho → should + verbo base."
+      "explanation": "Conselho → should + verbo base.",
+      "hint": "Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-g3",
@@ -226,23 +258,32 @@
       "answer": "can",
       "full": "She can speak three languages.",
       "pt": "Ela fala três idiomas.",
-      "explanation": "Modal + verbo base, sem -s."
+      "explanation": "Modal + verbo base, sem -s.",
+      "hint": "Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-g4",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "You ___ worry so much.",
+      "prompt": "It's not a big problem. You ___ worry so much. (conselho)",
       "options": [
         "shouldn't",
         "don't",
         "isn't",
         "can't"
       ],
+      "accept": [
+        "shouldn't",
+        "should not"
+      ],
       "answer": "shouldn't",
-      "full": "You shouldn't worry so much.",
-      "pt": "Você não deveria se preocupar tanto.",
-      "explanation": "Negativa: should + not + verbo base."
+      "full": "It's not a big problem. You shouldn't worry so much.",
+      "acceptFull": [
+        "It's not a big problem. You don't need to worry so much."
+      ],
+      "pt": "Não é um grande problema. Você não deveria se preocupar tanto.",
+      "explanation": "Negativa: should + not + verbo base.",
+      "hint": "Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-g5",
@@ -251,14 +292,18 @@
       "prompt": "___ you help me?",
       "options": [
         "Can",
-        "Do",
+        "Does",
         "Are",
         "Did"
+      ],
+      "accept": [
+        "Can"
       ],
       "answer": "Can",
       "full": "Can you help me?",
       "pt": "Você pode me ajudar?",
-      "explanation": "Pergunta: Can + sujeito + verbo base."
+      "explanation": "Pergunta: Can + sujeito + verbo base.",
+      "hint": "Pergunta: o auxiliar vem antes de quem faz a ação. Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-g6",
@@ -272,24 +317,33 @@
       ],
       "answer": "might",
       "full": "It might rain later.",
+      "acceptFull": [
+        "It may rain later.",
+        "It could rain later."
+      ],
       "pt": "Pode chover mais tarde.",
-      "explanation": "Possibilidade → might + verbo base."
+      "explanation": "Possibilidade → might + verbo base.",
+      "hint": "Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-g7",
       "kind": "mc",
       "difficulty": "advanced",
-      "prompt": "You ___ wear a seatbelt. It's the law.",
+      "prompt": "You ___ wear a seatbelt. It's the law, not a choice.",
       "options": [
         "must",
-        "can",
-        "should",
+        "mustn't",
+        "can't",
         "might"
       ],
+      "accept": [
+        "must"
+      ],
       "answer": "must",
-      "full": "You must wear a seatbelt. It's the law.",
-      "pt": "Você deve usar cinto de segurança. É a lei.",
-      "explanation": "Obrigação forte → must."
+      "full": "You must wear a seatbelt. It's the law, not a choice.",
+      "pt": "Você deve usar cinto de segurança. É a lei, não uma escolha.",
+      "explanation": "Obrigação forte → must.",
+      "hint": "Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-g8",
@@ -302,10 +356,14 @@
         "am",
         "will"
       ],
+      "accept": [
+        "can"
+      ],
       "answer": "can",
       "full": "A: Can you come? B: Yes, I can.",
       "pt": "A: Você pode vir? B: Posso.",
-      "explanation": "Resposta curta: Yes, + pronome + modal."
+      "explanation": "Resposta curta: Yes, + pronome + modal.",
+      "hint": "Resposta curta: repita o auxiliar da pergunta, sem repetir o verbo principal."
     },
     {
       "id": "mod-g9",
@@ -318,10 +376,20 @@
         "Should",
         "Might"
       ],
+      "accept": [
+        "Could",
+        "Can",
+        "Would"
+      ],
       "answer": "Could",
       "full": "Could you help me, please?",
+      "acceptFull": [
+        "Can you help me, please?",
+        "Would you help me, please?"
+      ],
       "pt": "Você poderia me ajudar, por favor?",
-      "explanation": "Pedido educado: Could you...?"
+      "explanation": "Pedido educado: Could you...?",
+      "hint": "Pergunta: o auxiliar vem antes de quem faz a ação. Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-g10",
@@ -334,10 +402,18 @@
         "can't",
         "shouldn't"
       ],
+      "accept": [
+        "don't have to"
+      ],
       "answer": "don't have to",
       "full": "You don't have to pay now. You can pay tomorrow.",
+      "acceptFull": [
+        "You don't need to pay now. You can pay tomorrow.",
+        "You do not have to pay now. You can pay tomorrow."
+      ],
       "pt": "Você não precisa pagar agora. Pode pagar amanhã.",
-      "explanation": "Não é preciso = don't have to. Mustn't seria proibido."
+      "explanation": "Não é preciso = don't have to. Mustn't seria proibido.",
+      "hint": "Pista na frase: “tomorrow”. Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     }
   ],
   "reviewQuiz": [
@@ -352,10 +428,14 @@
         "do",
         "have"
       ],
+      "accept": [
+        "can"
+      ],
       "answer": "can",
       "full": "I can swim very well.",
       "pt": "Sei nadar muito bem.",
-      "explanation": "Capacidade → can."
+      "explanation": "Capacidade → can.",
+      "hint": "Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-r2",
@@ -363,12 +443,17 @@
       "difficulty": "basic",
       "prompt": "You ___ study more. (conselho)",
       "accept": [
-        "should"
+        "should",
+        "ought to"
       ],
       "answer": "should",
       "full": "You should study more.",
+      "acceptFull": [
+        "You ought to study more."
+      ],
       "pt": "Você deveria estudar mais.",
-      "explanation": "Conselho → should."
+      "explanation": "Conselho → should.",
+      "hint": "Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-r3",
@@ -379,28 +464,41 @@
         "can",
         "cans",
         "is",
-        "does"
+        "do"
+      ],
+      "accept": [
+        "can"
       ],
       "answer": "can",
       "full": "She can speak French.",
       "pt": "Ela fala francês.",
-      "explanation": "Modal não muda (sem -s)."
+      "explanation": "Modal não muda (sem -s).",
+      "hint": "Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-r4",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "You ___ smoke here.",
+      "prompt": "You ___ smoke here. It's prohibited.",
       "options": [
         "mustn't",
-        "don't",
-        "isn't",
-        "can't"
+        "don't have to",
+        "needn't",
+        "might not"
+      ],
+      "accept": [
+        "mustn't",
+        "must not"
       ],
       "answer": "mustn't",
-      "full": "You mustn't smoke here.",
-      "pt": "Você não deve fumar aqui.",
-      "explanation": "Proibição → must + not."
+      "full": "You mustn't smoke here. It's prohibited.",
+      "acceptFull": [
+        "You can't smoke here. It's prohibited.",
+        "You cannot smoke here. It is prohibited."
+      ],
+      "pt": "Você não deve fumar aqui. É proibido.",
+      "explanation": "Proibição → must + not.",
+      "hint": "Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-r5",
@@ -409,14 +507,18 @@
       "prompt": "___ I call you later?",
       "options": [
         "Can",
-        "Do",
+        "Does",
         "Are",
         "Did"
+      ],
+      "accept": [
+        "Can"
       ],
       "answer": "Can",
       "full": "Can I call you later?",
       "pt": "Posso te ligar mais tarde?",
-      "explanation": "Permissão → Can + sujeito + verbo base."
+      "explanation": "Permissão → Can + sujeito + verbo base.",
+      "hint": "Pergunta: o auxiliar vem antes de quem faz a ação. Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-r6",
@@ -424,28 +526,40 @@
       "difficulty": "intermediate",
       "prompt": "We ___ go home now. (conselho)",
       "accept": [
-        "should"
+        "should",
+        "ought to"
       ],
       "answer": "should",
       "full": "We should go home now.",
+      "acceptFull": [
+        "We ought to go home now."
+      ],
       "pt": "Deveríamos ir para casa agora.",
-      "explanation": "Conselho → should + verbo base."
+      "explanation": "Conselho → should + verbo base.",
+      "hint": "Pista na frase: “now”. Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-r7",
       "kind": "mc",
       "difficulty": "advanced",
-      "prompt": "She ___ be at work by now. It's 9 a.m.",
+      "prompt": "She left home at 8 and it is 9 now, so she ___ be at work by now. (certeza)",
       "options": [
         "must",
         "can",
         "should",
         "might"
       ],
+      "accept": [
+        "must"
+      ],
       "answer": "must",
-      "full": "She must be at work by now. It's 9 a.m.",
-      "pt": "Ela deve estar no trabalho a esta hora. São 9h.",
-      "explanation": "Dedução lógica → must."
+      "full": "She left home at 8 and it is 9 now, so she must be at work by now.",
+      "acceptFull": [
+        "She left home at 8 and it is 9 now, so she should be at work by now."
+      ],
+      "pt": "Ela saiu de casa às 8 e agora são 9, então ela deve estar no trabalho a esta hora.",
+      "explanation": "Dedução lógica → must.",
+      "hint": "Pista na frase: “now”. Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-r8",
@@ -454,14 +568,18 @@
       "prompt": "A: Should I go? B: Yes, you ___.",
       "options": [
         "should",
-        "can",
         "do",
+        "am",
         "will"
+      ],
+      "accept": [
+        "should"
       ],
       "answer": "should",
       "full": "A: Devo ir? B: Sim, deveria.",
       "pt": "A: Devo ir? B: Sim.",
-      "explanation": "Resposta curta: Yes, + pronome + should."
+      "explanation": "Resposta curta: Yes, + pronome + should.",
+      "hint": "Resposta curta: repita o auxiliar da pergunta, sem repetir o verbo principal."
     },
     {
       "id": "mod-r9",
@@ -475,8 +593,13 @@
       ],
       "answer": "might",
       "full": "It might snow tonight.",
+      "acceptFull": [
+        "It may snow tonight.",
+        "It could snow tonight."
+      ],
       "pt": "Pode nevar hoje à noite.",
-      "explanation": "Possibilidade → might."
+      "explanation": "Possibilidade → might.",
+      "hint": "Pista na frase: “tonight”. Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-r10",
@@ -489,10 +612,15 @@
         "mustn't",
         "don't"
       ],
+      "accept": [
+        "can't",
+        "cannot"
+      ],
       "answer": "can't",
       "full": "I can't find my keys. I've looked everywhere.",
       "pt": "Não consigo achar minhas chaves. Procurei em todo lugar.",
-      "explanation": "Incapacidade → can + not."
+      "explanation": "Incapacidade → can + not.",
+      "hint": "Pista na frase: “ever”. Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-r11",
@@ -505,10 +633,15 @@
         "might not",
         "should"
       ],
+      "accept": [
+        "mustn't",
+        "must not"
+      ],
       "answer": "mustn't",
       "full": "You mustn't smoke in the hospital. It is prohibited.",
       "pt": "É proibido fumar no hospital.",
-      "explanation": "Proibido = mustn't."
+      "explanation": "Proibido = mustn't.",
+      "hint": "Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-r12",
@@ -517,12 +650,21 @@
       "prompt": "___ you open the door, please? (pedido educado)",
       "accept": [
         "Could",
-        "could"
+        "could",
+        "Can",
+        "Would",
+        "can",
+        "would"
       ],
       "answer": "Could",
       "full": "Could you open the door, please?",
+      "acceptFull": [
+        "Can you open the door, please?",
+        "Would you open the door, please?"
+      ],
       "pt": "Você poderia abrir a porta, por favor?",
-      "explanation": "Pedido educado: Could you...?"
+      "explanation": "Pedido educado: Could you...?",
+      "hint": "Pergunta: o auxiliar vem antes de quem faz a ação. Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     },
     {
       "id": "mod-r13",
@@ -535,10 +677,14 @@
         "must",
         "may"
       ],
+      "accept": [
+        "could"
+      ],
       "answer": "could",
       "full": "When she was five, she could read very well.",
       "pt": "Quando tinha cinco anos, ela lia muito bem.",
-      "explanation": "Capacidade no passado = could."
+      "explanation": "Capacidade no passado = could.",
+      "hint": "Pista na frase: “when”. Modal + forma base, sem to e sem -s. Pense no sentido: capacidade, conselho, obrigação, proibição ou possibilidade."
     }
   ]
 }

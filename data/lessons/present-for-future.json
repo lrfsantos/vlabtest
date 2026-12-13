@@ -61,14 +61,16 @@
   ],
   "commonErrors": [
     {
-      "pt": "Usar present simple para plano pessoal combinado",
-      "wrong": "I meet my friends at 6 tonight. (plano)",
-      "right": "I'm meeting my friends at 6 tonight."
+      "pt": "Não é erro: o presente simples também pode marcar compromisso com hora; o contínuo é o mais natural para plano pessoal combinado",
+      "wrong": "I meet my friends at 6 tonight. (também correto)",
+      "right": "I'm meeting my friends at 6 tonight. (mais natural aqui)",
+      "kind": "also-correct"
     },
     {
-      "pt": "Usar present continuous para horário fixo impessoal",
-      "wrong": "The train is leaving at 8 every day.",
-      "right": "The train leaves at 8 every day."
+      "pt": "Não é erro: o contínuo pode falar de horário temporário; para horário fixo de sempre, o presente simples é o natural",
+      "wrong": "The train is leaving at 8 every day. (possível, menos natural para horário fixo)",
+      "right": "The train leaves at 8 every day. (horário fixo)",
+      "kind": "also-correct"
     }
   ],
   "contrast": [
@@ -82,11 +84,18 @@
   "examples": [
     {
       "en": "I'm meeting my friends at 6.",
-      "pt": "Vou encontrar meus amigos às 6."
+      "pt": "Vou encontrar meus amigos às 6.",
+      "acceptFull": [
+        "I will meet my friends at 6.",
+        "I'm meeting my friends at six."
+      ]
     },
     {
       "en": "She's flying to São Paulo on Friday.",
-      "pt": "Ela voa para São Paulo na sexta."
+      "pt": "Ela voa para São Paulo na sexta.",
+      "acceptFull": [
+        "She will fly to São Paulo on Friday."
+      ]
     },
     {
       "en": "The train leaves at 8.",
@@ -94,7 +103,10 @@
     },
     {
       "en": "We're having dinner with my parents tonight.",
-      "pt": "Vamos jantar com meus pais hoje à noite."
+      "pt": "Vamos jantar com meus pais hoje à noite.",
+      "acceptFull": [
+        "We will have dinner with my parents tonight."
+      ]
     },
     {
       "en": "The store opens at 9.",
@@ -113,10 +125,19 @@
         "met",
         "meets"
       ],
+      "accept": [
+        "meeting"
+      ],
       "answer": "meeting",
       "full": "I'm meeting my friends at 6.",
+      "acceptFull": [
+        "I will meet my friends at 6.",
+        "I'm going to meet my friends at 6.",
+        "I'm meeting my friends at six."
+      ],
       "pt": "Vou encontrar meus amigos às 6.",
-      "explanation": "Plano combinado → present continuous."
+      "explanation": "Plano combinado → present continuous.",
+      "hint": "Pista na frase: “at 6”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-g2",
@@ -129,10 +150,14 @@
         "leaving",
         "left"
       ],
+      "accept": [
+        "leaves"
+      ],
       "answer": "leaves",
       "full": "The train leaves at 8.",
       "pt": "O trem sai às 8.",
-      "explanation": "Horário fixo → present simple (it → leaves)."
+      "explanation": "Horário fixo → present simple (it → leaves).",
+      "hint": "Pista na frase: “at 8”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-g3",
@@ -144,8 +169,13 @@
       ],
       "answer": "having",
       "full": "We're having dinner tonight.",
+      "acceptFull": [
+        "We will have dinner tonight.",
+        "We're going to have dinner tonight."
+      ],
       "pt": "Vamos jantar hoje à noite.",
-      "explanation": "Plano combinado → present continuous."
+      "explanation": "Plano combinado → present continuous.",
+      "hint": "Pista na frase: “tonight”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-g4",
@@ -154,30 +184,45 @@
       "prompt": "She's ___ to São Paulo on Friday.",
       "options": [
         "flying",
-        "flies",
         "fly",
-        "flew"
+        "flew",
+        "flies to"
+      ],
+      "accept": [
+        "flying"
       ],
       "answer": "flying",
       "full": "She's flying to São Paulo on Friday.",
+      "acceptFull": [
+        "She will fly to São Paulo on Friday.",
+        "She's going to fly to São Paulo on Friday."
+      ],
       "pt": "Ela voa para São Paulo na sexta.",
-      "explanation": "Plano combinado → present continuous."
+      "explanation": "Plano combinado → present continuous.",
+      "hint": "Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-g5",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "The movie ___ at 7:30.",
+      "prompt": "The movie ___ at 7:30 every night.",
       "options": [
         "starts",
         "is starting",
         "start",
         "started"
       ],
+      "accept": [
+        "starts"
+      ],
       "answer": "starts",
-      "full": "The movie starts at 7:30.",
-      "pt": "O filme começa às 19h30.",
-      "explanation": "Horário fixo → present simple."
+      "full": "The movie starts at 7:30 every night.",
+      "acceptFull": [
+        "The movie is starting at 7:30 every night."
+      ],
+      "pt": "O filme começa às 19h30 toda noite.",
+      "explanation": "Horário fixo → present simple.",
+      "hint": "Pista na frase: “every night”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-g6",
@@ -190,23 +235,28 @@
       "answer": "am",
       "full": "I'm meeting her tomorrow.",
       "pt": "Vou encontrá-la amanhã.",
-      "explanation": "Plano combinado → am/is/are + -ing."
+      "explanation": "Plano combinado → am/is/are + -ing.",
+      "hint": "Pista na frase: “tomorrow”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-g7",
       "kind": "mc",
       "difficulty": "advanced",
-      "prompt": "The store ___ at 9 every day.",
+      "prompt": "The store ___ at 9 every day of the year.",
       "options": [
         "opens",
         "is opening",
         "open",
         "opened"
       ],
+      "accept": [
+        "opens"
+      ],
       "answer": "opens",
-      "full": "The store opens at 9 every day.",
-      "pt": "A loja abre às 9 todos os dias.",
-      "explanation": "Horário fixo recorrente → present simple."
+      "full": "The store opens at 9 every day of the year.",
+      "pt": "A loja abre às 9 todos os dias do ano.",
+      "explanation": "Horário fixo recorrente → present simple.",
+      "hint": "Pista na frase: “every day”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-g8",
@@ -219,7 +269,8 @@
       "answer": "are",
       "full": "We are meeting them at 8 tonight.",
       "pt": "Vamos encontrá-los às 8 hoje à noite.",
-      "explanation": "Plano combinado com hora → present continuous."
+      "explanation": "Plano combinado com hora → present continuous.",
+      "hint": "Pista na frase: “tonight”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     }
   ],
   "reviewQuiz": [
@@ -234,10 +285,19 @@
         "met",
         "meets"
       ],
+      "accept": [
+        "meeting"
+      ],
       "answer": "meeting",
       "full": "I'm meeting my friends at 6.",
+      "acceptFull": [
+        "I will meet my friends at 6.",
+        "I'm going to meet my friends at 6.",
+        "I'm meeting my friends at six."
+      ],
       "pt": "Vou encontrar meus amigos às 6.",
-      "explanation": "Plano combinado → present continuous."
+      "explanation": "Plano combinado → present continuous.",
+      "hint": "Pista na frase: “at 6”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-r2",
@@ -250,10 +310,14 @@
         "leaving",
         "left"
       ],
+      "accept": [
+        "leaves"
+      ],
       "answer": "leaves",
       "full": "The bus leaves at seven.",
       "pt": "O ônibus sai às sete.",
-      "explanation": "Horário fixo → present simple."
+      "explanation": "Horário fixo → present simple.",
+      "hint": "Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-r3",
@@ -265,24 +329,33 @@
       ],
       "answer": "flying",
       "full": "We're flying to Rio on Friday.",
+      "acceptFull": [
+        "We will fly to Rio on Friday.",
+        "We're going to fly to Rio on Friday."
+      ],
       "pt": "Vamos voar para o Rio na sexta.",
-      "explanation": "Plano combinado → present continuous."
+      "explanation": "Plano combinado → present continuous.",
+      "hint": "Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-r4",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "The class ___ at 8 a.m.",
+      "prompt": "The class ___ at 8 a.m. every day.",
       "options": [
         "starts",
         "is starting",
         "start",
         "started"
       ],
+      "accept": [
+        "starts"
+      ],
       "answer": "starts",
-      "full": "The class starts at 8 a.m.",
-      "pt": "A aula começa às 8h.",
-      "explanation": "Horário fixo → present simple."
+      "full": "The class starts at 8 a.m. every day.",
+      "pt": "A aula começa às 8h todo dia.",
+      "explanation": "Horário fixo → present simple.",
+      "hint": "Pista na frase: “every day”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-r5",
@@ -291,14 +364,22 @@
       "prompt": "She's ___ her grandmother tomorrow.",
       "options": [
         "visiting",
-        "visits",
         "visit",
-        "visited"
+        "visited",
+        "visits to"
+      ],
+      "accept": [
+        "visiting"
       ],
       "answer": "visiting",
       "full": "She's visiting her grandmother tomorrow.",
+      "acceptFull": [
+        "She will visit her grandmother tomorrow.",
+        "She's going to visit her grandmother tomorrow."
+      ],
       "pt": "Ela vai visitar a avó amanhã.",
-      "explanation": "Plano combinado → present continuous."
+      "explanation": "Plano combinado → present continuous.",
+      "hint": "Pista na frase: “tomorrow”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-r6",
@@ -311,7 +392,8 @@
       "answer": "opens",
       "full": "The store opens at 9.",
       "pt": "A loja abre às 9.",
-      "explanation": "Horário fixo → present simple."
+      "explanation": "Horário fixo → present simple.",
+      "hint": "Pista na frase: “at 9”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-r7",
@@ -324,26 +406,34 @@
         "are",
         "be"
       ],
+      "accept": [
+        "am"
+      ],
       "answer": "am",
       "full": "I am meeting her tomorrow.",
       "pt": "Vou encontrá-la amanhã.",
-      "explanation": "Plano combinado → am + -ing."
+      "explanation": "Plano combinado → am + -ing.",
+      "hint": "Pista na frase: “tomorrow”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-r8",
       "kind": "mc",
       "difficulty": "advanced",
-      "prompt": "The train ___ at 8 every morning.",
+      "prompt": "The train ___ at 8 every morning, all year.",
       "options": [
         "leaves",
         "is leaving",
         "leave",
         "left"
       ],
+      "accept": [
+        "leaves"
+      ],
       "answer": "leaves",
-      "full": "The train leaves at 8 every morning.",
-      "pt": "O trem sai às 8 todas as manhãs.",
-      "explanation": "Horário fixo recorrente → present simple."
+      "full": "The train leaves at 8 every morning, all year.",
+      "pt": "O trem sai às 8 todas as manhãs, o ano todo.",
+      "explanation": "Horário fixo recorrente → present simple.",
+      "hint": "Pista na frase: “every morning”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-r9",
@@ -356,23 +446,28 @@
       "answer": "are",
       "full": "We are meeting them at 8 tonight.",
       "pt": "Vamos encontrá-los às 8 hoje à noite.",
-      "explanation": "Plano combinado com hora → present continuous."
+      "explanation": "Plano combinado com hora → present continuous.",
+      "hint": "Pista na frase: “tonight”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     },
     {
       "id": "pff-r10",
       "kind": "mc",
       "difficulty": "advanced",
-      "prompt": "The movie ___ at 7:30 tonight.",
+      "prompt": "The movie ___ at 7:30 every night.",
       "options": [
         "starts",
         "is starting",
         "start",
         "started"
       ],
+      "accept": [
+        "starts"
+      ],
       "answer": "starts",
-      "full": "The movie starts at 7:30 tonight.",
-      "pt": "O filme começa às 19h30 hoje.",
-      "explanation": "Horário fixo → present simple."
+      "full": "The movie starts at 7:30 every night.",
+      "pt": "O filme começa às 19h30 toda noite.",
+      "explanation": "Horário fixo → present simple.",
+      "hint": "Pista na frase: “every night”. Horário fixo usa presente simples; plano pessoal combinado usa am/is/are + -ing."
     }
   ]
 }

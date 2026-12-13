@@ -89,12 +89,14 @@
     {
       "pt": "Esquecer o verbo to be",
       "wrong": "I going to study.",
-      "right": "I am going to study."
+      "right": "I am going to study.",
+      "kind": "error"
     },
     {
       "pt": "Colocar to be depois do going to",
       "wrong": "I'm going to am study.",
-      "right": "I'm going to study."
+      "right": "I'm going to study.",
+      "kind": "error"
     }
   ],
   "contrast": [
@@ -108,19 +110,31 @@
   "examples": [
     {
       "en": "I'm going to visit my mom this weekend.",
-      "pt": "Vou visitar minha mãe neste fim de semana."
+      "pt": "Vou visitar minha mãe neste fim de semana.",
+      "acceptFull": [
+        "I'll visit my mom this weekend."
+      ]
     },
     {
       "en": "It's going to rain.",
-      "pt": "Vai chover."
+      "pt": "Vai chover.",
+      "acceptFull": [
+        "It will rain."
+      ]
     },
     {
       "en": "We're going to have pizza for dinner.",
-      "pt": "Vamos comer pizza no jantar."
+      "pt": "Vamos comer pizza no jantar.",
+      "acceptFull": [
+        "We'll have pizza for dinner."
+      ]
     },
     {
       "en": "I'm not going to go out tonight.",
-      "pt": "Não vou sair hoje à noite."
+      "pt": "Não vou sair hoje à noite.",
+      "acceptFull": [
+        "I won't go out tonight."
+      ]
     },
     {
       "en": "Are you going to study tonight?",
@@ -139,10 +153,18 @@
         "are",
         "be"
       ],
+      "accept": [
+        "am"
+      ],
       "answer": "am",
       "full": "I am going to study tonight.",
+      "acceptFull": [
+        "I'll study tonight.",
+        "I will study tonight."
+      ],
       "pt": "Vou estudar hoje à noite.",
-      "explanation": "Com I, use am."
+      "explanation": "Com I, use am.",
+      "hint": "Pista na frase: “tonight”. am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-g2",
@@ -154,8 +176,13 @@
       ],
       "answer": "is",
       "full": "She is going to call you.",
+      "acceptFull": [
+        "She'll call you.",
+        "She will call you."
+      ],
       "pt": "Ela vai te ligar.",
-      "explanation": "Com she, use is."
+      "explanation": "Com she, use is.",
+      "hint": "am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-g3",
@@ -168,10 +195,18 @@
         "am",
         "be"
       ],
+      "accept": [
+        "are"
+      ],
       "answer": "are",
       "full": "We are going to have pizza.",
+      "acceptFull": [
+        "We'll have pizza.",
+        "We will have pizza."
+      ],
       "pt": "Vamos comer pizza.",
-      "explanation": "Com we, use are."
+      "explanation": "Com we, use are.",
+      "hint": "am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-g4",
@@ -184,10 +219,18 @@
         "am",
         "be"
       ],
+      "accept": [
+        "is"
+      ],
       "answer": "is",
       "full": "Look at those clouds. It is going to rain.",
+      "acceptFull": [
+        "Look at those clouds. It's going to rain.",
+        "Look at those clouds. It will rain."
+      ],
       "pt": "Olha aquelas nuvens. Vai chover.",
-      "explanation": "Previsão com evidência → is going to."
+      "explanation": "Previsão com evidência → is going to.",
+      "hint": "am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-g5",
@@ -200,8 +243,13 @@
       ],
       "answer": "am not",
       "full": "I'm not going to buy a new phone.",
+      "acceptFull": [
+        "I won't buy a new phone.",
+        "I will not buy a new phone."
+      ],
       "pt": "Não vou comprar um celular novo.",
-      "explanation": "Negativa: am + not + going to."
+      "explanation": "Negativa: am + not + going to.",
+      "hint": "am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-g6",
@@ -214,10 +262,14 @@
         "Am",
         "Do"
       ],
+      "accept": [
+        "Are"
+      ],
       "answer": "Are",
       "full": "Are you going to study tonight?",
       "pt": "Você vai estudar hoje à noite?",
-      "explanation": "Pergunta com you: Are + sujeito + going to."
+      "explanation": "Pergunta com you: Are + sujeito + going to.",
+      "hint": "Pista na frase: “tonight”. Pergunta: o auxiliar vem antes de quem faz a ação. am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-g7",
@@ -230,10 +282,14 @@
         "are",
         "do"
       ],
+      "accept": [
+        "am"
+      ],
       "answer": "am",
       "full": "A: Are you going to come? B: Yes, I am.",
       "pt": "A: Você vai vir? B: Sim.",
-      "explanation": "Resposta curta com going to: Yes, I am."
+      "explanation": "Resposta curta com going to: Yes, I am.",
+      "hint": "Resposta curta: repita o auxiliar da pergunta, sem repetir o verbo principal."
     },
     {
       "id": "gt-g8",
@@ -247,7 +303,8 @@
       "answer": "aren't",
       "full": "They aren't going to move next month.",
       "pt": "Eles não vão se mudar no mês que vem.",
-      "explanation": "Negativa com they: are + not."
+      "explanation": "Negativa com they: are + not.",
+      "hint": "Pista na frase: “next month”. am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     }
   ],
   "reviewQuiz": [
@@ -262,10 +319,18 @@
         "are",
         "be"
       ],
+      "accept": [
+        "am"
+      ],
       "answer": "am",
       "full": "I am going to visit my mom.",
+      "acceptFull": [
+        "I'll visit my mom.",
+        "I will visit my mom."
+      ],
       "pt": "Vou visitar minha mãe.",
-      "explanation": "Com I, use am."
+      "explanation": "Com I, use am.",
+      "hint": "am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-r2",
@@ -277,8 +342,13 @@
       ],
       "answer": "is",
       "full": "She is going to work.",
+      "acceptFull": [
+        "She'll work.",
+        "She will work."
+      ],
       "pt": "Ela vai trabalhar.",
-      "explanation": "Com she, use is."
+      "explanation": "Com she, use is.",
+      "hint": "am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-r3",
@@ -291,10 +361,18 @@
         "am",
         "be"
       ],
+      "accept": [
+        "are"
+      ],
       "answer": "are",
       "full": "They are going to play soccer.",
+      "acceptFull": [
+        "They'll play soccer.",
+        "They will play soccer."
+      ],
       "pt": "Eles vão jogar futebol.",
-      "explanation": "Com they, use are."
+      "explanation": "Com they, use are.",
+      "hint": "am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-r4",
@@ -307,10 +385,17 @@
         "am",
         "be"
       ],
+      "accept": [
+        "is"
+      ],
       "answer": "is",
       "full": "It's very cloudy. It is going to rain.",
+      "acceptFull": [
+        "It's very cloudy. It will rain."
+      ],
       "pt": "Está muito nublado. Vai chover.",
-      "explanation": "Previsão com evidência → is going to."
+      "explanation": "Previsão com evidência → is going to.",
+      "hint": "am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-r5",
@@ -323,10 +408,19 @@
         "aren't",
         "don't"
       ],
+      "accept": [
+        "am not",
+        "'m not"
+      ],
       "answer": "am not",
       "full": "I'm not going to go out tonight.",
+      "acceptFull": [
+        "I won't go out tonight.",
+        "I will not go out tonight."
+      ],
       "pt": "Não vou sair hoje à noite.",
-      "explanation": "Negativa com I: am + not."
+      "explanation": "Negativa com I: am + not.",
+      "hint": "Pista na frase: “tonight”. am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-r6",
@@ -339,10 +433,14 @@
         "Am",
         "Do"
       ],
+      "accept": [
+        "Is"
+      ],
       "answer": "Is",
       "full": "Is she going to join us?",
       "pt": "Ela vai se juntar a nós?",
-      "explanation": "Pergunta com she: Is + sujeito + going to."
+      "explanation": "Pergunta com she: Is + sujeito + going to.",
+      "hint": "Pergunta: o auxiliar vem antes de quem faz a ação. am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-r7",
@@ -355,10 +453,15 @@
         "doesn't",
         "won't"
       ],
+      "accept": [
+        "isn't",
+        "is not"
+      ],
       "answer": "isn't",
       "full": "A: Is he going to come? B: No, he isn't.",
       "pt": "A: Ele vai vir? B: Não.",
-      "explanation": "Resposta curta negativa: No, he isn't."
+      "explanation": "Resposta curta negativa: No, he isn't.",
+      "hint": "Resposta curta: repita o auxiliar da pergunta, sem repetir o verbo principal."
     },
     {
       "id": "gt-r8",
@@ -372,7 +475,8 @@
       "answer": "aren't",
       "full": "We aren't going to move next month.",
       "pt": "Não vamos nos mudar no mês que vem.",
-      "explanation": "Negativa com we: are + not."
+      "explanation": "Negativa com we: are + not.",
+      "hint": "Pista na frase: “next month”. am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-r9",
@@ -385,10 +489,18 @@
         "are",
         "be"
       ],
+      "accept": [
+        "am"
+      ],
       "answer": "am",
       "full": "I've decided. I am going to study medicine.",
+      "acceptFull": [
+        "I've decided. I'll study medicine.",
+        "I've decided. I will study medicine."
+      ],
       "pt": "Decidi. Vou estudar medicina.",
-      "explanation": "Plano decidido → be going to."
+      "explanation": "Plano decidido → be going to.",
+      "hint": "am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     },
     {
       "id": "gt-r10",
@@ -402,7 +514,8 @@
       "answer": "isn't",
       "full": "He isn't going to buy a car.",
       "pt": "Ele não vai comprar um carro.",
-      "explanation": "Negativa com he: is + not."
+      "explanation": "Negativa com he: is + not.",
+      "hint": "am/is/are + going to + forma base: plano já decidido ou previsão com evidência."
     }
   ]
 }

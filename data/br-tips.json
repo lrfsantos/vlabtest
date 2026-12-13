@@ -60,5 +60,242 @@
       "life",
       "loose"
     ]
-  }
+  },
+  "+heteronyms": {
+    "read": [
+      {
+        "pron": "RIID",
+        "pt": "presente — ler, leio",
+        "example": "I read every day."
+      },
+      {
+        "pron": "RÉD",
+        "pt": "passado e particípio — li, lido",
+        "example": "I read it yesterday. I have read it."
+      }
+    ],
+    "live": [
+      {
+        "pron": "LÍV",
+        "pt": "morar / viver",
+        "example": "I live in Brazil."
+      },
+      {
+        "pron": "LÁIV",
+        "pt": "ao vivo",
+        "example": "live music"
+      }
+    ],
+    "close": [
+      {
+        "pron": "KLÔUZ",
+        "pt": "fechar",
+        "example": "Close the door."
+      },
+      {
+        "pron": "KLÔUS",
+        "pt": "perto",
+        "example": "The store is close to my house."
+      }
+    ],
+    "use": [
+      {
+        "pron": "IÚUZ",
+        "pt": "usar — verbo",
+        "example": "Use a pen."
+      },
+      {
+        "pron": "IÚUS",
+        "pt": "uso / utilidade — substantivo",
+        "example": "It's no use."
+      }
+    ],
+    "present": [
+      {
+        "pron": "PRÉ-zânt",
+        "pt": "presente / atual",
+        "example": "A present for you."
+      },
+      {
+        "pron": "pri-ZÉNT",
+        "pt": "apresentar — verbo",
+        "example": "Present your idea."
+      }
+    ],
+    "project": [
+      {
+        "pron": "PRÂ-djekt",
+        "pt": "projeto",
+        "example": "A new project."
+      },
+      {
+        "pron": "prâ-DJÉKT",
+        "pt": "projetar / prever — verbo",
+        "example": "They project growth."
+      }
+    ],
+    "perfect": [
+      {
+        "pron": "PÂR-fikt",
+        "pt": "perfeito",
+        "example": "A perfect day."
+      },
+      {
+        "pron": "pâr-FÉKT",
+        "pt": "aperfeiçoar — verbo",
+        "example": "Perfect your English."
+      }
+    ],
+    "lead": [
+      {
+        "pron": "LIID",
+        "pt": "liderar / levar",
+        "example": "Lead the team."
+      },
+      {
+        "pron": "LÉD",
+        "pt": "chumbo",
+        "example": "A lead pipe."
+      }
+    ],
+    "wind": [
+      {
+        "pron": "UÍND",
+        "pt": "vento",
+        "example": "The wind is strong."
+      },
+      {
+        "pron": "UÁIND",
+        "pt": "enrolar / dar corda",
+        "example": "Wind up the clock."
+      }
+    ],
+    "tear": [
+      {
+        "pron": "TÉÂR",
+        "pt": "lágrima",
+        "example": "A tear in her eye."
+      },
+      {
+        "pron": "TÉR",
+        "pt": "rasgar",
+        "example": "Don't tear the paper."
+      }
+    ],
+    "minute": [
+      {
+        "pron": "MÍ-nit",
+        "pt": "minuto",
+        "example": "Wait a minute."
+      },
+      {
+        "pron": "mai-NIÚUT",
+        "pt": "minúsculo",
+        "example": "A minute detail."
+      }
+    ],
+    "lives": [
+      {
+        "pron": "LÍVZ",
+        "pt": "vive / mora — he/she lives",
+        "example": "She lives here."
+      },
+      {
+        "pron": "LÁIVZ",
+        "pt": "vidas",
+        "example": "Their lives are busy."
+      }
+    ],
+    "wound": [
+      {
+        "pron": "UUND",
+        "pt": "ferida",
+        "example": "A wound on his leg."
+      },
+      {
+        "pron": "UÁUND",
+        "pt": "enrolou / deu corda — passado de wind",
+        "example": "He wound up the clock."
+      }
+    ],
+    "graduate": [
+      {
+        "pron": "GRÉ-dju-êit",
+        "pt": "formar-se — verbo",
+        "example": "She will graduate in June."
+      },
+      {
+        "pron": "GRÉ-dju-ât",
+        "pt": "formado/a — substantivo",
+        "example": "A graduate student."
+      }
+    ]
+  },
+  "+legend": [
+    {
+      "symbol": "MAIÚSCULAS",
+      "pt": "sílaba forte da palavra",
+      "example": "present = PRÉ-zânt"
+    },
+    {
+      "symbol": "ÁR",
+      "pt": "a aberto + r, como em “carro” sem vibrar o r",
+      "example": "hard = HÁRD, car = KÁR"
+    },
+    {
+      "symbol": "ÂR",
+      "pt": "som curto entre “a” e “â” + r; diferente de ÁR",
+      "example": "heard = HÂRD, work = UÂRK"
+    },
+    {
+      "symbol": "TH",
+      "pt": "língua entre os dentes, sem voz; não é “t” nem “f”",
+      "example": "think = THÍNGK"
+    },
+    {
+      "symbol": "DH",
+      "pt": "língua entre os dentes, com voz",
+      "example": "the = dhâ, this = dhis"
+    },
+    {
+      "symbol": "SH",
+      "pt": "som de “ch” em “chave”",
+      "example": "she = shii"
+    },
+    {
+      "symbol": "TCH",
+      "pt": "som de “tch” em “tchau”",
+      "example": "church = TCHÂRTCH"
+    },
+    {
+      "symbol": "DJ",
+      "pt": "som de “dj” em “djin”/“dj” de “adjetivo” rápido",
+      "example": "judge = DJÂDJ"
+    },
+    {
+      "symbol": "NG",
+      "pt": "som nasal final, sem “g” solto depois",
+      "example": "sing = SÍNG"
+    },
+    {
+      "symbol": "H",
+      "pt": "sopro leve, como o “r” inicial de “rato” em alguns sotaques; não é mudo",
+      "example": "home = HÔUM"
+    },
+    {
+      "symbol": "II / UU / ÉÉ",
+      "pt": "vogal longa: segure um pouco mais o som",
+      "example": "see = SII, do = DUU"
+    },
+    {
+      "symbol": "U / I no início",
+      "pt": "semivogal: U como em “uau”, I como em “iate”",
+      "example": "we = uii, yes = IÉS, you = iuu"
+    },
+    {
+      "symbol": "minúsculas",
+      "pt": "palavra fraca na frase: fala rápida e reduzida",
+      "example": "I have a dog = ái HÉÉV â DÂG"
+    }
+  ]
 }

@@ -20,11 +20,14 @@
  {
   "id": "look_after",
   "base": "look after",
-  "pt": "cuidar de",
+  "pt": "tomar conta de (criança, animal, casa)",
   "exEn": "I look after my dog.",
   "exPt": "Cuido do meu cachorro.",
-  "pron": "LÚK ÁF-ter",
-  "verb": "look"
+  "pron": "LÚK ÉÉF-târ",
+  "verb": "look",
+  "synonyms": [
+   "take_care"
+  ]
  },
  {
   "id": "get_up",
@@ -41,7 +44,7 @@
   "pt": "chegar em casa",
   "exEn": "I get home at 6.",
   "exPt": "Chego em casa às 6.",
-  "pron": "GUÉT RÔUM",
+  "pron": "GUÉT HÔUM",
   "verb": "get"
  },
  {
@@ -59,7 +62,7 @@
   "pt": "vestir / colocar",
   "exEn": "I put on my shoes.",
   "exPt": "Calço meus sapatos.",
-  "pron": "PÚT ÓN",
+  "pron": "PÚT ÂN",
   "verb": "put"
  },
  {
@@ -77,7 +80,7 @@
   "pt": "ligar",
   "exEn": "I turn on the light.",
   "exPt": "Ligo a luz.",
-  "pron": "TÂRN ÓN",
+  "pron": "TÂRN ÂN",
   "verb": "turn"
  },
  {
@@ -92,11 +95,14 @@
  {
   "id": "come_back",
   "base": "come back",
-  "pt": "voltar",
+  "pt": "voltar (para cá, onde a conversa acontece)",
   "exEn": "I come back at 5.",
   "exPt": "Volto às 5.",
   "pron": "KÂM BÉK",
-  "verb": "come"
+  "verb": "come",
+  "synonyms": [
+   "go_back"
+  ]
  },
  {
   "id": "go_out",
@@ -131,26 +137,32 @@
   "pt": "trabalhar em",
   "exEn": "I work on my English.",
   "exPt": "Trabalho no meu inglês.",
-  "pron": "UÂRK ÓN",
+  "pron": "UÂRK ÂN",
   "verb": "work"
  },
  {
   "id": "take_care",
   "base": "take care of",
-  "pt": "cuidar de",
+  "pt": "cuidar de (pessoa, saúde, problema)",
   "exEn": "I take care of my mom.",
   "exPt": "Cuido da minha mãe.",
-  "pron": "TÊIK KÉR ÓV",
-  "verb": "take"
+  "pron": "TÊIK KÉÂR âv",
+  "verb": "take",
+  "synonyms": [
+   "look_after"
+  ]
  },
  {
   "id": "go_back",
   "base": "go back",
-  "pt": "voltar",
+  "pt": "voltar (para lá, a um lugar anterior)",
   "exEn": "I go back home now.",
   "exPt": "Volto pra casa agora.",
   "pron": "GÔU BÉK",
-  "verb": "go"
+  "verb": "go",
+  "synonyms": [
+   "come_back"
+  ]
  },
  {
   "id": "come_in",
@@ -176,7 +188,7 @@
   "pt": "aguardar com expectativa",
   "exEn": "I look forward to Sunday.",
   "exPt": "Aguardo ansioso por domingo.",
-  "pron": "LÚK FÓR-uerd TÚ",
+  "pron": "LÚK FÓR-uârd tâ",
   "verb": "look"
  }
 ]

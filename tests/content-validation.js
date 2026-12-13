@@ -204,7 +204,7 @@ else {
 /* ---------- 9. Service worker cache version ---------- */
 section('Service worker');
 const sw = fs.existsSync(path.join(ROOT, 'sw.js')) ? fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8') : '';
-if (/verb-lab-v41-v\d+/.test(sw)) ok('cache versionado (v41)');
+if (/VERSION = 'v13'/.test(sw) && /verb-lab:/.test(sw)) ok('cache versionado e com escopo (v13)');
 else bad('sw.js: cache sem versão v41');
 
 
@@ -390,8 +390,8 @@ section('Revisão espaçada, produção e reportar erro');
   if (/verb-lab-v41-srs|set\(P,'srs'/.test(storeSrc) && !/set\('verb-lab-v3[56]-','srs'/.test(storeSrc))
     ok('SRS persiste só na chave v41 nova (rollback sem perda de progresso)');
   else bad('SRS persistência');
-  if (/verb-lab-v41-v12/.test(sw) && /study\.js\?v=12/.test(sw) && /\?v=12/.test(html) && !/\?v=11/.test(html + sw))
-    ok('assets em ?v=12 e study.js no cache do service worker');
+  if (/VERSION = 'v13'/.test(sw) && /study\.js\?v=13/.test(sw) && /\?v=13/.test(html) && !/\?v=12/.test(html + sw))
+    ok('assets em ?v=13 e study.js no cache do service worker');
   else bad('versão de assets/cache');
   // toda lição tem frases produzíveis suficientes reaproveitando conteúdo
   const producivel = (full, pt) => {
@@ -415,12 +415,10 @@ section('Ouvir no montar, arrastar, reportar ao professor, estudar antes');
   const viewsSrc = fs.readFileSync(path.join(ROOT, 'assets/js/views.js'), 'utf8');
   const appSrc = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
   const cssSrc = fs.readFileSync(path.join(ROOT, 'assets/css/components.css'), 'utf8');
-  // 1) montar a frase tem Ouvir/Devagar da frase-alvo; dica e feedback também
+  // 1) dica/montar não entregam áudio da resposta; ouvir e feedback têm Ouvir/Devagar
   const buildBlock = quizSrc.slice(quizSrc.indexOf('Monte a frase em inglês'), quizSrc.indexOf("q.format==='typed'"));
-  if (/speaker\(cleanFull\(q\)\)/.test(buildBlock) &&
-      /const extra='<div class="actions">'\+speaker\(cleanFull\(q\)\)/.test(quizSrc) &&
-      /speaker\(q\.full\)/.test(quizSrc) && /speaker\(cleanFull\(q\)\)/.test(quizSrc.slice(quizSrc.indexOf('Ouça e digite a frase em inglês'), quizSrc.indexOf('Monte a frase em inglês'))))
-    ok('Ouvir/Devagar no montar, no ouvir, na dica da 2ª chance e no feedback');
+  if (!/speaker\(cleanFull\(q\)\)/.test(buildBlock) && /speaker\(q\.full\)/.test(quizSrc) && /speaker\(cleanFull\(q\)\)/.test(quizSrc.slice(quizSrc.indexOf('Ouça e digite a frase em inglês'), quizSrc.indexOf('Monte a frase em inglês'))))
+    ok('sem áudio da resposta na dica/montar; Ouvir/Devagar no ouvir e no feedback');
   else bad('Ouvir/Devagar ausente em algum formato');
   // 2) arrastar para reordenar (pointer events) + tocar tira + setas movem
   const vm = require('vm');
@@ -455,7 +453,7 @@ section('Ouvir no montar, arrastar, reportar ao professor, estudar antes');
     ok('lição nova: Estudar a lição é o caminho principal, Praticar depois do estudo');
   else bad('fluxo estudar antes de praticar');
   // lição concluída pode ir direto à prática, sem esconder o estudo
-  if (/const done=lessonDone\(id\)/.test(lessonBlock) && /nxtDone/.test(homeBlock))
+  if (/lessonDone\(id\)|isLessonCompleted\(id\)|lessonState\(id\)/.test(lessonBlock) && /nxtDone/.test(homeBlock))
     ok('lição concluída pode praticar direto, com Estudar a lição acessível');
   else bad('lição concluída sem prática direta');
 }
@@ -545,7 +543,7 @@ section('Mapa de níveis e ordem de estudo');
       /Antes desta: /.test(viewsSrc) &&
       /Nível \$\{cur\.level\.order\} • \$\{esc\(cur\.level\.name\)\}/.test(viewsSrc) &&
       /Neste nível: \$\{cur\.done\} de \$\{cur\.total\}/.test(viewsSrc) &&
-      /19 lições em 4 níveis, na ordem de estudo/.test(viewsSrc) &&
+      /lições em \$\{curriculumLevels\(\)\.length\} níveis, na ordem de estudo/.test(viewsSrc) &&
       !/em breve/i.test(viewsSrc))
     ok('interface: lista por nível com progresso e home com nível atual, sem tela vazia');
   else bad('interface do mapa de níveis');
@@ -597,10 +595,26 @@ section('Redesign: caderno de laboratório editorial');
   // acessibilidade preservada no redesign
   if (/:focus-visible\{outline:3px solid var\(--focus\)/.test(css) &&
       /prefers-reduced-motion/.test(css) && /data-theme="contrast"/.test(css) &&
-      /data-theme="dark"/.test(css) && /min-height:56px/.test(css) &&
-      /min-height:64px/.test(css))
+      /data-theme="dark"/.test(css) && /min-height:3\.5rem/.test(css) &&
+      /min-height:4rem/.test(css))
     ok('foco visível, escuro, alto contraste, movimento reduzido e alvos grandes mantidos');
   else bad('acessibilidade regrediu no redesign');
+}
+
+
+/* ---------- 16. Regressões P0 da bateria rigorosa (?v=13) ---------- */
+section('Regressões P0 nomeadas');
+{
+  const {execFileSync}=require('child_process');
+  for(const f of ['regression-content-pronunciation.js','regression-progress-economy.js','regression-offline-a11y.js','regression-integration.js']){
+    try{execFileSync(process.execPath,[path.join(ROOT,'tests',f)],{stdio:'pipe'});ok('regressão P0: '+f);}
+    catch(e){bad('regressão P0: '+f,String(e.stdout||e.message).slice(-500));}
+  }
+  const files=['index.html','sw.js',...fs.readdirSync(path.join(ROOT,'assets/js')).map(f=>'assets/js/'+f)];
+  const versions=new Set();
+  files.forEach(f=>{const s=fs.readFileSync(path.join(ROOT,f),'utf8');[...s.matchAll(/\?v=(\d+)/g)].forEach(m=>versions.add(m[1]));});
+  if(versions.size===1&&versions.has('13'))ok('consistência ?v=13 em index, SW e todos os imports JS');
+  else bad('consistência ?v=',[...versions].join(','));
 }
 
 /* ---------- summary ---------- */

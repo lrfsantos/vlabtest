@@ -1,31 +1,36 @@
 {
-  "name": "Verb Lab",
-  "short_name": "Verb Lab",
-  "description": "Prática de verbos em inglês, feita para estudo livre e não comercial.",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
   "background_color": "#fbf8f1",
-  "theme_color": "#fbf8f1",
-  "lang": "pt-BR",
+  "categories": [
+    "education"
+  ],
+  "description": "Prática de verbos em inglês, feita para estudo livre e não comercial.",
+  "dir": "ltr",
+  "display": "standalone",
   "icons": [
     {
-      "src": "icon.svg",
+      "purpose": "any",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "src": "icon.svg",
+      "type": "image/svg+xml"
     },
     {
-      "src": "icon-192.png",
+      "purpose": "any",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "src": "icon-192.png",
+      "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "purpose": "any",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "src": "icon-512.png",
+      "type": "image/png"
     }
-  ]
+  ],
+  "id": "./index.html",
+  "lang": "pt-BR",
+  "name": "Verb Lab",
+  "scope": "./",
+  "short_name": "Verb Lab",
+  "start_url": "./index.html",
+  "theme_color": "#fbf8f1"
 }

@@ -112,19 +112,22 @@
   ],
   "commonErrors": [
     {
-      "pt": "Usar presente simples para experiência",
-      "wrong": "I visit Rio.",
-      "right": "I have visited Rio."
+      "pt": "Não é erro: o presente simples fala de hábito; para dizer que já foi (experiência), use o present perfect",
+      "wrong": "I visit Rio. (correto = hábito, não experiência)",
+      "right": "I have visited Rio. (experiência: já fui)",
+      "kind": "also-correct"
     },
     {
       "pt": "Confundir has (3ª pessoa) com have",
       "wrong": "She have gone.",
-      "right": "She has gone."
+      "right": "She has gone.",
+      "kind": "error"
     },
     {
       "pt": "Usar particípio no lugar errado",
       "wrong": "I seen that movie.",
-      "right": "I have seen that movie."
+      "right": "I have seen that movie.",
+      "kind": "error"
     }
   ],
   "contrast": [
@@ -177,10 +180,14 @@
         "see",
         "seeing"
       ],
+      "accept": [
+        "seen"
+      ],
       "answer": "seen",
       "full": "I have seen the movie.",
       "pt": "Já vi o filme.",
-      "explanation": "Particiípio de see → seen."
+      "explanation": "Particiípio de see → seen.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-g2",
@@ -193,10 +200,14 @@
         "is",
         "does"
       ],
+      "accept": [
+        "has"
+      ],
       "answer": "has",
       "full": "She has finished her work.",
       "pt": "Ela terminou o trabalho.",
-      "explanation": "Com she, use has."
+      "explanation": "Com she, use has.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-g3",
@@ -209,7 +220,8 @@
       "answer": "eaten",
       "full": "I have eaten breakfast.",
       "pt": "Já comi o café da manhã.",
-      "explanation": "Particípio irregular de eat → eaten."
+      "explanation": "Particípio irregular de eat → eaten.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-g4",
@@ -222,10 +234,18 @@
         "Do",
         "Are"
       ],
+      "accept": [
+        "Have"
+      ],
       "answer": "Have",
       "full": "Have you ever been to Rio?",
+      "acceptFull": [
+        "Have you ever visited Rio?",
+        "Have you been to Rio before?"
+      ],
       "pt": "Você já esteve no Rio?",
-      "explanation": "Pergunta com you: Have + sujeito + particípio."
+      "explanation": "Pergunta com you: Have + sujeito + particípio.",
+      "hint": "Pista na frase: “ever”. Pergunta: o auxiliar vem antes de quem faz a ação. Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-g5",
@@ -238,10 +258,17 @@
         "living",
         "lives"
       ],
+      "accept": [
+        "lived"
+      ],
       "answer": "lived",
       "full": "She has lived here since 2020.",
+      "acceptFull": [
+        "She has been living here since 2020."
+      ],
       "pt": "Ela mora aqui desde 2020.",
-      "explanation": "Ação que começou no passado e continua → have/has + particípio (regular: lived)."
+      "explanation": "Ação que começou no passado e continua → have/has + particípio (regular: lived).",
+      "hint": "Pista na frase: “since”. Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-g6",
@@ -255,7 +282,8 @@
       "answer": "haven't finished",
       "full": "I haven't finished my homework yet.",
       "pt": "Ainda não terminei minha lição.",
-      "explanation": "Negativa: have + not + particípio."
+      "explanation": "Negativa: have + not + particípio.",
+      "hint": "Pista na frase: “yet”. Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-g7",
@@ -268,10 +296,14 @@
         "did",
         "am"
       ],
+      "accept": [
+        "have"
+      ],
       "answer": "have",
       "full": "A: Have you eaten? B: Yes, I have.",
       "pt": "A: Você comeu? B: Sim.",
-      "explanation": "Resposta curta: Yes, + pronome + have."
+      "explanation": "Resposta curta: Yes, + pronome + have.",
+      "hint": "Resposta curta: repita o auxiliar da pergunta, sem repetir o verbo principal."
     },
     {
       "id": "pp-g8",
@@ -284,7 +316,8 @@
       "answer": "written",
       "full": "She has written three books.",
       "pt": "Ela escreveu três livros.",
-      "explanation": "Particípio irregular de write → written."
+      "explanation": "Particípio irregular de write → written.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-g9",
@@ -297,10 +330,14 @@
         "from",
         "at"
       ],
+      "accept": [
+        "since"
+      ],
       "answer": "since",
       "full": "I have lived here since 2020.",
       "pt": "Moro aqui desde 2020.",
-      "explanation": "2020 é o ponto em que começou: since."
+      "explanation": "2020 é o ponto em que começou: since.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-g10",
@@ -313,10 +350,14 @@
         "from",
         "at"
       ],
+      "accept": [
+        "for"
+      ],
       "answer": "for",
       "full": "She has studied English for three years.",
       "pt": "Ela estuda inglês há três anos.",
-      "explanation": "Três anos é a duração: for."
+      "explanation": "Três anos é a duração: for.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     }
   ],
   "reviewQuiz": [
@@ -331,10 +372,14 @@
         "see",
         "seeing"
       ],
+      "accept": [
+        "seen"
+      ],
       "answer": "seen",
       "full": "I have seen that movie.",
       "pt": "Já vi esse filme.",
-      "explanation": "Present perfect → have + particípio (seen)."
+      "explanation": "Present perfect → have + particípio (seen).",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-r2",
@@ -347,10 +392,14 @@
         "is",
         "does"
       ],
+      "accept": [
+        "has"
+      ],
       "answer": "has",
       "full": "She has arrived.",
       "pt": "Ela chegou.",
-      "explanation": "Com she, use has."
+      "explanation": "Com she, use has.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-r3",
@@ -363,7 +412,8 @@
       "answer": "gone",
       "full": "We have gone home.",
       "pt": "Fomos para casa.",
-      "explanation": "Particípio de go → gone."
+      "explanation": "Particípio de go → gone.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-r4",
@@ -376,10 +426,15 @@
         "don't",
         "isn't"
       ],
+      "accept": [
+        "haven't",
+        "have not"
+      ],
       "answer": "haven't",
       "full": "I haven't visited Japan yet.",
       "pt": "Ainda não visitei o Japão.",
-      "explanation": "Negativa com I: have + not."
+      "explanation": "Negativa com I: have + not.",
+      "hint": "Pista na frase: “yet”. Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-r5",
@@ -392,10 +447,14 @@
         "Is",
         "Does"
       ],
+      "accept": [
+        "Has"
+      ],
       "answer": "Has",
       "full": "Has she finished the report?",
       "pt": "Ela terminou o relatório?",
-      "explanation": "Pergunta com she: Has + sujeito + particípio."
+      "explanation": "Pergunta com she: Has + sujeito + particípio.",
+      "hint": "Pergunta: o auxiliar vem antes de quem faz a ação. Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-r6",
@@ -408,7 +467,8 @@
       "answer": "lived",
       "full": "I have lived here for five years.",
       "pt": "Moro aqui há cinco anos.",
-      "explanation": "Ação contínua → have + particípio regular (lived)."
+      "explanation": "Ação contínua → have + particípio regular (lived).",
+      "hint": "Pista na frase: “for five years”. Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-r7",
@@ -421,10 +481,15 @@
         "isn't",
         "doesn't"
       ],
+      "accept": [
+        "hasn't",
+        "has not"
+      ],
       "answer": "hasn't",
       "full": "A: Has she called? B: No, she hasn't.",
       "pt": "A: Ela ligou? B: Não.",
-      "explanation": "Resposta curta negativa: No, she hasn't."
+      "explanation": "Resposta curta negativa: No, she hasn't.",
+      "hint": "Resposta curta: repita o auxiliar da pergunta, sem repetir o verbo principal."
     },
     {
       "id": "pp-r8",
@@ -437,7 +502,8 @@
       "answer": "broken",
       "full": "They have broken the window.",
       "pt": "Eles quebraram a janela.",
-      "explanation": "Particípio irregular de break → broken."
+      "explanation": "Particípio irregular de break → broken.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-r9",
@@ -450,10 +516,17 @@
         "during",
         "from"
       ],
+      "accept": [
+        "since"
+      ],
       "answer": "since",
       "full": "She has lived here since 2020.",
+      "acceptFull": [
+        "She has been living here since 2020."
+      ],
       "pt": "Ela mora aqui desde 2020.",
-      "explanation": "since + ponto de início; for + duração."
+      "explanation": "since + ponto de início; for + duração.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-r10",
@@ -466,10 +539,14 @@
         "during",
         "from"
       ],
+      "accept": [
+        "for"
+      ],
       "answer": "for",
       "full": "I have studied English for three years.",
       "pt": "Estudo inglês há três anos.",
-      "explanation": "for + duração (três anos)."
+      "explanation": "for + duração (três anos).",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-r11",
@@ -482,7 +559,8 @@
       "answer": "for",
       "full": "We have waited here for two hours.",
       "pt": "Esperamos aqui há duas horas.",
-      "explanation": "Duas horas é a duração: for."
+      "explanation": "Duas horas é a duração: for.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     },
     {
       "id": "pp-r12",
@@ -495,7 +573,8 @@
       "answer": "since",
       "full": "He has worked here since Monday.",
       "pt": "Ele trabalha aqui desde segunda-feira.",
-      "explanation": "Segunda-feira é o ponto em que começou: since."
+      "explanation": "Segunda-feira é o ponto em que começou: since.",
+      "hint": "Present perfect: have/has + particípio; since = ponto de início, for = duração."
     }
   ]
 }

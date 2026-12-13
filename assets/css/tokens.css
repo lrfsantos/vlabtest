@@ -1,58 +1,76 @@
 /* Verb Lab — caderno de laboratório editorial.
    Papel quente, tinta azul-marinho e vermelho de caneta de correção.
-   Sem gradiente decorativo, sem vidro/blur, sem sombra de template. */
+   Sem gradiente decorativo, sem vidro/blur, sem sombra de template.
+
+   REGRA DE CONTRASTE (P0, tema auto-escuro a 1,70:1): cor de texto sobre
+   fundo colorido vem SEMPRE de token pareado (--mark + --mark-ink,
+   --accent + --accent-ink, --ink + --bg). Nada de "#fff" solto corrigido
+   depois só para data-theme="dark": o tema automático com o sistema em
+   escuro não passa por esse seletor e ficava branco sobre vermelho claro.
+   Os blocos "dark" e "auto + sistema escuro" abaixo devem ser idênticos;
+   tests/regression-offline-a11y.js confere isso e calcula os contrastes. */
 :root{
+  color-scheme:light;
   --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
   --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --bg:#fbf8f1; --bg2:#f4eddc;
   --surface:#fffdf8; --surface-solid:#fffdf8; --surface2:#f7f1e3;
   --ink:#172033; --muted:#4d5a6a;
-  --line:#d9d0bd; --line-strong:#172033;
+  --line:#a99a78; --line-strong:#172033;
   --rule:rgba(23,54,93,.075);
   /* Azul de tinta de caneta, não azul de SaaS. */
   --accent:#17365d; --accent-ink:#ffffff; --accent-soft:#e8edf3;
-  /* Vermelho de correção do professor: pronúncia, marca e foco. */
-  --mark:#a62b1f; --mark-soft:#f9e8e2;
+  /* Vermelho de correção do professor: pronúncia, marca e foco.
+     --mark-ink é a cor do texto QUANDO o fundo é --mark. */
+  --mark:#a62b1f; --mark-ink:#ffffff; --mark-soft:#f9e8e2;
   --good:#14532d; --good-bg:#e7f2e4;
   --bad:#9f1d14; --bad-bg:#fbe9e5;
   --warn-bg:#f7ead0; --focus:#a62b1f;
   --radius:6px; --radius-s:4px; --shadow:none; --blur:0px;
+  /* --ts escala a fonte raiz (base.css); --space escala a entrelinha.
+     Quem define é app.js via CSSOM (style.setProperty), que a CSP
+     style-src 'self' não bloqueia — atributo style="..." no HTML, sim. */
   --ts:1; --space:1;
 }
 html[data-theme="dark"]{
+  color-scheme:dark;
   --bg:#12161d; --bg2:#171c25;
   --surface:#1a2029; --surface-solid:#1a2029; --surface2:#202834;
   --ink:#f4ecd9; --muted:#c9c2b2;
-  --line:#3b4453; --line-strong:#f4ecd9;
+  --line:#5a6577; --line-strong:#f4ecd9;
   --rule:rgba(244,236,217,.055);
   --accent:#e8a15c; --accent-ink:#1a120b; --accent-soft:#2b2a24;
-  --mark:#ffb59d; --mark-soft:#38231f;
+  --mark:#ffb59d; --mark-ink:#1a120b; --mark-soft:#38231f;
   --good:#8fd0a8; --good-bg:#17301f;
   --bad:#ffb4ab; --bad-bg:#3a1b17;
   --warn-bg:#3a2d12; --focus:#ffb59d;
 }
 @media (prefers-color-scheme:dark){
-  html[data-theme="auto"]{
+  /* "auto" E também sem data-theme (antes de o JS aplicar a preferência):
+     sem isto, quem usa o sistema em escuro via um flash claro na abertura. */
+  html[data-theme="auto"],html:not([data-theme]){
+    color-scheme:dark;
     --bg:#12161d; --bg2:#171c25;
     --surface:#1a2029; --surface-solid:#1a2029; --surface2:#202834;
     --ink:#f4ecd9; --muted:#c9c2b2;
-    --line:#3b4453; --line-strong:#f4ecd9;
+    --line:#5a6577; --line-strong:#f4ecd9;
     --rule:rgba(244,236,217,.055);
     --accent:#e8a15c; --accent-ink:#1a120b; --accent-soft:#2b2a24;
-    --mark:#ffb59d; --mark-soft:#38231f;
+    --mark:#ffb59d; --mark-ink:#1a120b; --mark-soft:#38231f;
     --good:#8fd0a8; --good-bg:#17301f;
     --bad:#ffb4ab; --bad-bg:#3a1b17;
     --warn-bg:#3a2d12; --focus:#ffb59d;
   }
 }
 html[data-theme="contrast"]{
+  color-scheme:light;
   --bg:#ffffff; --bg2:#ffffff;
   --surface:#ffffff; --surface-solid:#ffffff; --surface2:#ffffff;
   --ink:#000000; --muted:#1a1a1a;
   --line:#000000; --line-strong:#000000; --rule:transparent;
   --accent:#000000; --accent-ink:#ffffff; --accent-soft:#ffffff;
-  --mark:#8f1005; --mark-soft:#ffffff;
+  --mark:#8f1005; --mark-ink:#ffffff; --mark-soft:#ffffff;
   --good:#003d12; --good-bg:#ffffff;
   --bad:#8f1005; --bad-bg:#ffffff;
   --warn-bg:#ffffff; --focus:#8f1005;
@@ -61,9 +79,28 @@ html[data-transparency="reduced"]{
   --surface:var(--surface-solid); --surface2:var(--surface-solid); --rule:transparent;
 }
 @media (prefers-contrast:more){
-  :root{--surface:var(--surface-solid);--surface2:var(--surface-solid);--rule:transparent;
+  /* html:root empata em especificidade com html[data-theme=...] e, vindo
+     depois, vence — :root sozinho perdia para o tema escuro. */
+  html:root{--surface:var(--surface-solid);--surface2:var(--surface-solid);--rule:transparent;
     --line:var(--line-strong);--muted:var(--ink)}
 }
 @media (prefers-reduced-transparency:reduce){
-  :root{--surface:var(--surface-solid);--surface2:var(--surface-solid);--rule:transparent}
+  html:root{--surface:var(--surface-solid);--surface2:var(--surface-solid);--rule:transparent}
+}
+/* Alto contraste do Windows (forced-colors): os tokens viram cores do
+   sistema, então componentes que usam token continuam legíveis sem regra
+   própria. Ajustes pontuais (foco, progresso, fundos) ficam em base.css e
+   components.css. */
+@media (forced-colors:active){
+  html:root{
+    --bg:Canvas; --bg2:Canvas;
+    --surface:Canvas; --surface-solid:Canvas; --surface2:Canvas;
+    --ink:CanvasText; --muted:CanvasText;
+    --line:CanvasText; --line-strong:CanvasText; --rule:transparent;
+    --accent:Highlight; --accent-ink:HighlightText; --accent-soft:Canvas;
+    --mark:Highlight; --mark-ink:HighlightText; --mark-soft:Canvas;
+    --good:CanvasText; --good-bg:Canvas;
+    --bad:CanvasText; --bad-bg:Canvas;
+    --warn-bg:Canvas; --focus:Highlight;
+  }
 }

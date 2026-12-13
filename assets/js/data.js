@@ -19,11 +19,19 @@ export const tracksWithLessons=()=>(D.curriculum.tracks||[])
 export const allForms=()=>{
  const meta=new Map(curriculumPath().map(p=>[p.id,p]));
  const levels=new Map(curriculumLevels().map(l=>[l.id,l]));
- return D.curriculum.groups.flatMap(g=>g.forms.map(f=>{
+ const fromGroups=D.curriculum.groups.flatMap(g=>g.forms.map(f=>{
    const m=meta.get(f.id)||{};
    return{...f,group:g,track:m.track||'verbs',level:levels.get(m.level)||null,
     levelId:m.level||null,order:m.order||999,prerequisites:m.prerequisites||[]};
-  })).sort((a,b)=>a.order-b.order);
+  }));
+ /* Lição só no path (trilha nova) também aparece: o path é a fonte da
+    ordem/nível, groups é só agrupamento gramatical. */
+ const known=new Set(fromGroups.map(f=>f.id));
+ const fromPath=curriculumPath().filter(p=>!known.has(p.id)).map(p=>({
+  id:p.id,name:p.name||p.id,group:null,track:p.track||'verbs',
+  level:levels.get(p.level)||null,levelId:p.level||null,
+  order:p.order||999,prerequisites:p.prerequisites||[]}));
+ return [...fromGroups,...fromPath].sort((a,b)=>a.order-b.order);
 };
 export const lessonMeta=id=>allForms().find(f=>f.id===id)||null;
 export const pronFor=w=>D.pron[w]||D.pron[String(w||'').toLowerCase()]||'';

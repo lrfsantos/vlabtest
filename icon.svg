@@ -1,7 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="64" fill="#fbf8f1"/>
-  <rect x="18" y="18" width="476" height="476" rx="48" fill="none" stroke="#172033" stroke-width="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Verb Lab</title>
+  <style>
+    .paper{fill:#fbf8f1}.ink{fill:#172033}.frame{fill:none;stroke:#172033}
+    .mark{stroke:#a62b1f}
+    @media (prefers-color-scheme:dark){
+      .paper{fill:#12161d}.ink{fill:#f4ecd9}.frame{stroke:#f4ecd9}
+      .mark{stroke:#ffb59d}
+    }
+  </style>
+  <rect class="paper" width="512" height="512" rx="64"/>
+  <rect class="frame" x="18" y="18" width="476" height="476" rx="48" stroke-width="22"/>
   <!-- V de tinta; o traço vermelho é o acento da sílaba forte. -->
-  <path d="M112 128h78l66 218 66-218h78L284 404h-56z" fill="#172033"/>
-  <path d="M330 74l58 34" stroke="#a62b1f" stroke-width="26" stroke-linecap="round"/>
+  <path class="ink" d="M112 128h78l66 218 66-218h78L284 404h-56z"/>
+  <path class="mark" d="M330 74l58 34" stroke-width="34" stroke-linecap="round" fill="none"/>
 </svg>

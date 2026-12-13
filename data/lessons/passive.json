@@ -81,17 +81,20 @@
     {
       "pt": "Esquecer o verbo to be",
       "wrong": "The house built in 1990.",
-      "right": "The house was built in 1990."
+      "right": "The house was built in 1990.",
+      "kind": "error"
     },
     {
       "pt": "Usar particípio no lugar errado",
       "wrong": "The bread is make with milk.",
-      "right": "The bread is made with milk."
+      "right": "The bread is made with milk.",
+      "kind": "error"
     },
     {
-      "pt": "Usar voz passiva onde a ativa é natural",
-      "wrong": "My homework was done by me. (desnecessário)",
-      "right": "I did my homework."
+      "pt": "Não é erro de gramática: a passiva com by me só é desnecessária; a ativa é mais natural aqui",
+      "wrong": "My homework was done by me. (correto, mas desnecessário)",
+      "right": "I did my homework. (mais natural)",
+      "kind": "also-correct"
     }
   ],
   "contrast": [
@@ -129,17 +132,21 @@
       "id": "pas-g1",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "This bread ___ made with milk.",
+      "prompt": "This bread ___ made with milk nowadays.",
       "options": [
         "is",
         "are",
         "was",
         "be"
       ],
+      "accept": [
+        "is"
+      ],
       "answer": "is",
-      "full": "This bread is made with milk.",
-      "pt": "Este pão é feito com leite.",
-      "explanation": "Passiva no presente: is + particípio."
+      "full": "This bread is made with milk nowadays.",
+      "pt": "Este pão é feito com leite hoje em dia.",
+      "explanation": "Passiva no presente: is + particípio.",
+      "hint": "Pista na frase: “nowadays”. Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-g2",
@@ -152,10 +159,14 @@
         "were",
         "be"
       ],
+      "accept": [
+        "was"
+      ],
       "answer": "was",
       "full": "This house was built in 1990.",
       "pt": "Esta casa foi construída em 1990.",
-      "explanation": "Passiva no passado: was + particípio."
+      "explanation": "Passiva no passado: was + particípio.",
+      "hint": "Pista na frase: “in 1990”. Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-g3",
@@ -168,39 +179,52 @@
       "answer": "finished",
       "full": "The report will be finished by Friday.",
       "pt": "O relatório será terminado até sexta.",
-      "explanation": "Futuro passivo: will be + particípio."
+      "explanation": "Futuro passivo: will be + particípio.",
+      "hint": "Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-g4",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "English ___ spoken in many countries.",
+      "prompt": "English ___ spoken in many countries today.",
       "options": [
         "is",
         "are",
         "was",
         "be"
       ],
+      "accept": [
+        "is"
+      ],
       "answer": "is",
-      "full": "English is spoken in many countries.",
-      "pt": "O inglês é falado em muitos países.",
-      "explanation": "Passiva no presente: is + particípio."
+      "full": "English is spoken in many countries today.",
+      "pt": "O inglês é falado em muitos países hoje.",
+      "explanation": "Passiva no presente: is + particípio.",
+      "hint": "Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-g5",
       "kind": "mc",
       "difficulty": "advanced",
-      "prompt": "The song ___ written by her.",
+      "prompt": "The song ___ written by her in 1990.",
       "options": [
         "was",
         "is",
         "were",
         "be"
       ],
+      "accept": [
+        "was"
+      ],
       "answer": "was",
-      "full": "The song was written by her.",
-      "pt": "A música foi escrita por ela.",
-      "explanation": "Passiva no passado + by + agente."
+      "full": "The song was written by her in 1990.",
+      "acceptFull": [
+        "Her song was written in 1990.",
+        "She wrote the song in 1990."
+      ],
+      "pt": "A música foi escrita por ela em 1990.",
+      "explanation": "Passiva no passado + by + agente.",
+      "hint": "Pista na frase: “in 1990”. Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-g6",
@@ -213,7 +237,8 @@
       "answer": "were",
       "full": "These houses were built in the 90s.",
       "pt": "Estas casas foram construídas nos anos 90.",
-      "explanation": "Sujeito plural → were."
+      "explanation": "Sujeito plural → were.",
+      "hint": "Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-g7",
@@ -226,10 +251,14 @@
         "was",
         "are"
       ],
+      "accept": [
+        "be"
+      ],
       "answer": "be",
       "full": "The email will be sent tomorrow.",
       "pt": "O e-mail será enviado amanhã.",
-      "explanation": "Futuro passivo: will be + particípio."
+      "explanation": "Futuro passivo: will be + particípio.",
+      "hint": "Pista na frase: “tomorrow”. Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-g8",
@@ -242,7 +271,8 @@
       "answer": "made",
       "full": "The pizza is made with cheese.",
       "pt": "A pizza é feita com queijo.",
-      "explanation": "Particípio de make → made."
+      "explanation": "Particípio de make → made.",
+      "hint": "Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     }
   ],
   "reviewQuiz": [
@@ -250,17 +280,21 @@
       "id": "pas-r1",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "This bread ___ made with milk.",
+      "prompt": "In this bakery, this bread ___ made with milk nowadays.",
       "options": [
         "is",
         "are",
         "was",
         "be"
       ],
+      "accept": [
+        "is"
+      ],
       "answer": "is",
-      "full": "This bread is made with milk.",
-      "pt": "Este pão é feito com leite.",
-      "explanation": "Passiva no presente: is + particípio."
+      "full": "In this bakery, this bread is made with milk nowadays.",
+      "pt": "Nesta padaria, este pão é feito com leite hoje em dia.",
+      "explanation": "Passiva no presente: is + particípio.",
+      "hint": "Pista na frase: “nowadays”. Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-r2",
@@ -273,10 +307,14 @@
         "were",
         "be"
       ],
+      "accept": [
+        "was"
+      ],
       "answer": "was",
       "full": "The house was built in 1990.",
       "pt": "A casa foi construída em 1990.",
-      "explanation": "Passiva no passado: was + particípio."
+      "explanation": "Passiva no passado: was + particípio.",
+      "hint": "Pista na frase: “in 1990”. Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-r3",
@@ -289,23 +327,28 @@
       "answer": "spoken",
       "full": "English is spoken in many countries.",
       "pt": "O inglês é falado em muitos países.",
-      "explanation": "Particípio de speak → spoken."
+      "explanation": "Particípio de speak → spoken.",
+      "hint": "Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-r4",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "The windows ___ cleaned every week.",
+      "prompt": "The windows ___ cleaned every week nowadays.",
       "options": [
         "are",
         "is",
         "was",
         "be"
       ],
+      "accept": [
+        "are"
+      ],
       "answer": "are",
-      "full": "The windows are cleaned every week.",
-      "pt": "As janelas são limpas toda semana.",
-      "explanation": "Sujeito plural → are."
+      "full": "The windows are cleaned every week nowadays.",
+      "pt": "As janelas são limpas toda semana hoje em dia.",
+      "explanation": "Sujeito plural → are.",
+      "hint": "Pista na frase: “every week”. Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-r5",
@@ -318,10 +361,14 @@
         "was",
         "are"
       ],
+      "accept": [
+        "will"
+      ],
       "answer": "will",
       "full": "The report will be finished by Friday.",
       "pt": "O relatório será terminado até sexta.",
-      "explanation": "Futuro passivo: will be + particípio."
+      "explanation": "Futuro passivo: will be + particípio.",
+      "hint": "Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-r6",
@@ -334,7 +381,8 @@
       "answer": "written",
       "full": "The song was written by her.",
       "pt": "A música foi escrita por ela.",
-      "explanation": "Particípio de write → written."
+      "explanation": "Particípio de write → written.",
+      "hint": "Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-r7",
@@ -347,10 +395,14 @@
         "was",
         "be"
       ],
+      "accept": [
+        "are"
+      ],
       "answer": "are",
       "full": "These shoes are made in Brazil.",
       "pt": "Estes sapatos são feitos no Brasil.",
-      "explanation": "Sujeito plural → are."
+      "explanation": "Sujeito plural → are.",
+      "hint": "Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     },
     {
       "id": "pas-r8",
@@ -363,7 +415,8 @@
       "answer": "sent",
       "full": "The email will be sent tomorrow.",
       "pt": "O e-mail será enviado amanhã.",
-      "explanation": "Particípio de send → sent."
+      "explanation": "Particípio de send → sent.",
+      "hint": "Pista na frase: “tomorrow”. Passiva: am/is/are/was/were/will be + particípio. O tempo vem da pista da frase."
     }
   ]
 }

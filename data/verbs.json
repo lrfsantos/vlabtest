@@ -921,7 +921,15 @@
   "exPt": "Leio por alguns minutos antes de dormir.",
   "irr": true,
   "cat": "Trabalho",
-  "part": "read"
+  "part": "read",
+  "pronForms": {
+   "base": "RIID",
+   "third": "RIIDZ",
+   "ing": "RII-ding",
+   "past": "RÉD",
+   "part": "RÉD"
+  },
+  "pronNote": "read no presente = RIID; no passado e no particípio = RÉD (a escrita não muda)."
  },
  {
   "id": "allow",

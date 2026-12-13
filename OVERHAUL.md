@@ -577,3 +577,44 @@ index, CSS/JS `?v=12`, `icon.svg`, manifest e sw.js.
 - Não conferido em aparelho real nesta rodada (sem navegador local);
   pauta do papel, número vazado e índice lateral precisam do olhar do
   usuário no vlabtest antes de qualquer ida ao live.
+
+## Rodada corretiva P0 (?v=13, somente teste)
+
+### Batch 0 — exposição no live ?v=10
+
+O live compartilha o núcleo anterior ao mapa de níveis (?v=11) e ao redesign
+editorial (?v=12). Portanto já estão no ar para alunos: P0 1–13 e 15–20 da
+bateria (verbo do dia punindo certa, MC ambíguas, erros comuns falsos, dicas,
+produção escrita/oral, SRS órfão, rollback, corrupção parcial, conclusão sem
+desempenho, offline sem lições, SW apagando vizinho, autoteste/rodapé, barras
+CSP e pronúncia), além da parte do P0-14 modal/skip/foco e do P0-22
+versionamento manual. Só no teste estavam os efeitos específicos do mapa e
+redesign: três conceitos de “nível” com contadores do currículo, contraste
+auto-escuro 1,70:1 da paleta editorial e arquitetura de trilha do mapa.
+Nenhuma alteração foi feita no live nesta rodada.
+
+### Batches 1–4
+
+- Conteúdo: 77 MC + 6 digitadas desambiguadas; 11 “erros” rebaixados para
+  também-correto; hint específico em 343 perguntas + micro; acceptFull e
+  sinônimos; verbQuestions coerente em 115 verbos × 3 abas; produção aceita
+  variantes e oral recusa negação invertida.
+- Pronúncia: read passado/particípio RÉD; hard HÁRD ≠ heard HÂRD; 14
+  heterônimos; bugs de frase corrigidos; legenda curta da convenção.
+- Progresso: SRS canônico/prune sem órfãos, rollback com assinatura e merge,
+  saneamento de tipos, reset só `verb-lab-*`, conclusão ≥2/3 e prática por
+  estudo/produção/erro.
+- Economia/offline/confiança: XP anti-farm por item/sessão/dia, meta
+  ajustável, um nível visível, contadores de fonte única, sem flash 0 XP,
+  precache das 19 lições, SW com escopo e fallback não-HTML para JSON,
+  autoteste/rodapé removidos, barras `<progress>`/data-pct sem style inline.
+- Acessibilidade: trap/inert/foco devolvido, skip sem hash, aria-current
+  page, contraste auto-escuro, A+ escalando rem, anúncios sem duplicar.
+
+Assets e imports em `?v=13`, SW `VERSION='v13'` com cache por escopo.
+Suíte principal executa também as regressões nomeadas:
+content/pronunciation 136, progress/economy 22, offline/a11y 27 e
+integration 17 asserções. Não testado em aparelho real: arrastar com dedo e
+microfone no Motorola, leitores de tela, iPhone/Android/PC velho e uso por
+criança/idoso/deficiência visual. Sequência tolerante não foi implementada:
+janela de tolerância é decisão de produto ainda não definida.

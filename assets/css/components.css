@@ -11,8 +11,29 @@
 }
 .solid{background:var(--surface-solid)}
 
+/* Utilitários que substituem os style="..." dos templates (P0-15):
+   a CSP style-src 'self' sem 'unsafe-inline' bloqueia atributo style,
+   então margem/alinhamento de template vira classe. Contrato:
+     style="margin-top:1rem"        -> class="... mt-1"
+     style="margin-top:1.2rem"      -> class="... mt-12"
+     style="margin:1rem 0"          -> class="... my-1"
+     style="text-align:center"      -> class="... text-center"
+     style="text-align:left"        -> class="... text-left"
+     label de checkbox da turma     -> class="check-row" + input.check-input
+     chip que é link (abas do dia)  -> class="chip chip-link"
+     número grande solto (1.4rem)   -> class="num-lg"                     */
+.mt-1{margin-top:1rem}
+.mt-12{margin-top:1.2rem}
+.my-1{margin:1rem 0}
+.text-center{text-align:center}
+.text-left{text-align:left}
+.check-row{display:flex;gap:.8rem;align-items:center;min-height:3.5rem;font-weight:800}
+.check-input{width:1.75rem;height:1.75rem;flex:none;accent-color:var(--accent)}
+.chip-link{text-decoration:none;display:inline-flex;align-items:center}
+.num-lg{font-size:1.4rem}
+
 .btn,.btn-primary,.btn-soft{
-  min-height:56px;border-radius:var(--radius);
+  min-height:3.5rem;border-radius:var(--radius);
   padding:.85rem 1.4rem;font-weight:800;
   display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
   text-decoration:none;border:2px solid var(--line-strong);text-align:center;
@@ -21,24 +42,140 @@
 .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn-soft{background:var(--surface-solid);color:var(--ink)}
 .btn:hover,.btn-soft:hover{border-color:var(--mark)}
-.btn-primary:hover{background:var(--mark);border-color:var(--mark);color:#fff}
-html[data-theme="dark"] .btn-primary:hover{color:#1a120b}
+/* Texto sobre --mark usa --mark-ink em TODOS os temas (inclusive auto
+   com sistema escuro); nada de #fff com correção só para data-theme=dark. */
+.btn-primary:hover{background:var(--mark);border-color:var(--mark);color:var(--mark-ink)}
 .btn:active,.btn-primary:active,.btn-soft:active{transform:translateY(1px)}
 
 .chip{
-  min-height:52px;border-radius:var(--radius-s);
+  min-height:3.25rem;border-radius:var(--radius-s);
   border:1.5px solid var(--line-strong);background:var(--surface-solid);
   padding:.6rem 1.05rem;font-weight:700;
 }
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .chip:disabled{opacity:.35}
 
-/* Progresso: régua fina com marcações, não cápsula de app. */
+/* Progresso sem style inline (P0-15). Dois jeitos, nesta ordem:
+   1) PREFERIDO: elemento nativo, semântica e valor de graça, sem ARIA
+      manual:  <progress class="progress" value="3" max="19"
+                 aria-label="Lições concluídas"></progress>
+      No quiz: qProgress.value = pct (0–100). Não pôr role/aria-valuenow
+      em <progress>: o navegador já anuncia valor e máximo.
+   2) Legado <div class="progress" role="progressbar" aria-valuemin="0"
+      aria-valuemax="19" aria-valuenow="3" data-pct="16"><i></i></div>
+      data-pct é inteiro 0–100 (arredondar no JS) e pode ir na .progress
+      ou no <i>. Substitui style="width:X%" / el.style.width.          */
 .progress{
-  height:10px;background:var(--surface2);
+  display:block;width:100%;height:.625rem;background:var(--surface2);
   border:1.5px solid var(--line-strong);border-radius:1px;overflow:hidden;
+  appearance:none;-webkit-appearance:none;
 }
 .progress i{display:block;height:100%;width:0;background:var(--mark);transition:width .35s}
+progress.progress::-webkit-progress-bar{background:var(--surface2)}
+progress.progress::-webkit-progress-value{background:var(--mark);transition:width .35s}
+progress.progress::-moz-progress-bar{background:var(--mark)}
+/* data-pct 0–100 (gerado; conferir em tests/regression-offline-a11y.js). */
+.progress[data-pct="0"]>i,.progress>i[data-pct="0"]{width:0%}
+.progress[data-pct="1"]>i,.progress>i[data-pct="1"]{width:1%}
+.progress[data-pct="2"]>i,.progress>i[data-pct="2"]{width:2%}
+.progress[data-pct="3"]>i,.progress>i[data-pct="3"]{width:3%}
+.progress[data-pct="4"]>i,.progress>i[data-pct="4"]{width:4%}
+.progress[data-pct="5"]>i,.progress>i[data-pct="5"]{width:5%}
+.progress[data-pct="6"]>i,.progress>i[data-pct="6"]{width:6%}
+.progress[data-pct="7"]>i,.progress>i[data-pct="7"]{width:7%}
+.progress[data-pct="8"]>i,.progress>i[data-pct="8"]{width:8%}
+.progress[data-pct="9"]>i,.progress>i[data-pct="9"]{width:9%}
+.progress[data-pct="10"]>i,.progress>i[data-pct="10"]{width:10%}
+.progress[data-pct="11"]>i,.progress>i[data-pct="11"]{width:11%}
+.progress[data-pct="12"]>i,.progress>i[data-pct="12"]{width:12%}
+.progress[data-pct="13"]>i,.progress>i[data-pct="13"]{width:13%}
+.progress[data-pct="14"]>i,.progress>i[data-pct="14"]{width:14%}
+.progress[data-pct="15"]>i,.progress>i[data-pct="15"]{width:15%}
+.progress[data-pct="16"]>i,.progress>i[data-pct="16"]{width:16%}
+.progress[data-pct="17"]>i,.progress>i[data-pct="17"]{width:17%}
+.progress[data-pct="18"]>i,.progress>i[data-pct="18"]{width:18%}
+.progress[data-pct="19"]>i,.progress>i[data-pct="19"]{width:19%}
+.progress[data-pct="20"]>i,.progress>i[data-pct="20"]{width:20%}
+.progress[data-pct="21"]>i,.progress>i[data-pct="21"]{width:21%}
+.progress[data-pct="22"]>i,.progress>i[data-pct="22"]{width:22%}
+.progress[data-pct="23"]>i,.progress>i[data-pct="23"]{width:23%}
+.progress[data-pct="24"]>i,.progress>i[data-pct="24"]{width:24%}
+.progress[data-pct="25"]>i,.progress>i[data-pct="25"]{width:25%}
+.progress[data-pct="26"]>i,.progress>i[data-pct="26"]{width:26%}
+.progress[data-pct="27"]>i,.progress>i[data-pct="27"]{width:27%}
+.progress[data-pct="28"]>i,.progress>i[data-pct="28"]{width:28%}
+.progress[data-pct="29"]>i,.progress>i[data-pct="29"]{width:29%}
+.progress[data-pct="30"]>i,.progress>i[data-pct="30"]{width:30%}
+.progress[data-pct="31"]>i,.progress>i[data-pct="31"]{width:31%}
+.progress[data-pct="32"]>i,.progress>i[data-pct="32"]{width:32%}
+.progress[data-pct="33"]>i,.progress>i[data-pct="33"]{width:33%}
+.progress[data-pct="34"]>i,.progress>i[data-pct="34"]{width:34%}
+.progress[data-pct="35"]>i,.progress>i[data-pct="35"]{width:35%}
+.progress[data-pct="36"]>i,.progress>i[data-pct="36"]{width:36%}
+.progress[data-pct="37"]>i,.progress>i[data-pct="37"]{width:37%}
+.progress[data-pct="38"]>i,.progress>i[data-pct="38"]{width:38%}
+.progress[data-pct="39"]>i,.progress>i[data-pct="39"]{width:39%}
+.progress[data-pct="40"]>i,.progress>i[data-pct="40"]{width:40%}
+.progress[data-pct="41"]>i,.progress>i[data-pct="41"]{width:41%}
+.progress[data-pct="42"]>i,.progress>i[data-pct="42"]{width:42%}
+.progress[data-pct="43"]>i,.progress>i[data-pct="43"]{width:43%}
+.progress[data-pct="44"]>i,.progress>i[data-pct="44"]{width:44%}
+.progress[data-pct="45"]>i,.progress>i[data-pct="45"]{width:45%}
+.progress[data-pct="46"]>i,.progress>i[data-pct="46"]{width:46%}
+.progress[data-pct="47"]>i,.progress>i[data-pct="47"]{width:47%}
+.progress[data-pct="48"]>i,.progress>i[data-pct="48"]{width:48%}
+.progress[data-pct="49"]>i,.progress>i[data-pct="49"]{width:49%}
+.progress[data-pct="50"]>i,.progress>i[data-pct="50"]{width:50%}
+.progress[data-pct="51"]>i,.progress>i[data-pct="51"]{width:51%}
+.progress[data-pct="52"]>i,.progress>i[data-pct="52"]{width:52%}
+.progress[data-pct="53"]>i,.progress>i[data-pct="53"]{width:53%}
+.progress[data-pct="54"]>i,.progress>i[data-pct="54"]{width:54%}
+.progress[data-pct="55"]>i,.progress>i[data-pct="55"]{width:55%}
+.progress[data-pct="56"]>i,.progress>i[data-pct="56"]{width:56%}
+.progress[data-pct="57"]>i,.progress>i[data-pct="57"]{width:57%}
+.progress[data-pct="58"]>i,.progress>i[data-pct="58"]{width:58%}
+.progress[data-pct="59"]>i,.progress>i[data-pct="59"]{width:59%}
+.progress[data-pct="60"]>i,.progress>i[data-pct="60"]{width:60%}
+.progress[data-pct="61"]>i,.progress>i[data-pct="61"]{width:61%}
+.progress[data-pct="62"]>i,.progress>i[data-pct="62"]{width:62%}
+.progress[data-pct="63"]>i,.progress>i[data-pct="63"]{width:63%}
+.progress[data-pct="64"]>i,.progress>i[data-pct="64"]{width:64%}
+.progress[data-pct="65"]>i,.progress>i[data-pct="65"]{width:65%}
+.progress[data-pct="66"]>i,.progress>i[data-pct="66"]{width:66%}
+.progress[data-pct="67"]>i,.progress>i[data-pct="67"]{width:67%}
+.progress[data-pct="68"]>i,.progress>i[data-pct="68"]{width:68%}
+.progress[data-pct="69"]>i,.progress>i[data-pct="69"]{width:69%}
+.progress[data-pct="70"]>i,.progress>i[data-pct="70"]{width:70%}
+.progress[data-pct="71"]>i,.progress>i[data-pct="71"]{width:71%}
+.progress[data-pct="72"]>i,.progress>i[data-pct="72"]{width:72%}
+.progress[data-pct="73"]>i,.progress>i[data-pct="73"]{width:73%}
+.progress[data-pct="74"]>i,.progress>i[data-pct="74"]{width:74%}
+.progress[data-pct="75"]>i,.progress>i[data-pct="75"]{width:75%}
+.progress[data-pct="76"]>i,.progress>i[data-pct="76"]{width:76%}
+.progress[data-pct="77"]>i,.progress>i[data-pct="77"]{width:77%}
+.progress[data-pct="78"]>i,.progress>i[data-pct="78"]{width:78%}
+.progress[data-pct="79"]>i,.progress>i[data-pct="79"]{width:79%}
+.progress[data-pct="80"]>i,.progress>i[data-pct="80"]{width:80%}
+.progress[data-pct="81"]>i,.progress>i[data-pct="81"]{width:81%}
+.progress[data-pct="82"]>i,.progress>i[data-pct="82"]{width:82%}
+.progress[data-pct="83"]>i,.progress>i[data-pct="83"]{width:83%}
+.progress[data-pct="84"]>i,.progress>i[data-pct="84"]{width:84%}
+.progress[data-pct="85"]>i,.progress>i[data-pct="85"]{width:85%}
+.progress[data-pct="86"]>i,.progress>i[data-pct="86"]{width:86%}
+.progress[data-pct="87"]>i,.progress>i[data-pct="87"]{width:87%}
+.progress[data-pct="88"]>i,.progress>i[data-pct="88"]{width:88%}
+.progress[data-pct="89"]>i,.progress>i[data-pct="89"]{width:89%}
+.progress[data-pct="90"]>i,.progress>i[data-pct="90"]{width:90%}
+.progress[data-pct="91"]>i,.progress>i[data-pct="91"]{width:91%}
+.progress[data-pct="92"]>i,.progress>i[data-pct="92"]{width:92%}
+.progress[data-pct="93"]>i,.progress>i[data-pct="93"]{width:93%}
+.progress[data-pct="94"]>i,.progress>i[data-pct="94"]{width:94%}
+.progress[data-pct="95"]>i,.progress>i[data-pct="95"]{width:95%}
+.progress[data-pct="96"]>i,.progress>i[data-pct="96"]{width:96%}
+.progress[data-pct="97"]>i,.progress>i[data-pct="97"]{width:97%}
+.progress[data-pct="98"]>i,.progress>i[data-pct="98"]{width:98%}
+.progress[data-pct="99"]>i,.progress>i[data-pct="99"]{width:99%}
+.progress[data-pct="100"]>i,.progress>i[data-pct="100"]{width:100%}
 
 /* Rótulo editorial: caixa-alta mono com barra de correção, sem pill. */
 .tag{
@@ -50,15 +187,14 @@ html[data-theme="dark"] .btn-primary:hover{color:#1a120b}
 }
 
 .speaker{
-  min-height:52px;min-width:52px;border-radius:var(--radius-s);
+  min-height:3.25rem;min-width:3.25rem;border-radius:var(--radius-s);
   border:1.5px solid var(--line-strong);background:var(--surface-solid);
   font-family:var(--font-mono);font-size:.9rem;font-weight:700;
   letter-spacing:.03em;text-transform:uppercase;
   padding:.6rem 1rem;display:inline-flex;align-items:center;gap:.5rem;
 }
 .speaker:hover{border-color:var(--mark);color:var(--mark)}
-.speaker.playing{background:var(--mark);border-color:var(--mark);color:#fff}
-html[data-theme="dark"] .speaker.playing{color:#1a120b}
+.speaker.playing{background:var(--mark);border-color:var(--mark);color:var(--mark-ink)}
 
 /* Pronúncia: elemento visual principal, anotação de professor. */
 .pron{
@@ -73,7 +209,7 @@ html[data-theme="dark"] .speaker.playing{color:#1a120b}
 details.acc{border-top:1.5px solid var(--line-strong);margin:0}
 details.acc:last-of-type{border-bottom:1.5px solid var(--line-strong)}
 details.acc summary{
-  min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  min-height:3.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;
   padding:.9rem .2rem;cursor:pointer;list-style:none;
   font-family:var(--font-display);font-size:1.25rem;font-weight:700;
 }
@@ -96,7 +232,7 @@ details.acc .acc-body{padding:0 .2rem 1.2rem}
 .right-line{color:var(--good);font-weight:800}
 
 input[type="search"],input[type="text"]{
-  width:100%;min-height:60px;border-radius:var(--radius-s);
+  width:100%;min-height:3.75rem;border-radius:var(--radius-s);
   border:2px solid var(--line-strong);background:var(--surface-solid);
   padding:.9rem 1.1rem;
 }
@@ -105,21 +241,26 @@ table{width:100%;border-collapse:collapse;background:var(--surface-solid)}
 th,td{padding:.85rem;text-align:left;border-bottom:1px solid var(--line)}
 th{position:sticky;top:0;background:var(--surface2);
   font-family:var(--font-mono);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+/* Integração: tabela rolável precisa de tabindex="0", role="region" e
+   aria-label no .table-wrap para o teclado conseguir rolar. */
 .table-wrap{overflow:auto;border:1.5px solid var(--line-strong);border-radius:var(--radius);max-height:75dvh}
+.table-wrap:focus-visible{outline-offset:-3px}
 
-/* Quiz: folha de exercício, não tela de app. */
-.quiz{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;padding:1rem}
+/* Quiz: folha de exercício, não tela de app. Abre/fecha só com o atributo
+   hidden (ver [hidden] em base.css) — sem style.display inline. */
+.quiz{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;
+  padding:1rem;scroll-padding-top:5rem;scroll-padding-bottom:2rem}
 .quiz-shell{width:min(44rem,100%);margin:0 auto;padding-bottom:3rem}
 .quiz-head{display:flex;align-items:center;gap:1rem;margin:.5rem 0 1.2rem;
   padding-bottom:.8rem;border-bottom:3px double var(--line-strong)}
-.quiz-head .progress{flex:1}
+.quiz-head .progress{flex:1;width:auto}
 #qcount{font-family:var(--font-mono);font-weight:700;white-space:nowrap}
 .icon-btn{
-  min-width:56px;min-height:56px;border-radius:var(--radius-s);
+  min-width:3.5rem;min-height:3.5rem;border-radius:var(--radius-s);
   border:1.5px solid var(--line-strong);background:var(--surface-solid);
   display:inline-flex;align-items:center;justify-content:center;color:var(--ink);
 }
-.icon-btn .ic{width:26px;height:26px}
+.icon-btn .ic{width:1.625rem;height:1.625rem}
 .q-prompt{
   font-family:var(--font-display);font-weight:700;
   font-size:clamp(1.65rem,5vw,2.35rem);line-height:1.25;
@@ -127,7 +268,7 @@ th{position:sticky;top:0;background:var(--surface2);
 }
 .q-opts{display:grid;gap:0;border-top:1.5px solid var(--line-strong)}
 .q-opt{
-  min-height:68px;border:0;border-bottom:1px solid var(--line);
+  min-height:4.25rem;border:0;border-bottom:1px solid var(--line);
   background:transparent;padding:1rem .4rem;text-align:left;
   font-family:var(--font-display);font-weight:700;font-size:1.25em;
   display:flex;justify-content:space-between;gap:1rem;align-items:center;color:var(--ink);
@@ -146,16 +287,20 @@ th{position:sticky;top:0;background:var(--surface2);
   display:flex;align-items:flex-end;justify-content:center;padding:.7rem}
 .sheet{position:relative;width:min(46rem,100%);max-height:92dvh;overflow:auto;
   background:var(--surface-solid);border:2px solid var(--line-strong);
-  border-radius:8px;padding:1.6rem}
+  border-radius:8px;padding:1.6rem;scroll-padding-top:4.5rem}
 .sheet-close{position:sticky;top:0;float:right}
 
 .seg{display:flex;flex-wrap:wrap;gap:.55rem}
-.seg button{min-height:56px;border-radius:var(--radius-s);
+.seg button{min-height:3.5rem;border-radius:var(--radius-s);
   border:1.5px solid var(--line-strong);background:var(--surface-solid);
   padding:.7rem 1.15rem;font-weight:700}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
 @media print{
+  /* Imprimir sempre em tinta escura sobre branco, mesmo no tema escuro. */
+  html:root{--bg:#ffffff;--surface:#ffffff;--surface-solid:#ffffff;
+    --surface2:#ffffff;--ink:#000000;--muted:#222222;--line:#666666;
+    --line-strong:#000000;--rule:transparent}
   .topbar,.tabbar,.no-print{display:none!important}
   main{padding:0;width:100%}
   body{background:#fff;background-image:none}
@@ -163,7 +308,7 @@ th{position:sticky;top:0;background:var(--surface2);
 }
 
 .goal-line{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.9rem;font-weight:700}
-.goal-line .progress{flex:1 1 8rem}
+.goal-line .progress{flex:1 1 8rem;width:auto}
 .week-dots{display:inline-flex;gap:.3rem}
 .day-dot{width:1.8rem;height:1.8rem;border-radius:2px;border:1.5px solid var(--line);
   display:inline-flex;align-items:center;justify-content:center;
@@ -186,3 +331,24 @@ th{position:sticky;top:0;background:var(--surface2);
 
 .finish-mark{color:var(--good);margin:.4rem 0}
 .finish-mark .ic{width:4rem;height:4rem}
+
+/* Alto contraste do Windows: estados que eram só cor (pressionado,
+   tocando, progresso) usam Highlight/HighlightText do sistema. */
+@media (forced-colors:active){
+  .card,.btn,.btn-soft,.chip,.speaker,.icon-btn,.seg button,
+  input[type="search"],input[type="text"],.table-wrap,.sheet{
+    border-color:ButtonText}
+  .btn-primary,.chip[aria-pressed="true"],.seg button[aria-pressed="true"],
+  .speaker.playing,.day-dot.on{
+    forced-color-adjust:none;background:Highlight;color:HighlightText;
+    border-color:Highlight}
+  .progress{border-color:CanvasText;background:Canvas}
+  .progress i,progress.progress::-webkit-progress-value,
+  progress.progress::-moz-progress-bar{
+    forced-color-adjust:none;background:Highlight}
+  progress.progress::-webkit-progress-bar{background:Canvas}
+  .feedback.good,.feedback.bad,.feedback.try{
+    border-left-color:CanvasText;background:Canvas}
+  .sheet-backdrop{background:Canvas}
+  .quiz{background:Canvas}
+}

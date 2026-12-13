@@ -6,20 +6,33 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Verb Lab</title>
-<meta name="theme-color" content="#fbf8f1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf8f1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12161d">
 <meta name="description" content="Verb Lab — prática de verbos em inglês para alunos brasileiros de todas as idades. Estudo livre e não comercial.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Verb Lab">
-<link rel="stylesheet" href="assets/css/tokens.css?v=12">
-<link rel="stylesheet" href="assets/css/base.css?v=12">
-<link rel="stylesheet" href="assets/css/components.css?v=12">
-<link rel="stylesheet" href="assets/css/views.css?v=12">
+<link rel="stylesheet" href="assets/css/tokens.css?v=13">
+<link rel="stylesheet" href="assets/css/base.css?v=13">
+<link rel="stylesheet" href="assets/css/components.css?v=13">
+<link rel="stylesheet" href="assets/css/views.css?v=13">
+<link rel="modulepreload" href="assets/js/app.js?v=13">
+<link rel="modulepreload" href="assets/js/views.js?v=13">
+<link rel="modulepreload" href="assets/js/quiz.js?v=13">
+<link rel="modulepreload" href="assets/js/data.js?v=13">
+<link rel="modulepreload" href="assets/js/store.js?v=13">
+<link rel="modulepreload" href="assets/js/speech.js?v=13">
+<link rel="modulepreload" href="assets/js/utils.js?v=13">
+<link rel="modulepreload" href="assets/js/study.js?v=13">
 </head>
 <body>
-<a class="skip" href="#main">Pular para o conteúdo</a>
-<header class="topbar">
+<!-- Skip sem hash: href="#main" colidia com o roteador (#/inicio...).
+     Integração: clique em [data-action="skip-to-main"] foca #main
+     (tabindex="-1") sem alterar location.hash. -->
+<button type="button" class="skip" data-action="skip-to-main">Pular para o conteúdo</button>
+<header class="topbar" id="topbar">
  <a class="brand" href="#/inicio" aria-label="Verb Lab, início">
   <svg class="mark" width="40" height="40" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
    <rect width="512" height="512" rx="64" fill="var(--bg)"/>
@@ -30,7 +43,7 @@
   <span>Verb<b>Lab</b></span>
  </a>
  <div class="top-stats" aria-label="Seu progresso">
-  <span class="pill" id="xpPill">0 XP</span><span class="pill" id="streakPill">Sequência 0</span><span class="pill hide-sm" id="levelPill">Começando</span>
+  <span class="pill" id="xpPill">Carregando…</span><span class="pill" id="streakPill">Sequência …</span><span class="pill hide-sm" id="levelPill">…</span>
  </div>
  <div class="text-size" role="group" aria-label="Tamanho do texto">
   <button type="button" data-action="ts-down" aria-label="Diminuir o texto">A−</button>
@@ -38,24 +51,29 @@
  </div>
 </header>
 <main id="main" tabindex="-1"><div class="loading" role="status">Carregando suas lições…</div></main>
-<nav class="tabbar" aria-label="Navegação principal">
+<noscript><p>Para estudar no Verb Lab, ative o JavaScript neste navegador.</p></noscript>
+<nav class="tabbar" id="tabbar" aria-label="Navegação principal">
  <a href="#/inicio" data-nav="inicio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>Início</a>
  <a href="#/licoes" data-nav="licoes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Lições</a>
  <a href="#/verbos" data-nav="verbos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5l5 14 5-14M15 8l5-3-1.5 4.5"/></svg>Verbos</a>
  <a href="#/erros" data-nav="erros"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg>Revisar <b id="wrongBadge" hidden></b></a>
  <a href="#/opcoes" data-nav="opcoes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>Opções</a>
 </nav>
-<div id="quiz" class="quiz" style="display:none" role="dialog" aria-modal="true" aria-labelledby="quizTitle" hidden>
+<!-- Diálogos: abrir/fechar só com o atributo hidden. Integração (trap):
+     ao abrir, inert em #topbar/#main/#tabbar + data-dialog-open no body +
+     foco no primeiro controle (ou no contêiner, tabindex="-1"); Tab preso
+     dentro; ao fechar, desfazer inert/data-dialog-open e devolver o foco. -->
+<div id="quiz" class="quiz" role="dialog" aria-modal="true" aria-labelledby="quizTitle" tabindex="-1" data-dialog hidden>
  <div class="quiz-shell">
   <div class="quiz-head"><button type="button" class="icon-btn" data-action="quit-quiz" aria-label="Sair do exercício"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <div class="progress" role="progressbar" aria-label="Progresso do exercício" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qProgress"><i id="qbar"></i></div>
-  <span id="qcount" aria-live="polite"></span></div>
+  <progress class="progress" id="qProgress" value="0" max="100" aria-label="Progresso do exercício"></progress>
+  <span id="qcount" aria-hidden="true"></span></div>
   <h2 id="quizTitle" class="sr-only">Exercício</h2>
   <div id="quizBody"></div>
  </div>
 </div>
-<div id="sheet" class="sheet-backdrop" hidden style="display:none"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><button type="button" class="icon-btn sheet-close" data-action="close-sheet" aria-label="Fechar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="sheetBody"></div></div></div>
+<div id="sheet" class="sheet-backdrop" hidden><div class="sheet" id="sheetDialog" role="dialog" aria-modal="true" aria-label="Janela de detalhes" tabindex="-1" data-dialog><button type="button" class="icon-btn sheet-close" data-action="close-sheet" aria-label="Fechar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="sheetBody"></div></div></div>
 <div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="assets/js/app.js?v=12"></script>
+<script type="module" src="assets/js/app.js?v=13"></script>
 </body></html>

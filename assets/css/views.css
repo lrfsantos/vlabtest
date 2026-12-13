@@ -27,7 +27,7 @@
 .lesson-row{
   display:flex;gap:1.1rem;align-items:center;width:100%;text-align:left;
   background:transparent;border:0;border-bottom:1px solid var(--line);
-  padding:1rem .3rem;min-height:76px;text-decoration:none;color:var(--ink);
+  padding:1rem .3rem;min-height:4.75rem;text-decoration:none;color:var(--ink);
   font:inherit;cursor:pointer;
 }
 .lesson-row:first-child{border-top:1.5px solid var(--line-strong)}
@@ -41,7 +41,7 @@
 .lesson-row strong{font-family:var(--font-display);font-size:1.3em}
 .lesson-row small{display:block;color:var(--muted);font-weight:600}
 .lesson-row small[lang="en"]{font-family:var(--font-display);font-style:italic;font-size:1.02em}
-.lesson-row .ic{margin-left:auto;color:var(--mark);width:26px;height:26px}
+.lesson-row .ic{margin-left:auto;color:var(--mark);width:1.625rem;height:1.625rem}
 
 .group-head{display:flex;justify-content:space-between;gap:1rem;align-items:end;flex-wrap:wrap;
   margin:2.4rem 0 .4rem;padding-bottom:.5rem;border-bottom:3px double var(--line-strong)}
@@ -87,7 +87,7 @@
     grid-template-columns:1fr;background:transparent;border-top:0;
     border-left:3px double var(--line-strong);padding:0 0 0 .4rem;
   }
-  .tabbar a{flex-direction:row;justify-content:flex-start;min-height:56px;
+  .tabbar a{flex-direction:row;justify-content:flex-start;min-height:3.5rem;
     padding:.7rem .9rem;font-size:1.05rem;gap:.8rem;
     border-top:0;border-left:3px solid transparent;margin:0 0 0 -.4rem}
   .tabbar a[aria-current="page"]{border-left-color:var(--mark);background:var(--surface2)}
@@ -95,4 +95,40 @@
 }
 @media(min-width:1600px){
   main,.topbar{width:min(66rem,calc(100% - 22rem))}
+}
+
+/* Desktop: a navegação vira índice lateral; o foco não pode ficar atrás
+   dela nem da barra inferior (que não existe mais nesse tamanho). */
+@media(min-width:1024px){
+  html{scroll-padding-bottom:2rem;scroll-padding-left:16rem}
+}
+/* A+ grande (160%/200%) em tela média: o índice lateral comeria a coluna
+   de leitura, então volta a navegação inferior. Contrato: app.js põe
+   data-ts="1.6"|"2" no <html> junto de --ts (applyPrefs). Sem data-ts,
+   vale o layout desktop normal — nada quebra. */
+@media(min-width:1024px) and (max-width:1500px){
+  html[data-ts="1.6"] main,html[data-ts="2"] main{
+    width:min(68rem,100% - 2rem);margin:0 auto;padding-bottom:8.5rem}
+  html[data-ts="1.6"] .topbar,html[data-ts="2"] .topbar{
+    width:min(68rem,100% - 2rem);margin:0 auto}
+  html[data-ts="1.6"] .tabbar,html[data-ts="2"] .tabbar{
+    left:0;right:0;top:auto;bottom:0;width:auto;
+    grid-template-columns:repeat(5,1fr);
+    background:var(--surface-solid);
+    border-left:0;border-top:2px solid var(--line-strong);padding:0 0 env(safe-area-inset-bottom)}
+  html[data-ts="1.6"] .tabbar a,html[data-ts="2"] .tabbar a{
+    flex-direction:column;justify-content:center;min-height:4rem;
+    padding:.4rem .1rem;font-size:.9rem;gap:.18rem;
+    border-left:0;border-top:3px solid transparent;margin:-2px 0 0}
+  html[data-ts="1.6"] .tabbar a[aria-current="page"],
+  html[data-ts="2"] .tabbar a[aria-current="page"]{
+    border-left-color:transparent;border-top-color:var(--mark);background:transparent}
+  html[data-ts="1.6"],html[data-ts="2"]{
+    scroll-padding-left:0;scroll-padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
+}
+@media (forced-colors:active){
+  /* Número vazado da lição: sem a cor da marca, vira texto do sistema. */
+  .hero .lesson-index{color:CanvasText;-webkit-text-stroke:0}
+  .lesson-row,.verb-card{border-bottom-color:CanvasText}
+  .lesson-row .num,.lesson-row.done .num{color:CanvasText}
 }

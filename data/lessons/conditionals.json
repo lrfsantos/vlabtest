@@ -95,17 +95,20 @@
     {
       "pt": "Usar will dentro da cláusula if (first)",
       "wrong": "If it will rain, I'll stay home.",
-      "right": "If it rains, I'll stay home."
+      "right": "If it rains, I'll stay home.",
+      "kind": "error"
     },
     {
       "pt": "Usar would dentro da cláusula if (second)",
       "wrong": "If I would have money, I would travel.",
-      "right": "If I had money, I would travel."
+      "right": "If I had money, I would travel.",
+      "kind": "error"
     },
     {
-      "pt": "Trocar as formas do second e third",
-      "wrong": "If I studied, I would have passed.",
-      "right": "If I had studied, I would have passed."
+      "pt": "Não é erro: condicional mista também existe (condição geral + resultado no passado). Para situação passada específica, prefira o third",
+      "wrong": "If I studied, I would have passed. (também correto, com outro foco)",
+      "right": "If I had studied, I would have passed. (situação passada específica)",
+      "kind": "also-correct"
     }
   ],
   "contrast": [
@@ -143,17 +146,24 @@
       "id": "cond-g1",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "If it ___, I'll stay home.",
+      "prompt": "If it ___ tomorrow, I'll stay home.",
       "options": [
         "rains",
         "will rain",
         "rained",
         "would rain"
       ],
+      "accept": [
+        "rains"
+      ],
       "answer": "rains",
-      "full": "If it rains, I'll stay home.",
+      "full": "If it rains tomorrow, I'll stay home.",
+      "acceptFull": [
+        "If it rains tomorrow, I'm going to stay home."
+      ],
       "pt": "Se chover, vou ficar em casa.",
-      "explanation": "First conditional: if + presente, will + verbo."
+      "explanation": "First conditional: if + presente, will + verbo.",
+      "hint": "Pista na frase: “tomorrow”. Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-g2",
@@ -166,10 +176,14 @@
         "will have",
         "would have"
       ],
+      "accept": [
+        "had"
+      ],
       "answer": "had",
       "full": "If I had money, I would travel.",
       "pt": "Se eu tivesse dinheiro, viajaria.",
-      "explanation": "Second conditional: if + passado, would + verbo."
+      "explanation": "Second conditional: if + passado, would + verbo.",
+      "hint": "Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-g3",
@@ -182,39 +196,52 @@
         "would",
         "did"
       ],
+      "accept": [
+        "had"
+      ],
       "answer": "had",
       "full": "If I had studied, I would have passed.",
       "pt": "Se eu tivesse estudado, teria passado.",
-      "explanation": "Third conditional: if + past perfect, would have + particípio."
+      "explanation": "Third conditional: if + past perfect, would have + particípio.",
+      "hint": "Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-g4",
       "kind": "typed",
       "difficulty": "intermediate",
-      "prompt": "If you heat water, it ___ (boil).",
+      "prompt": "If you heat water, it ___ every time. (boil)",
       "accept": [
         "boils"
       ],
       "answer": "boils",
-      "full": "If you heat water, it boils.",
+      "full": "If you heat water, it boils every time.",
       "pt": "Se você aquece a água, ela ferve.",
-      "explanation": "Zero conditional: presente + presente."
+      "explanation": "Zero conditional: presente + presente.",
+      "hint": "Pista na frase: “every time”. Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-g5",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "If she ___, we'll start.",
+      "prompt": "If she ___ tomorrow, we'll start.",
       "options": [
         "comes",
         "will come",
         "came",
         "would come"
       ],
+      "accept": [
+        "comes"
+      ],
       "answer": "comes",
-      "full": "If she comes, we'll start.",
+      "full": "If she comes tomorrow, we'll start.",
+      "acceptFull": [
+        "If she comes tomorrow, we're going to start.",
+        "If she comes tomorrow, we will start."
+      ],
       "pt": "Se ela vier, começamos.",
-      "explanation": "First conditional: if + presente (com -s)."
+      "explanation": "First conditional: if + presente (com -s).",
+      "hint": "Pista na frase: “tomorrow”. Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-g6",
@@ -227,7 +254,8 @@
       "answer": "would travel",
       "full": "If I had money, I would travel.",
       "pt": "Se eu tivesse dinheiro, viajaria.",
-      "explanation": "Second conditional: would + verbo base."
+      "explanation": "Second conditional: would + verbo base.",
+      "hint": "Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-g7",
@@ -240,10 +268,14 @@
         "had",
         "did"
       ],
+      "accept": [
+        "would"
+      ],
       "answer": "would",
       "full": "If I had studied, I would have passed.",
       "pt": "Se eu tivesse estudado, teria passado.",
-      "explanation": "Third conditional: would have + particípio."
+      "explanation": "Third conditional: would have + particípio.",
+      "hint": "Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-g8",
@@ -256,7 +288,8 @@
       "answer": "would",
       "full": "If I were rich, I would help people.",
       "pt": "Se eu fosse rico, ajudaria as pessoas.",
-      "explanation": "Second conditional: were (formal) + would."
+      "explanation": "Second conditional: were (formal) + would.",
+      "hint": "Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     }
   ],
   "reviewQuiz": [
@@ -264,33 +297,44 @@
       "id": "cond-r1",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "If you heat water, it ___.",
+      "prompt": "If you heat water to 100 degrees, it ___ every time.",
       "options": [
         "boils",
         "will boil",
         "boiled",
         "would boil"
       ],
+      "accept": [
+        "boils"
+      ],
       "answer": "boils",
-      "full": "If you heat water, it boils.",
+      "full": "If you heat water to 100 degrees, it boils every time.",
       "pt": "Se você aquece a água, ela ferve.",
-      "explanation": "Zero conditional: presente + presente."
+      "explanation": "Zero conditional: presente + presente.",
+      "hint": "Pista na frase: “every time”. Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-r2",
       "kind": "mc",
       "difficulty": "intermediate",
-      "prompt": "If it rains, I ___ stay home.",
+      "prompt": "If it rains tomorrow, I ___ stay home. (decisão certa)",
       "options": [
         "will",
         "would",
         "did",
         "had"
       ],
+      "accept": [
+        "will"
+      ],
       "answer": "will",
-      "full": "If it rains, I'll stay home.",
+      "full": "If it rains tomorrow, I'll stay home.",
+      "acceptFull": [
+        "If it rains tomorrow, I'm going to stay home."
+      ],
       "pt": "Se chover, vou ficar em casa.",
-      "explanation": "First conditional: will + verbo."
+      "explanation": "First conditional: will + verbo.",
+      "hint": "Pista na frase: “tomorrow”. Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-r3",
@@ -303,10 +347,14 @@
         "will have",
         "would have"
       ],
+      "accept": [
+        "had"
+      ],
       "answer": "had",
       "full": "If I had money, I would travel.",
       "pt": "Se eu tivesse dinheiro, viajaria.",
-      "explanation": "Second conditional: if + passado."
+      "explanation": "Second conditional: if + passado.",
+      "hint": "Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-r4",
@@ -314,12 +362,14 @@
       "difficulty": "intermediate",
       "prompt": "If she comes, we ___ start. (futuro certo)",
       "accept": [
-        "will"
+        "will",
+        "can"
       ],
       "answer": "will",
       "full": "If she comes, we'll start.",
       "pt": "Se ela vier, começamos.",
-      "explanation": "First conditional: will + verbo."
+      "explanation": "First conditional: will + verbo.",
+      "hint": "Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-r5",
@@ -332,10 +382,14 @@
         "had",
         "did"
       ],
+      "accept": [
+        "would"
+      ],
       "answer": "would",
       "full": "If I had studied, I would have passed.",
       "pt": "Se eu tivesse estudado, teria passado.",
-      "explanation": "Third conditional: would have + particípio."
+      "explanation": "Third conditional: would have + particípio.",
+      "hint": "Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-r6",
@@ -348,7 +402,8 @@
       "answer": "would",
       "full": "If I were you, I would call him.",
       "pt": "Se eu fosse você, ligaria para ele.",
-      "explanation": "Second conditional: were (formal) + would."
+      "explanation": "Second conditional: were (formal) + would.",
+      "hint": "Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-r7",
@@ -357,14 +412,18 @@
       "prompt": "If it rains tomorrow, ___ the game.",
       "options": [
         "we'll cancel",
-        "we cancel",
+        "we cancelled",
         "we'd cancel",
         "we cancel will"
+      ],
+      "accept": [
+        "we'll cancel"
       ],
       "answer": "we'll cancel",
       "full": "If it rains tomorrow, we'll cancel the game.",
       "pt": "Se chover amanhã, vamos cancelar o jogo.",
-      "explanation": "First conditional: will + verbo base."
+      "explanation": "First conditional: will + verbo base.",
+      "hint": "Pista na frase: “tomorrow”. Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     },
     {
       "id": "cond-r8",
@@ -377,7 +436,8 @@
       "answer": "passed",
       "full": "If I had studied, I would have passed.",
       "pt": "Se eu tivesse estudado, teria passado.",
-      "explanation": "would have + particípio (pass → passed)."
+      "explanation": "would have + particípio (pass → passed).",
+      "hint": "Combine as duas partes: if + presente → will; if + passado → would; if + had + particípio → would have."
     }
   ]
 }

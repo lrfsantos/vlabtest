@@ -10,20 +10,31 @@
   ],
   "full": "I have lived here since 2022.",
   "pt": "Moro aqui desde 2022.",
-  "note": "Com <b>since</b>, o present perfect liga o passado ao presente: <i>have + particípio</i>."
+  "note": "Com <b>since</b>, o present perfect liga o passado ao presente: <i>have + particípio</i>.",
+  "accept": [
+   "have lived"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas.",
+  "acceptFull": [
+   "I have been living here since 2022."
+  ]
  },
  {
   "level": "intermediate",
-  "prompt": "She ___ coffee every morning.",
+  "prompt": "She ___ coffee every morning nowadays.",
   "ans": "drinks",
   "bad": [
    "drink",
    "drinking",
    "drank"
   ],
-  "full": "She drinks coffee every morning.",
-  "pt": "Ela toma café toda manhã.",
-  "note": "Com <b>he / she / it</b>, o verbo no presente ganha <b>-s</b>."
+  "full": "She drinks coffee every morning nowadays.",
+  "pt": "Ela toma café toda manhã hoje em dia.",
+  "note": "Com <b>he / she / it</b>, o verbo no presente ganha <b>-s</b>.",
+  "accept": [
+   "drinks"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "intermediate",
@@ -36,7 +47,11 @@
   ],
   "full": "I did my homework yesterday.",
   "pt": "Fiz minha lição ontem.",
-  "note": "Com <b>yesterday</b>, use o simple past: <i>do → did</i>."
+  "note": "Com <b>yesterday</b>, use o simple past: <i>do → did</i>.",
+  "accept": [
+   "did"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "intermediate",
@@ -49,7 +64,11 @@
   ],
   "full": "We went to the store last night.",
   "pt": "Fomos à loja ontem à noite.",
-  "note": "<b>Go → went</b>: passado irregular."
+  "note": "<b>Go → went</b>: passado irregular.",
+  "accept": [
+   "went"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "intermediate",
@@ -62,7 +81,11 @@
   ],
   "full": "I am interested in English.",
   "pt": "Tenho interesse em inglês.",
-  "note": "<b>interested in</b> é uma combinação fixa."
+  "note": "<b>interested in</b> é uma combinação fixa.",
+  "accept": [
+   "in"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "intermediate",
@@ -71,11 +94,15 @@
   "bad": [
    "make",
    "take",
-   "give"
+   "help"
   ],
   "full": "Can you do me a favor?",
   "pt": "Você pode me fazer um favor?",
-  "note": "Dizemos <b>do someone a favor</b>, não <i>make a favor</i>."
+  "note": "Dizemos <b>do someone a favor</b>, não <i>make a favor</i>.",
+  "accept": [
+   "do"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "intermediate",
@@ -88,7 +115,11 @@
   ],
   "full": "I made a mistake yesterday.",
   "pt": "Cometi um erro ontem.",
-  "note": "A combinação natural é <b>make a mistake</b>."
+  "note": "A combinação natural é <b>make a mistake</b>.",
+  "accept": [
+   "made"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "intermediate",
@@ -101,7 +132,14 @@
   ],
   "full": "I lost my keys. Can you help me?",
   "pt": "Perdi minhas chaves. Você pode me ajudar?",
-  "note": "<b>lose → lost</b> no passado."
+  "note": "<b>lose → lost</b> no passado.",
+  "accept": [
+   "lost"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas.",
+  "acceptFull": [
+   "I have lost my keys. Can you help me?"
+  ]
  },
  {
   "level": "advanced",
@@ -114,24 +152,32 @@
   ],
   "full": "If I had more time, I would study more.",
   "pt": "Se eu tivesse mais tempo, estudaria mais.",
-  "note": "Second conditional: <b>if + past</b> → <b>would + verbo</b>."
+  "note": "Second conditional: <b>if + past</b> → <b>would + verbo</b>.",
+  "accept": [
+   "had"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "advanced",
   "prompt": "I wish I ___ more confident speaking English.",
   "ans": "were",
   "bad": [
-   "was",
    "am",
-   "be"
+   "be",
+   "will be"
   ],
   "full": "I wish I were more confident speaking English.",
   "pt": "Eu gostaria de ter mais confiança para falar inglês.",
-  "note": "Em desejos hipotéticos, <b>were</b> é a forma tradicional: <i>I wish I were...</i>."
+  "note": "Em desejos hipotéticos, <b>were</b> é a forma tradicional: <i>I wish I were...</i>.",
+  "accept": [
+   "were"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "advanced",
-  "prompt": "The meeting ___ by the time I arrived.",
+  "prompt": "The meeting ___ by the time I arrived. (já tinha começado)",
   "ans": "had started",
   "bad": [
    "started",
@@ -140,7 +186,14 @@
   ],
   "full": "The meeting had started by the time I arrived.",
   "pt": "A reunião já tinha começado quando cheguei.",
-  "note": "Past perfect marca a ação que aconteceu antes de outra ação no passado."
+  "note": "Past perfect marca a ação que aconteceu antes de outra ação no passado.",
+  "accept": [
+   "had started"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas.",
+  "acceptFull": [
+   "The meeting started before I arrived."
+  ]
  },
  {
   "level": "advanced",
@@ -153,7 +206,11 @@
   ],
   "full": "She is used to getting up early.",
   "pt": "Ela está acostumada a acordar cedo.",
-  "note": "Em <b>be used to</b>, <i>to</i> é preposição: use <b>-ing</b> depois dela."
+  "note": "Em <b>be used to</b>, <i>to</i> é preposição: use <b>-ing</b> depois dela.",
+  "accept": [
+   "to getting up"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "advanced",
@@ -166,7 +223,11 @@
   ],
   "full": "I look forward to hearing from you.",
   "pt": "Aguardo seu contato.",
-  "note": "<b>look forward to</b> usa <b>-ing</b>: <i>to</i> é preposição aqui."
+  "note": "<b>look forward to</b> usa <b>-ing</b>: <i>to</i> é preposição aqui.",
+  "accept": [
+   "hearing"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "advanced",
@@ -179,7 +240,14 @@
   ],
   "full": "The report needs to be finished before Friday.",
   "pt": "O relatório precisa ser terminado antes de sexta.",
-  "note": "Aqui usamos a estrutura <b>need + to be + particípio</b>."
+  "note": "Aqui usamos a estrutura <b>need + to be + particípio</b>.",
+  "accept": [
+   "to be finished"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas.",
+  "acceptFull": [
+   "The report needs finishing before Friday."
+  ]
  },
  {
   "level": "advanced",
@@ -187,12 +255,16 @@
   "ans": "meant",
   "bad": [
    "mean",
-   "means",
+   "meaned",
    "meaning"
   ],
   "full": "I have no idea what he meant.",
   "pt": "Não faço ideia do que ele quis dizer.",
-  "note": "O verbo <b>mean</b> muda para <b>meant</b> no passado."
+  "note": "O verbo <b>mean</b> muda para <b>meant</b> no passado.",
+  "accept": [
+   "meant"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "advanced",
@@ -205,7 +277,11 @@
   ],
   "full": "She suggested leaving earlier.",
   "pt": "Ela sugeriu sair mais cedo.",
-  "note": "<b>suggest</b> normalmente vem seguido de <b>-ing</b>."
+  "note": "<b>suggest</b> normalmente vem seguido de <b>-ing</b>.",
+  "accept": [
+   "leaving"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "advanced",
@@ -218,7 +294,11 @@
   ],
   "full": "I have been studying English for three years.",
   "pt": "Estudo inglês há três anos.",
-  "note": "Use <b>for</b> com duração; <b>since</b> com o ponto de início."
+  "note": "Use <b>for</b> com duração; <b>since</b> com o ponto de início.",
+  "accept": [
+   "for"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  },
  {
   "level": "advanced",
@@ -231,7 +311,14 @@
   ],
   "full": "Actually, I do agree with you.",
   "pt": "Na verdade, eu concordo com você.",
-  "note": "<b>Actually</b> significa “na verdade”, não “atualmente”."
+  "note": "<b>Actually</b> significa “na verdade”, não “atualmente”.",
+  "accept": [
+   "do"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas.",
+  "acceptFull": [
+   "Actually, I agree with you."
+  ]
  },
  {
   "level": "advanced",
@@ -244,6 +331,10 @@
   ],
   "full": "look for = procurar",
   "pt": "look for = procurar",
-  "note": "<b>look for</b> = procurar. <i>look at</i> = olhar para."
+  "note": "<b>look for</b> = procurar. <i>look at</i> = olhar para.",
+  "accept": [
+   "procurando"
+  ],
+  "hint": "Olhe a pista de tempo/sentido da frase e a estrutura que ela pede; só uma opção combina com as duas."
  }
 ]
