@@ -269,7 +269,7 @@ function ratio(a, b) {
   await test('P0-11 offline: asset versionado sem cópia devolve texto, nunca HTML', async () => {
     const overrides = new Map([['/vlabtest/assets/js/app.js', () => 'throw']]);
     const sw = loadSW(overrides);
-    const res = await sw.fetchEvent('assets/js/app.js?v=24');
+    const res = await sw.fetchEvent('assets/js/app.js?v=25');
     eq(res.status, 504, 'status do fallback de asset');
     assert(!(await res.text()).trim().startsWith('<'), 'fallback de asset devolveu HTML');
   });
@@ -304,7 +304,7 @@ function ratio(a, b) {
     const sw = loadSW();
     await sw.install();
     const before = sw.state.count;
-    const res = await sw.fetchEvent('assets/js/app.js?v=24');
+    const res = await sw.fetchEvent('assets/js/app.js?v=25');
     eq(res.status, 200, 'asset versionado do cache');
     eq(sw.state.count, before, 'cache-first não deveria tocar a rede');
   });

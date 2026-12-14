@@ -1,8 +1,8 @@
-import {esc,safeHtml,fold,shuffle,icon,progressBar} from './utils.js?v=24';
-import {D,allForms,loadLesson,curriculumLevels,curriculumPath,lessonMeta} from './data.js?v=24';
-import {S,today,last7Days,progressSummary,isLessonCompleted,isLessonStudied,lessonState} from './store.js?v=24';
-import {speaker,pronCue,sentencePron,canRecognize,pronForForm,pronLegendHtml} from './speech.js?v=24';
-import {levelProgress,currentLevel,nextInPath} from './study.js?v=24';
+import {esc,safeHtml,fold,shuffle,icon,progressBar} from './utils.js?v=25';
+import {D,allForms,loadLesson,curriculumLevels,curriculumPath,lessonMeta} from './data.js?v=25';
+import {S,today,last7Days,progressSummary,isLessonCompleted,isLessonStudied,lessonState} from './store.js?v=25';
+import {speaker,pronCue,sentencePron,canRecognize,pronForForm,pronLegendHtml} from './speech.js?v=25';
+import {levelProgress,currentLevel,nextInPath} from './study.js?v=25';
 /* Concluída ≠ estudada: só o quiz da lição com ≥2/3 conclui. */
 export const lessonDone=id=>isLessonCompleted(id);
 export const lessonStudied=id=>isLessonStudied(id);
@@ -44,6 +44,9 @@ export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDo
   <button class="lesson-row text-left" data-action="keep"><span><strong>Treino rápido</strong><small>6 perguntas da sua dificuldade</small></span>${icon('chevron')}</button>
   ${sum.srsBatchCount?`<a class="lesson-row" href="#/erros"><span><strong>Revisão de hoje</strong><small>${sum.srsBatchCount} ${sum.srsBatchCount===1?'item':'itens'} para hoje${sum.srsRemaining?` • ${sum.srsRemaining} ${sum.srsRemaining===1?'fica':'ficam'} para os próximos dias`:''}</small></span>${icon('chevron')}</a>`:''}
   <a class="lesson-row" href="#/tabela"><span><strong>Tabela de irregulares</strong><small>Base, passado e particípio para consultar e imprimir</small></span>${icon('chevron')}</a>
+  <a class="lesson-row" href="#/phrasal"><span><strong>Phrasal verbs</strong><small>Combinações por verbo, com sentido em português</small></span>${icon('chevron')}</a>
+  <a class="lesson-row" href="#/vocab"><span><strong>Vocabulário por tema</strong><small>Família, casa, comida, cidade e mais</small></span>${icon('chevron')}</a>
+  <a class="lesson-row" href="#/escuta"><span><strong>Escuta</strong><small>Diálogos curtos para ouvir e responder</small></span>${icon('chevron')}</a>
   <a class="lesson-row" href="#/licoes"><span><strong>Todas as lições</strong><small>${total} lições em ${curriculumLevels().length} níveis, na ordem de estudo</small></span>${icon('chevron')}</a>
  </div>`}
 /* Lista agrupada pelo mapa de níveis, na ordem de estudo recomendada.

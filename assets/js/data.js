@@ -1,4 +1,4 @@
-export const D={curriculum:null,verbs:[],prep:[],pron:{},brTips:{},colloc:{},micro:[],stative:[],alt:{},lessons:{}};
+export const D={curriculum:null,verbs:[],prep:[],pron:{},brTips:{},colloc:{},micro:[],stative:[],alt:{},lessons:{},phrasal:{groups:[]},vocab:{themes:[]},listening:{dialogues:[]}};
 const j=async p=>{let last;for(let i=0;i<2;i++){try{
  const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
  const r=await fetch(p,{cache:'no-cache',signal:c.signal});clearTimeout(t);
@@ -6,10 +6,10 @@ const j=async p=>{let last;for(let i=0;i<2;i++){try{
  const txt=await r.text();if(!txt.trim())throw new Error('Arquivo vazio em '+p);
  return JSON.parse(txt)}catch(e){last=e}}throw last};
 export async function loadData(){
- const [curriculum,verbs,prep,pron,brTips,colloc,micro,stative,alt]=await Promise.all([
+ const [curriculum,verbs,prep,pron,brTips,colloc,micro,stative,alt,phrasal,vocab,listening]=await Promise.all([
   j('data/curriculum.json'),j('data/verbs.json'),j('data/prep.json'),j('data/pronunciation.json'),
-  j('data/br-tips.json'),j('data/collocations.json'),j('data/micro-keep.json'),j('data/stative.json'),j('data/alt-forms.json')]);
- Object.assign(D,{curriculum,verbs,prep,pron,brTips,colloc,micro,stative,alt});
+  j('data/br-tips.json'),j('data/collocations.json'),j('data/micro-keep.json'),j('data/stative.json'),j('data/alt-forms.json'),j('data/phrasal.json'),j('data/vocab.json'),j('data/listening.json')]);
+ Object.assign(D,{curriculum,verbs,prep,pron,brTips,colloc,micro,stative,alt,phrasal,vocab,listening});
  return D; /* lições são preguiçosas: só baixam quando abertas/praticadas */
 }
 /* Currículo: groups = famílias gramaticais (presente/passado/futuro/...);

@@ -1,0 +1,270 @@
+{
+ "dialogues": [
+  {
+   "id": "cafe",
+   "name": "No café",
+   "desc": "pedir uma bebida",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Good morning. Can I help you?",
+     "pt": "Bom dia. Posso ajudar?"
+    },
+    {
+     "who": "B",
+     "en": "Yes, a coffee, please.",
+     "pt": "Sim, um café, por favor."
+    },
+    {
+     "who": "A",
+     "en": "With milk?",
+     "pt": "Com leite?"
+    },
+    {
+     "who": "B",
+     "en": "No, thank you.",
+     "pt": "Não, obrigado."
+    }
+   ],
+   "question": {
+    "prompt": "O que a pessoa pede?",
+    "options": [
+     "Um café sem leite",
+     "Um café com leite",
+     "Um chá"
+    ],
+    "answer": 0,
+    "explanation": "Ela diz: a coffee, please. E depois: No, thank you, para o leite."
+   }
+  },
+  {
+   "id": "onibus",
+   "name": "No ônibus",
+   "desc": "perguntar o caminho",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Excuse me. Is this bus for the park?",
+     "pt": "Com licença. Este ônibus vai para o parque?"
+    },
+    {
+     "who": "B",
+     "en": "No, take the next bus.",
+     "pt": "Não, pegue o próximo ônibus."
+    },
+    {
+     "who": "A",
+     "en": "Thank you very much.",
+     "pt": "Muito obrigado."
+    }
+   ],
+   "question": {
+    "prompt": "O que a pessoa deve fazer?",
+    "options": [
+     "Descer agora",
+     "Pegar o próximo ônibus",
+     "Ir a pé"
+    ],
+    "answer": 1,
+    "explanation": "A resposta é: take the next bus."
+   }
+  },
+  {
+   "id": "escola",
+   "name": "Na escola",
+   "desc": "falar da lição",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Did you do your homework?",
+     "pt": "Você fez sua lição de casa?"
+    },
+    {
+     "who": "B",
+     "en": "Yes, I did it last night.",
+     "pt": "Sim, fiz ontem à noite."
+    },
+    {
+     "who": "A",
+     "en": "Great. Open your book.",
+     "pt": "Ótimo. Abra seu livro."
+    }
+   ],
+   "question": {
+    "prompt": "Quando a lição foi feita?",
+    "options": [
+     "Hoje de manhã",
+     "Ontem à noite",
+     "Amanhã"
+    ],
+    "answer": 1,
+    "explanation": "Ela diz: I did it last night."
+   }
+  },
+  {
+   "id": "medico",
+   "name": "No médico",
+   "desc": "dizer onde dói",
+   "lines": [
+    {
+     "who": "A",
+     "en": "What is wrong?",
+     "pt": "O que há de errado?"
+    },
+    {
+     "who": "B",
+     "en": "My head hurts.",
+     "pt": "Minha cabeça dói."
+    },
+    {
+     "who": "A",
+     "en": "Drink water and rest today.",
+     "pt": "Beba água e descanse hoje."
+    }
+   ],
+   "question": {
+    "prompt": "Onde dói?",
+    "options": [
+     "Na cabeça",
+     "No pé",
+     "No braço"
+    ],
+    "answer": 0,
+    "explanation": "Ela diz: My head hurts. Head = cabeça."
+   }
+  },
+  {
+   "id": "mercado",
+   "name": "No mercado",
+   "desc": "comprar comida",
+   "lines": [
+    {
+     "who": "A",
+     "en": "We need rice and beans.",
+     "pt": "Precisamos de arroz e feijão."
+    },
+    {
+     "who": "B",
+     "en": "And milk?",
+     "pt": "E leite?"
+    },
+    {
+     "who": "A",
+     "en": "No, we have milk at home.",
+     "pt": "Não, temos leite em casa."
+    }
+   ],
+   "question": {
+    "prompt": "O que eles precisam comprar?",
+    "options": [
+     "Leite e pão",
+     "Arroz e feijão",
+     "Só feijão"
+    ],
+    "answer": 1,
+    "explanation": "A frase é: We need rice and beans."
+   }
+  },
+  {
+   "id": "telefone",
+   "name": "Ao telefone",
+   "desc": "combinar um horário",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Can we meet at three?",
+     "pt": "Podemos nos encontrar às três?"
+    },
+    {
+     "who": "B",
+     "en": "Sorry, I work until five.",
+     "pt": "Desculpe, trabalho até às cinco."
+    },
+    {
+     "who": "A",
+     "en": "OK, see you at six.",
+     "pt": "Está bem, até às seis."
+    }
+   ],
+   "question": {
+    "prompt": "A que horas eles vão se encontrar?",
+    "options": [
+     "Às três",
+     "Às cinco",
+     "Às seis"
+    ],
+    "answer": 2,
+    "explanation": "No fim: see you at six."
+   }
+  },
+  {
+   "id": "tempo",
+   "name": "O tempo hoje",
+   "desc": "falar do clima",
+   "lines": [
+    {
+     "who": "A",
+     "en": "It is raining today.",
+     "pt": "Está chovendo hoje."
+    },
+    {
+     "who": "B",
+     "en": "Take your umbrella.",
+     "pt": "Leve seu guarda-chuva."
+    },
+    {
+     "who": "A",
+     "en": "Good idea. Thank you.",
+     "pt": "Boa ideia. Obrigado."
+    }
+   ],
+   "question": {
+    "prompt": "Como está o tempo?",
+    "options": [
+     "Ensolarado",
+     "Chovendo",
+     "Frio"
+    ],
+    "answer": 1,
+    "explanation": "A frase é: It is raining today."
+   }
+  },
+  {
+   "id": "familia",
+   "name": "Em casa",
+   "desc": "falar da família",
+   "lines": [
+    {
+     "who": "A",
+     "en": "Where is your sister?",
+     "pt": "Onde está sua irmã?"
+    },
+    {
+     "who": "B",
+     "en": "She is at school.",
+     "pt": "Ela está na escola."
+    },
+    {
+     "who": "A",
+     "en": "And your brother?",
+     "pt": "E seu irmão?"
+    },
+    {
+     "who": "B",
+     "en": "He is at home.",
+     "pt": "Ele está em casa."
+    }
+   ],
+   "question": {
+    "prompt": "Onde está o irmão?",
+    "options": [
+     "Na escola",
+     "Em casa",
+     "No parque"
+    ],
+    "answer": 1,
+    "explanation": "A resposta é: He is at home."
+   }
+  }
+ ]
+}

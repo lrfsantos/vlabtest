@@ -30,7 +30,11 @@ Veja `OVERHAUL.md` para a mescla v39 (live) + v40, paridade de recursos e como p
 ## Estado final (?v=24)
 Rodada corretiva final: combinações com sentido no enunciado, dificuldade governando o quiz com rodízio, teto de formato por nível, estudada só com estudo real, link da turma filtrando, tabela de irregulares na navegação, SRS do dia limpável, exportar/importar progresso, busca sem acento e pronúncia pt-BR com comparações visíveis. Teste: https://lrfsantos.github.io/vlabtest/?v=24 — live: https://lrfsantos.github.io/verb-lab/?v=24.
 
+## Em teste (?v=25)
+Phrasal verbs expandido (52 combinações em 13 verbos), vocabulário por tema (84 palavras em 7 temas) e escuta (8 diálogos curtos com TTS do navegador), integrados ao quiz e à revisão espaçada. Só no teste: https://lrfsantos.github.io/vlabtest/?v=25 — live segue ?v=24. Pendentes sem decisão: licença/visibilidade e sequência tolerante.
+
 ## Changelog
+- ?v=25 (teste): phrasal verbs expandido, vocabulário por tema e escuta.
 - ?v=24: rodada corretiva final e encerramento.
 - ?v=23: comparações de pronúncia visíveis na lição/quiz.
 - ?v=22: dicionário de pronúncia com 1.575 entradas.

@@ -1,0 +1,498 @@
+{
+ "groups": [
+  {
+   "id": "get",
+   "verb": "get",
+   "items": [
+    {
+     "id": "pv-get-up",
+     "base": "get up",
+     "pt": "levantar da cama",
+     "exEn": "I get up at six.",
+     "exPt": "Levanto às seis.",
+     "note": ""
+    },
+    {
+     "id": "pv-get-on",
+     "base": "get on",
+     "pt": "entrar no ônibus/trem",
+     "exEn": "We get on the bus here.",
+     "exPt": "Entramos no ônibus aqui.",
+     "note": ""
+    },
+    {
+     "id": "pv-get-off",
+     "base": "get off",
+     "pt": "descer do ônibus/trem",
+     "exEn": "She gets off at the park.",
+     "exPt": "Ela desce no parque.",
+     "note": ""
+    },
+    {
+     "id": "pv-get-back",
+     "base": "get back",
+     "pt": "voltar",
+     "exEn": "I get back home at seven.",
+     "exPt": "Volto para casa às sete.",
+     "note": ""
+    },
+    {
+     "id": "pv-get-over",
+     "base": "get over",
+     "pt": "superar (doença/problema)",
+     "exEn": "He got over the flu.",
+     "exPt": "Ele superou a gripe.",
+     "note": ""
+    },
+    {
+     "id": "pv-get-along",
+     "base": "get along",
+     "pt": "se dar bem",
+     "exEn": "They get along well.",
+     "exPt": "Eles se dão bem.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "put",
+   "verb": "put",
+   "items": [
+    {
+     "id": "pv-put-on",
+     "base": "put on",
+     "pt": "vestir / calçar",
+     "exEn": "Put on your shoes.",
+     "exPt": "Calce seus sapatos.",
+     "note": "Separável: Put your shoes on."
+    },
+    {
+     "id": "pv-put-off",
+     "base": "put off",
+     "pt": "adiar",
+     "exEn": "Do not put off your homework.",
+     "exPt": "Não adie sua lição de casa.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-put-away",
+     "base": "put away",
+     "pt": "guardar no lugar",
+     "exEn": "Put away your books.",
+     "exPt": "Guarde seus livros.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-put-down",
+     "base": "put down",
+     "pt": "colocar para baixo / anotar",
+     "exEn": "Put down your bag.",
+     "exPt": "Coloque sua bolsa para baixo.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-put-up-with",
+     "base": "put up with",
+     "pt": "tolerar",
+     "exEn": "I cannot put up with this noise.",
+     "exPt": "Não consigo tolerar este barulho.",
+     "note": "Não separável."
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "verb": "turn",
+   "items": [
+    {
+     "id": "pv-turn-on",
+     "base": "turn on",
+     "pt": "ligar (luz/aparelho)",
+     "exEn": "Turn on the light.",
+     "exPt": "Ligue a luz.",
+     "note": "Separável: Turn the light on."
+    },
+    {
+     "id": "pv-turn-off",
+     "base": "turn off",
+     "pt": "desligar",
+     "exEn": "Turn off the TV.",
+     "exPt": "Desligue a TV.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-turn-up",
+     "base": "turn up",
+     "pt": "aparecer / aumentar o som",
+     "exEn": "She turned up late.",
+     "exPt": "Ela apareceu atrasada.",
+     "note": ""
+    },
+    {
+     "id": "pv-turn-down",
+     "base": "turn down",
+     "pt": "recusar / abaixar o som",
+     "exEn": "He turned down the job.",
+     "exPt": "Ele recusou o emprego.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-turn-around",
+     "base": "turn around",
+     "pt": "virar-se",
+     "exEn": "Turn around, please.",
+     "exPt": "Vire-se, por favor.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "take",
+   "verb": "take",
+   "items": [
+    {
+     "id": "pv-take-off",
+     "base": "take off",
+     "pt": "decolar / tirar roupa",
+     "exEn": "The plane takes off at nine.",
+     "exPt": "O avião decola às nove.",
+     "note": ""
+    },
+    {
+     "id": "pv-take-care-of",
+     "base": "take care of",
+     "pt": "cuidar de",
+     "exEn": "She takes care of her brother.",
+     "exPt": "Ela cuida do irmão dela.",
+     "note": "Não separável."
+    },
+    {
+     "id": "pv-take-out",
+     "base": "take out",
+     "pt": "tirar para fora / levar para sair",
+     "exEn": "Take out the trash.",
+     "exPt": "Tire o lixo.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-take-up",
+     "base": "take up",
+     "pt": "começar um hobby",
+     "exEn": "I took up guitar.",
+     "exPt": "Comecei a tocar violão.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-take-back",
+     "base": "take back",
+     "pt": "devolver / retirar o que disse",
+     "exEn": "Take back your book.",
+     "exPt": "Pegue seu livro de volta.",
+     "note": "Separável."
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "verb": "look",
+   "items": [
+    {
+     "id": "pv-look-for",
+     "base": "look for",
+     "pt": "procurar",
+     "exEn": "I look for my keys.",
+     "exPt": "Procuro minhas chaves.",
+     "note": "Não separável."
+    },
+    {
+     "id": "pv-look-after",
+     "base": "look after",
+     "pt": "cuidar de",
+     "exEn": "I look after my dog.",
+     "exPt": "Cuido do meu cachorro.",
+     "note": "Não separável."
+    },
+    {
+     "id": "pv-look-up",
+     "base": "look up",
+     "pt": "procurar no dicionário / melhorar",
+     "exEn": "Look up this word.",
+     "exPt": "Procure esta palavra no dicionário.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-look-forward-to",
+     "base": "look forward to",
+     "pt": "estar ansioso por",
+     "exEn": "I look forward to the weekend.",
+     "exPt": "Estou ansioso pelo fim de semana.",
+     "note": "Depois vem substantivo ou -ing."
+    },
+    {
+     "id": "pv-look-out",
+     "base": "look out",
+     "pt": "tomar cuidado",
+     "exEn": "Look out! A car is coming.",
+     "exPt": "Cuidado! Um carro está vindo.",
+     "note": ""
+    },
+    {
+     "id": "pv-look-at",
+     "base": "look at",
+     "pt": "olhar para",
+     "exEn": "Look at my phone.",
+     "exPt": "Olhe para meu celular.",
+     "note": "Não separável."
+    }
+   ]
+  },
+  {
+   "id": "come",
+   "verb": "come",
+   "items": [
+    {
+     "id": "pv-come-back",
+     "base": "come back",
+     "pt": "voltar",
+     "exEn": "Come back soon.",
+     "exPt": "Volte logo.",
+     "note": ""
+    },
+    {
+     "id": "pv-come-in",
+     "base": "come in",
+     "pt": "entrar",
+     "exEn": "Come in, please.",
+     "exPt": "Entre, por favor.",
+     "note": ""
+    },
+    {
+     "id": "pv-come-out",
+     "base": "come out",
+     "pt": "sair / ser lançado",
+     "exEn": "The sun came out.",
+     "exPt": "O sol saiu.",
+     "note": ""
+    },
+    {
+     "id": "pv-come-up-with",
+     "base": "come up with",
+     "pt": "ter uma ideia",
+     "exEn": "She came up with a good idea.",
+     "exPt": "Ela teve uma boa ideia.",
+     "note": "Não separável."
+    },
+    {
+     "id": "pv-come-over",
+     "base": "come over",
+     "pt": "vir visitar",
+     "exEn": "Come over on Sunday.",
+     "exPt": "Venha visitar no domingo.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "go",
+   "verb": "go",
+   "items": [
+    {
+     "id": "pv-go-out",
+     "base": "go out",
+     "pt": "sair para se divertir",
+     "exEn": "We go out on Friday.",
+     "exPt": "Saímos na sexta.",
+     "note": ""
+    },
+    {
+     "id": "pv-go-back",
+     "base": "go back",
+     "pt": "voltar",
+     "exEn": "I go back to school tomorrow.",
+     "exPt": "Volto para a escola amanhã.",
+     "note": ""
+    },
+    {
+     "id": "pv-go-on",
+     "base": "go on",
+     "pt": "continuar",
+     "exEn": "Go on, please.",
+     "exPt": "Continue, por favor.",
+     "note": ""
+    },
+    {
+     "id": "pv-go-over",
+     "base": "go over",
+     "pt": "revisar",
+     "exEn": "Go over your notes.",
+     "exPt": "Revise suas anotações.",
+     "note": "Não separável."
+    },
+    {
+     "id": "pv-go-through",
+     "base": "go through",
+     "pt": "passar por / examinar",
+     "exEn": "We went through a hard time.",
+     "exPt": "Passamos por um tempo difícil.",
+     "note": "Não separável."
+    }
+   ]
+  },
+  {
+   "id": "bring",
+   "verb": "bring",
+   "items": [
+    {
+     "id": "pv-bring-back",
+     "base": "bring back",
+     "pt": "trazer de volta",
+     "exEn": "Bring back my book.",
+     "exPt": "Traga meu livro de volta.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-bring-up",
+     "base": "bring up",
+     "pt": "mencionar / criar filhos",
+     "exEn": "Do not bring up money now.",
+     "exPt": "Não mencione dinheiro agora.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-bring-in",
+     "base": "bring in",
+     "pt": "trazer para dentro",
+     "exEn": "Bring in the chairs.",
+     "exPt": "Traga as cadeiras para dentro.",
+     "note": "Separável."
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "verb": "run",
+   "items": [
+    {
+     "id": "pv-run-out-of",
+     "base": "run out of",
+     "pt": "ficar sem",
+     "exEn": "We ran out of milk.",
+     "exPt": "Ficamos sem leite.",
+     "note": "Não separável."
+    },
+    {
+     "id": "pv-run-into",
+     "base": "run into",
+     "pt": "encontrar por acaso",
+     "exEn": "I ran into Ana today.",
+     "exPt": "Encontrei a Ana por acaso hoje.",
+     "note": "Não separável."
+    },
+    {
+     "id": "pv-run-away",
+     "base": "run away",
+     "pt": "fugir",
+     "exEn": "The dog ran away.",
+     "exPt": "O cachorro fugiu.",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "verb": "break",
+   "items": [
+    {
+     "id": "pv-break-down",
+     "base": "break down",
+     "pt": "quebrar (carro/máquina)",
+     "exEn": "Our car broke down.",
+     "exPt": "Nosso carro quebrou.",
+     "note": ""
+    },
+    {
+     "id": "pv-break-up",
+     "base": "break up",
+     "pt": "terminar um namoro",
+     "exEn": "They broke up last week.",
+     "exPt": "Eles terminaram na semana passada.",
+     "note": ""
+    },
+    {
+     "id": "pv-break-into",
+     "base": "break into",
+     "pt": "arrombar / invadir",
+     "exEn": "Someone broke into the house.",
+     "exPt": "Alguém invadiu a casa.",
+     "note": "Não separável."
+    }
+   ]
+  },
+  {
+   "id": "hold",
+   "verb": "hold",
+   "items": [
+    {
+     "id": "pv-hold-on",
+     "base": "hold on",
+     "pt": "esperar um pouco / segurar",
+     "exEn": "Hold on a minute.",
+     "exPt": "Espere um minuto.",
+     "note": ""
+    },
+    {
+     "id": "pv-hold-up",
+     "base": "hold up",
+     "pt": "atrasar / levantar",
+     "exEn": "Sorry, traffic held me up.",
+     "exPt": "Desculpe, o trânsito me atrasou.",
+     "note": "Separável."
+    }
+   ]
+  },
+  {
+   "id": "pick",
+   "verb": "pick",
+   "items": [
+    {
+     "id": "pv-pick-up",
+     "base": "pick up",
+     "pt": "pegar / buscar alguém",
+     "exEn": "Pick up your bag.",
+     "exPt": "Pegue sua bolsa.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-pick-out",
+     "base": "pick out",
+     "pt": "escolher",
+     "exEn": "Pick out a shirt.",
+     "exPt": "Escolha uma camisa.",
+     "note": "Separável."
+    }
+   ]
+  },
+  {
+   "id": "set",
+   "verb": "set",
+   "items": [
+    {
+     "id": "pv-set-up",
+     "base": "set up",
+     "pt": "montar / organizar",
+     "exEn": "Set up the table.",
+     "exPt": "Monte a mesa.",
+     "note": "Separável."
+    },
+    {
+     "id": "pv-set-off",
+     "base": "set off",
+     "pt": "partir em viagem",
+     "exEn": "We set off early.",
+     "exPt": "Partimos cedo.",
+     "note": ""
+    }
+   ]
+  }
+ ]
+}

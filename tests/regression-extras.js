@@ -1,0 +1,40 @@
+import fs from 'node:fs';
+let pass=0,fail=0;const ok=(c,m)=>{c?pass++:(fail++,console.log('FAIL',m))};
+const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
+const json=f=>JSON.parse(read(f));
+const ph=json('data/phrasal.json'),vo=json('data/vocab.json'),li=json('data/listening.json'),
+ pron=json('data/pronunciation.json');
+const app=read('assets/js/app.js'),views=read('assets/js/views.js'),
+ quiz=read('assets/js/quiz.js'),extras=read('assets/js/extras.js'),
+ data=read('assets/js/data.js'),sw=read('sw.js'),html=read('index.html');
+const pItems=ph.groups.flatMap(g=>g.items);
+ok(ph.groups.length>=12&&pItems.length>=50,'phrasal: 12+ verbos, 50+ combinações');
+for(const v of['get','put','turn','take','look','come','go'])
+ ok(ph.groups.some(g=>g.id===v),'phrasal grupo '+v);
+ok(new Set(pItems.map(i=>i.id)).size===pItems.length,'phrasal ids únicos');
+ok(pItems.every(i=>i.base&&i.pt&&i.exEn&&i.exPt),'phrasal sentido pt + exemplo');
+ok(extras.includes('significa “'),'phrasal enunciado com sentido em português');
+const words=vo.themes.flatMap(t=>t.words);
+ok(vo.themes.length===7&&words.length===84,'vocab 7 temas, 84 palavras');
+ok(words.every(w=>pron[w.en]),'vocab toda palavra com pronúncia no dicionário');
+ok(words.every(w=>w.en&&w.pt),'vocab en+pt');
+ok(li.dialogues.length===8,'escuta 8 diálogos');
+ok(li.dialogues.every(d=>d.lines.length>=3&&d.lines.every(l=>l.en&&l.pt)
+ &&d.question.options.length===3&&d.question.answer>=0&&d.question.answer<3),
+ 'escuta linhas en/pt + pergunta válida');
+ok(extras.includes('Não posso ouvir: ler a transcrição'),'escuta alternativa acessível');
+ok(extras.includes('Nada é gravado'),'escuta sem gravar voz');
+for(const r of['phrasal','vocab','escuta']){
+ ok(app.includes("page==='"+r+"'"),'rota '+r);
+ ok(views.includes('href="#/'+r+'"'),'home link '+r);}
+for(const a of['quiz-phrasal','quiz-vocab','quiz-listening'])
+ ok(app.includes(a)&&extras.includes('data-action="'+a+'"'),'ação '+a);
+ok(quiz.includes('extraValidIds')&&quiz.includes('extraItemById'),'SRS resolve itens novos');
+ok(data.includes("j('data/phrasal.json')")&&data.includes("j('data/vocab.json')")
+ &&data.includes("j('data/listening.json')"),'dados novos carregados');
+ok(sw.includes('./data/phrasal.json')&&sw.includes('./data/vocab.json')
+ &&sw.includes('./data/listening.json')&&sw.includes('extras.js'),'precache offline novo');
+ok(html.includes('extras.js'),'preload extras');
+ok(extras.includes('pronLegendHtml()')&&extras.includes('sentencePron'),'pronúncia + comparação nas áreas novas');
+console.log(`extras ${pass} pass / ${fail} fail`);
+process.exit(fail?1:0);

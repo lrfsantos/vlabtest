@@ -212,7 +212,7 @@ ok('v21 frase: hard work, heard word', sp('Hard work, heard word.') === 'HÁRD U
 ok('P0-19 decimal 3.5 = three point five', /THRÍI PÓINT FÁIV/.test(sp('It costs 3.5 dollars.')), sp('It costs 3.5 dollars.'));
 ok('P0-19 São Paulo não quebra a linha', /SÁU PÁU-lou/.test(sp('She is in São Paulo today.')), sp('She is in São Paulo today.'));
 
-/* ---------- rodada de pronúncia ?v=24: regras travadas ---------- */
+/* ---------- rodada de pronúncia ?v=25: regras travadas ---------- */
 section('Pronúncia v20/v21: vozeamento, GU, acentos, ÉÉ, sons brasileiros, homófonos');
 ok('v20 gives vozeado GUÊVZ (não GUÊVS)', pron.gives === 'GUÊVZ', pron.gives);
 ok('v20 -s final após vozeada não é S seco em gives/lives/has',
@@ -338,7 +338,7 @@ ok('v22 convenção nas novas: Â câmera, Ó porta, Ê/ÍI, Û/ÚU, TH/DH',
 ok('v22 frase com palavras novas tem linha de pronúncia',
   sp('My husband is in the bedroom.').includes('HÂZ-bând'), sp('My husband is in the bedroom.'));
 
-/* ---------- ?v=24: comparação brasileira visível onde a pronúncia aparece ---------- */
+/* ---------- ?v=25: comparação brasileira visível onde a pronúncia aparece ---------- */
 section('v24 descoberta da pronúncia: comparação curta + legenda na lição/quiz');
 const busHtml=speech.sentencePron('She goes to school by bus.');
 ok('v24 frase mostra comparação curta derivada da legenda (Â de câmera)',

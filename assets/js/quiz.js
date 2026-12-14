@@ -1,8 +1,9 @@
-import {$,esc,safeHtml,shuffle,normalize,announce,toast,icon,openDialog,closeDialog,progressBar} from './utils.js?v=24';
-import {D,loadLesson,loadAllLessons} from './data.js?v=24';
-import {S,save,today,awardXp,recordSrs,finishAttempt,progressSummary,pruneSrs,srsQueueToday} from './store.js?v=24';
-import {speaker,pronCue,sentencePron,pronLegendHtml,speak,canRecognize,recognizeOnce} from './speech.js?v=24';
-import {checkProduction,spokenMatch,reportText,buildValidSrsIds,canonicalSrsId,parseExampleSrsId,sentenceTokens} from './study.js?v=24';
+import {$,esc,safeHtml,shuffle,normalize,announce,toast,icon,openDialog,closeDialog,progressBar} from './utils.js?v=25';
+import {D,loadLesson,loadAllLessons} from './data.js?v=25';
+import {S,save,today,awardXp,recordSrs,finishAttempt,progressSummary,pruneSrs,srsQueueToday} from './store.js?v=25';
+import {speaker,pronCue,sentencePron,pronLegendHtml,speak,canRecognize,recognizeOnce} from './speech.js?v=25';
+import {checkProduction,spokenMatch,reportText,buildValidSrsIds,canonicalSrsId,parseExampleSrsId,sentenceTokens} from './study.js?v=25';
+import {extraItemById,extraValidIds} from './extras.js?v=25';
 let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null,skill=0,bank=[],built=[],listenShown=false,forcedFormat=null,recognition=null,dragBuilt=null,suppressBuildClick=false,sessionId=null,finished=false;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],
@@ -203,6 +204,7 @@ export function verbQuestions(verbs,tab){
 export function validSrsIds(){
  const valid=buildValidSrsIds({lessons:Object.values(D.lessons),verbs:D.verbs,prep:D.prep,micro:D.micro});
  for(const v of D.verbs)for(const tab of['pres','past','part'])valid.add(v.id+'-'+tab);
+ for(const id of extraValidIds())valid.add(id);
  return valid;
 }
 export async function productionQuiz(id){
@@ -227,6 +229,7 @@ export async function missedQuiz(scope='due'){await loadAllLessons();pruneSrs(va
  const resolve=id=>{
   const key=canonicalSrsId(id);
   if(byId[key])return byId[key];
+  const extra=extraItemById(key);if(extra)return extra;
   const ex=parseExampleSrsId(key);
   if(ex&&D.lessons[ex.lessonId]?.examples?.[ex.index])
    return exampleItem(D.lessons[ex.lessonId],D.lessons[ex.lessonId].examples[ex.index],ex.index);

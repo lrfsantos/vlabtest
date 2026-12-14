@@ -1,0 +1,389 @@
+{
+ "themes": [
+  {
+   "id": "familia",
+   "name": "Família",
+   "desc": "Pessoas da família e amigos.",
+   "words": [
+    {
+     "en": "mother",
+     "pt": "mãe"
+    },
+    {
+     "en": "father",
+     "pt": "pai"
+    },
+    {
+     "en": "sister",
+     "pt": "irmã"
+    },
+    {
+     "en": "brother",
+     "pt": "irmão"
+    },
+    {
+     "en": "baby",
+     "pt": "bebê"
+    },
+    {
+     "en": "husband",
+     "pt": "marido"
+    },
+    {
+     "en": "wife",
+     "pt": "esposa"
+    },
+    {
+     "en": "son",
+     "pt": "filho"
+    },
+    {
+     "en": "daughter",
+     "pt": "filha"
+    },
+    {
+     "en": "family",
+     "pt": "família"
+    },
+    {
+     "en": "friend",
+     "pt": "amigo/amiga"
+    },
+    {
+     "en": "grandma",
+     "pt": "avó"
+    }
+   ]
+  },
+  {
+   "id": "casa",
+   "name": "Casa",
+   "desc": "Cômodos e objetos da casa.",
+   "words": [
+    {
+     "en": "house",
+     "pt": "casa"
+    },
+    {
+     "en": "kitchen",
+     "pt": "cozinha"
+    },
+    {
+     "en": "bedroom",
+     "pt": "quarto"
+    },
+    {
+     "en": "bathroom",
+     "pt": "banheiro"
+    },
+    {
+     "en": "garden",
+     "pt": "jardim"
+    },
+    {
+     "en": "door",
+     "pt": "porta"
+    },
+    {
+     "en": "window",
+     "pt": "janela"
+    },
+    {
+     "en": "table",
+     "pt": "mesa"
+    },
+    {
+     "en": "chair",
+     "pt": "cadeira"
+    },
+    {
+     "en": "bed",
+     "pt": "cama"
+    },
+    {
+     "en": "fridge",
+     "pt": "geladeira"
+    },
+    {
+     "en": "room",
+     "pt": "cômodo / quarto"
+    }
+   ]
+  },
+  {
+   "id": "comida",
+   "name": "Comida",
+   "desc": "Comida, bebida e restaurante.",
+   "words": [
+    {
+     "en": "coffee",
+     "pt": "café"
+    },
+    {
+     "en": "water",
+     "pt": "água"
+    },
+    {
+     "en": "milk",
+     "pt": "leite"
+    },
+    {
+     "en": "bread",
+     "pt": "pão"
+    },
+    {
+     "en": "rice",
+     "pt": "arroz"
+    },
+    {
+     "en": "beans",
+     "pt": "feijão"
+    },
+    {
+     "en": "meat",
+     "pt": "carne"
+    },
+    {
+     "en": "fish",
+     "pt": "peixe"
+    },
+    {
+     "en": "banana",
+     "pt": "banana"
+    },
+    {
+     "en": "apple",
+     "pt": "maçã"
+    },
+    {
+     "en": "breakfast",
+     "pt": "café da manhã"
+    },
+    {
+     "en": "dinner",
+     "pt": "jantar"
+    }
+   ]
+  },
+  {
+   "id": "escola-trabalho",
+   "name": "Escola e trabalho",
+   "desc": "Estudo, escritório e profissão.",
+   "words": [
+    {
+     "en": "school",
+     "pt": "escola"
+    },
+    {
+     "en": "teacher",
+     "pt": "professor/professora"
+    },
+    {
+     "en": "student",
+     "pt": "aluno/aluna"
+    },
+    {
+     "en": "book",
+     "pt": "livro"
+    },
+    {
+     "en": "pencil",
+     "pt": "lápis"
+    },
+    {
+     "en": "notebook",
+     "pt": "caderno"
+    },
+    {
+     "en": "class",
+     "pt": "aula / turma"
+    },
+    {
+     "en": "homework",
+     "pt": "lição de casa"
+    },
+    {
+     "en": "office",
+     "pt": "escritório"
+    },
+    {
+     "en": "boss",
+     "pt": "chefe"
+    },
+    {
+     "en": "job",
+     "pt": "emprego"
+    },
+    {
+     "en": "computer",
+     "pt": "computador"
+    }
+   ]
+  },
+  {
+   "id": "cidade",
+   "name": "Cidade e transporte",
+   "desc": "Rua, lugares e como se mover.",
+   "words": [
+    {
+     "en": "city",
+     "pt": "cidade"
+    },
+    {
+     "en": "street",
+     "pt": "rua"
+    },
+    {
+     "en": "shop",
+     "pt": "loja"
+    },
+    {
+     "en": "supermarket",
+     "pt": "supermercado"
+    },
+    {
+     "en": "pharmacy",
+     "pt": "farmácia"
+    },
+    {
+     "en": "hospital",
+     "pt": "hospital"
+    },
+    {
+     "en": "bank",
+     "pt": "banco"
+    },
+    {
+     "en": "park",
+     "pt": "parque"
+    },
+    {
+     "en": "bus",
+     "pt": "ônibus"
+    },
+    {
+     "en": "car",
+     "pt": "carro"
+    },
+    {
+     "en": "bicycle",
+     "pt": "bicicleta"
+    },
+    {
+     "en": "train",
+     "pt": "trem"
+    }
+   ]
+  },
+  {
+   "id": "corpo",
+   "name": "Corpo e saúde",
+   "desc": "Partes do corpo e como você se sente.",
+   "words": [
+    {
+     "en": "head",
+     "pt": "cabeça"
+    },
+    {
+     "en": "eye",
+     "pt": "olho"
+    },
+    {
+     "en": "ear",
+     "pt": "orelha / ouvido"
+    },
+    {
+     "en": "mouth",
+     "pt": "boca"
+    },
+    {
+     "en": "nose",
+     "pt": "nariz"
+    },
+    {
+     "en": "hand",
+     "pt": "mão"
+    },
+    {
+     "en": "arm",
+     "pt": "braço"
+    },
+    {
+     "en": "leg",
+     "pt": "perna"
+    },
+    {
+     "en": "foot",
+     "pt": "pé"
+    },
+    {
+     "en": "hair",
+     "pt": "cabelo"
+    },
+    {
+     "en": "teeth",
+     "pt": "dentes"
+    },
+    {
+     "en": "heart",
+     "pt": "coração"
+    }
+   ]
+  },
+  {
+   "id": "tempo",
+   "name": "Tempo e clima",
+   "desc": "Dias, horas, clima e sensações.",
+   "words": [
+    {
+     "en": "morning",
+     "pt": "manhã"
+    },
+    {
+     "en": "night",
+     "pt": "noite"
+    },
+    {
+     "en": "today",
+     "pt": "hoje"
+    },
+    {
+     "en": "tomorrow",
+     "pt": "amanhã"
+    },
+    {
+     "en": "yesterday",
+     "pt": "ontem"
+    },
+    {
+     "en": "week",
+     "pt": "semana"
+    },
+    {
+     "en": "month",
+     "pt": "mês"
+    },
+    {
+     "en": "year",
+     "pt": "ano"
+    },
+    {
+     "en": "weather",
+     "pt": "clima / tempo"
+    },
+    {
+     "en": "rain",
+     "pt": "chuva"
+    },
+    {
+     "en": "sun",
+     "pt": "sol"
+    },
+    {
+     "en": "happy",
+     "pt": "feliz"
+    }
+   ]
+  }
+ ]
+}
