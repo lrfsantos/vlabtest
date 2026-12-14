@@ -1,43 +1,49 @@
-import {$,esc,shuffle,normalize,announce,toast,icon,openDialog,closeDialog,progressBar} from './utils.js?v=23';
-import {D,loadLesson,loadAllLessons} from './data.js?v=23';
-import {S,save,today,awardXp,recordSrs,finishAttempt,progressSummary,pruneSrs,srsQueueToday} from './store.js?v=23';
-import {speaker,pronCue,sentencePron,pronLegendHtml,speak,canRecognize,recognizeOnce} from './speech.js?v=23';
-import {checkProduction,spokenMatch,reportText,buildValidSrsIds,canonicalSrsId,parseExampleSrsId,sentenceTokens} from './study.js?v=23';
+import {$,esc,safeHtml,shuffle,normalize,announce,toast,icon,openDialog,closeDialog,progressBar} from './utils.js?v=24';
+import {D,loadLesson,loadAllLessons} from './data.js?v=24';
+import {S,save,today,awardXp,recordSrs,finishAttempt,progressSummary,pruneSrs,srsQueueToday} from './store.js?v=24';
+import {speaker,pronCue,sentencePron,pronLegendHtml,speak,canRecognize,recognizeOnce} from './speech.js?v=24';
+import {checkProduction,spokenMatch,reportText,buildValidSrsIds,canonicalSrsId,parseExampleSrsId,sentenceTokens} from './study.js?v=24';
 let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null,skill=0,bank=[],built=[],listenShown=false,forcedFormat=null,recognition=null,dragBuilt=null,suppressBuildClick=false,sessionId=null,finished=false;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],
  accept:q.accept||[q.answer],acceptFull:q.acceptFull||[],hint:q.hint||'',full:q.full||q.answer,
  pt:q.pt||'',explanation:q.explanation||'',label,tries:0});
-const microItem=m=>fromItem({id:'micro-'+m.prompt,kind:'mc',prompt:m.prompt,options:[m.ans,...(m.bad||[])],
+const microItem=m=>{const translation=/=/.test(m.full||'');
+ const item=fromItem({id:'micro-'+m.prompt,kind:'mc',prompt:m.prompt,options:[m.ans,...(m.bad||[])],
  answer:m.ans,accept:m.accept||[m.ans],acceptFull:m.acceptFull||[],hint:m.hint||'',full:m.full,pt:m.pt,
- explanation:m.note},'Revisão rápida');
+ explanation:m.note},'Treino rápido');
+ if(translation)item.formats=['mc','typed'];
+ return item};
 const exampleItem=(lesson,e,i)=>fromItem({id:lesson.id+'-ex'+i,prompt:'',answer:e.en,full:e.en,pt:e.pt,
  acceptFull:e.acceptFull||[],hint:e.hint||'',explanation:''},lesson.namePt);
 const RANK={basic:0,intermediate:1,advanced:2};
 export async function lessonQuiz(id,scope='review'){const l=await loadLesson(id);
- if(scope==='guided'){const pool=l.guidedPractice.filter(q=>diffs().includes(q.difficulty));
-  return shuffle(pool.length?pool:l.guidedPractice).slice(0,4).map(q=>fromItem(q,l.namePt))}
- /* Quiz da lição com 6 perguntas para a escada de formatos ser alcançável
-    (escolha -> digitar -> montar -> ouvir -> escrever -> falar): no básico só há 3
-    "basic" por lição, então completamos com a prática guiada do mesmo nível e,
-    se ainda faltar, com o degrau seguinte de dificuldade — em ordem crescente. */
- const seen=new Set(),pool=[];
- const add=qs=>qs.forEach(q=>{if(!seen.has(q.id)){seen.add(q.id);pool.push(q)}});
- add(shuffle(l.reviewQuiz.filter(q=>diffs().includes(q.difficulty))));
- if(pool.length<6)add(shuffle((l.guidedPractice||[]).filter(q=>diffs().includes(q.difficulty))));
- if(pool.length<6)add(shuffle(l.reviewQuiz.filter(q=>!diffs().includes(q.difficulty)))
-   .sort((a,b)=>RANK[a.difficulty]-RANK[b.difficulty]));
- pool.sort((a,b)=>RANK[a.difficulty]-RANK[b.difficulty]);
- const chosen=pool.slice(0,6),rest=pool.slice(6);
- for(let i=chosen.length-1;i>=2&&rest.length;i--){
-  if(!buildable(fromItem(chosen[i],''))){const j=rest.findIndex(q=>buildable(fromItem(q,'')));
-   if(j>=0)[chosen[i],rest[j]]=[rest[j],chosen[i]]}}
- return chosen.map(q=>fromItem(q,l.namePt))}
+ const byDiff=d=>[...l.reviewQuiz,...(l.guidedPractice||[])].filter(q=>q.difficulty===d);
+ const seenQ=new Set(S.seenQuestions||[]);
+ const fresh=qs=>shuffle(qs).sort((a,b)=>(seenQ.has(a.id)?1:0)-(seenQ.has(b.id)?1:0));
+ if(scope==='guided'){const pool=fresh(byDiff(S.level==='advanced'?'advanced':S.level));
+  const fallback=fresh([...l.reviewQuiz,...(l.guidedPractice||[])].filter(q=>RANK[q.difficulty]<=RANK[S.level]));
+  return (pool.length?pool:fallback).slice(0,4).map(q=>fromItem(q,l.namePt))}
+ /* Dificuldade governa o conjunto: básico nunca recebe advanced;
+    avançado sempre recebe advanced. Rodízio: pergunta não vista primeiro. */
+ const quotas=S.level==='basic'?[['basic',6],['intermediate',6]]
+  :S.level==='intermediate'?[['intermediate',4],['basic',2],['advanced',0]]
+  :[['advanced',3],['intermediate',2],['basic',1]];
+ const chosen=[],used=new Set();
+ const take=(d,n)=>{for(const q of fresh(byDiff(d))){
+   if(chosen.length>=6||n<=0)break;
+   if(!used.has(q.id)){used.add(q.id);chosen.push(q);n--}}};
+ for(const [d,n] of quotas)take(d,n);
+ if(chosen.length<6)for(const d of ['basic','intermediate','advanced'])
+  if(S.level!=='basic'||d!=='advanced')take(d,6-chosen.length);
+ const ordered=chosen.sort((a,b)=>RANK[a.difficulty]-RANK[b.difficulty]);
+ S.seenQuestions=[...(S.seenQuestions||[]),...ordered.map(q=>q.id)].slice(-300);save();
+ return ordered.slice(0,6).map(q=>fromItem(q,l.namePt))}
 export async function keepQuiz(){await loadAllLessons();const pool=[];
  const allowed=S.level==='basic'?['present-simple','present-continuous','past-simple','going-to']
   :S.level==='intermediate'?['present-simple','present-continuous','present-perfect','past-simple','past-continuous','future-simple','going-to','modals']:null;
  for(const l of Object.values(D.lessons)){if(allowed&&!allowed.includes(l.id))continue;
-  for(const q of l.reviewQuiz)if(diffs().includes(q.difficulty))pool.push(fromItem(q,'Revisão rápida • '+l.namePt))}
+  for(const q of l.reviewQuiz)if(diffs().includes(q.difficulty))pool.push(fromItem(q,'Treino rápido • '+l.namePt))}
  if(S.level!=='basic')for(const m of D.micro)pool.push(microItem(m));
  return shuffle(pool).slice(0,6)}
 
@@ -157,7 +163,8 @@ export function verbQuestion(v,tab,kind='mc'){
   const synIds=v.synonyms||[];
   const synBases=synIds.map(id=>D.prep.find(p=>p.id===id)?.base).filter(Boolean);
   const blanked=String(v.exEn||'').replace(new RegExp('\\b'+v.base.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'),'___');
-  const prompt=blanked.includes('___')?blanked:'Complete com a combinação que significa “'+v.pt+'”: I ___ .';
+  const sentence=blanked.includes('___')?blanked:'I ___ .';
+  const prompt='Complete com a combinação que significa “'+v.pt+'”: '+sentence;
   const distractors=shuffle(D.prep.filter(p=>p.id!==v.id&&!synIds.includes(p.id)
    &&!synBases.includes(p.base))).slice(0,3).map(p=>p.base);
   return{id:v.id,kind,prompt,answer:v.base,
@@ -188,9 +195,9 @@ export function verbQuestion(v,tab,kind='mc'){
   label:TAB_LABEL[tab],tries:0};
 }
 export function verbQuestions(verbs,tab){
- const qs=[];
- for(const v of verbs){qs.push(verbQuestion(v,tab,'mc'));qs.push(verbQuestion(v,tab,'typed'))}
- return shuffle(qs).slice(0,6);
+ const mc=shuffle(verbs.map(v=>verbQuestion(v,tab,'mc')));
+ const typed=shuffle(verbs.map(v=>verbQuestion(v,tab,'typed')));
+ return [...mc,...typed].slice(0,6);
 }
 /* Ids válidos completos para o prune, incluindo verbo+aba (go-past). */
 export function validSrsIds(){
@@ -242,7 +249,7 @@ export function startQuiz(qs,{mode:m,form=null,reviewMode=false,done=null,format
  quiz=qs;idx=0;score=0;xpEarned=0;mode=m;formId=form;review=reviewMode;onDone=done;
  forcedFormat=format;finished=false;
  sessionId='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
- skill=startSkill(S.level);
+ skill=Math.max(startSkill(S.level),Math.min(S.skill||0,skillCap()));
  lastFocus=openDialog($('quiz'),$('quiz'));
  show()}
 const cleanFull=q=>String(q.full||'').replace(/\s+/g,' ').trim();
@@ -250,6 +257,7 @@ const buildable=q=>{const f=cleanFull(q);const w=f.replace(/[.,!?;:"]/g,'').spli
  return w.length>=3&&w.length<=9&&!/[A-Z]:|\//.test(f)};
 const producible=q=>buildable(q)&&!!String(q.pt||'').trim()&&!/\(|\//.test(cleanFull(q));
 export const startSkill=level=>level==='advanced'?2:level==='intermediate'?1:0;
+export const skillCap=(level=S.level)=>level==='basic'?2:level==='intermediate'?4:5;
 /* Escada: 0 escolha, 1 digitar, 2 montar, 3 ouvir, 4 escrever, 5 falar. */
 export const nextSkill=(sk,correct,firstTry)=>correct&&firstTry?Math.min(5,sk+1):!correct?Math.max(0,sk-1):sk;
 export function pickFormatFor(sk,q,canSpeak=false){
@@ -270,7 +278,7 @@ function show(){const q=quiz[idx];
  const bar=$('qProgress');if(bar){bar.max=100;bar.value=Math.round(idx/quiz.length*100)}
  $('qcount').textContent=(idx+1)+' de '+quiz.length;
  q.format=pickFormat(q);built=[];listenShown=false;
- let h=`<span class="tag">${esc(q.label||'Prática')}</span>${pronLegendHtml()}`;
+ let h=`<span class="tag">${esc(q.label||'Prática')}</span>${idx===0?pronLegendHtml():''}`;
  if(q.format==='write'){
   h+=`<p class="q-prompt">Escreva em inglês:</p><p class="q-prompt">${esc(q.pt)}</p>
   <label for="typed">Sua frase em inglês</label><input id="typed" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Digite a frase inteira">
@@ -425,7 +433,7 @@ const XP_REASON={'repeat-item':'Este item já rendeu XP hoje.',
  review:'Revisão livre, sem XP.'};
 function handle(q,correct,attempted){
  let award={gained:0,reason:review?'review':'no-xp',goalJustMet:false};
- if(correct){score++;skill=nextSkill(skill,true,!q.tries);
+ if(correct){score++;skill=Math.min(skillCap(),nextSkill(skill,true,!q.tries));S.skill=skill;
   recordSrs(q.id,q.tries?'hard':'correct');
   if(!review){award=awardXp({itemId:q.id,firstTry:!q.tries,sessionId});
    xpEarned+=award.gained;
@@ -453,7 +461,7 @@ function handle(q,correct,attempted){
   ${award.goalJustMet?`<p class="${S.noConfetti?'':'goal-done'}"><span class="tag">Meta de hoje cumprida: ${progressSummary().dailyGoal} XP</span></p>`:''}
   ${!correct&&!['write','speak','listen','build'].includes(q.format)?`<p>A resposta certa é <strong lang="en">${esc(q.answer)}</strong>.</p>`:''}
   <p class="q-prompt" lang="en">${esc(q.full)}</p>${sentencePron(q.full)}<p>${esc(q.pt)}</p>
-  <p>${q.explanation||''}</p>${pronCue(q.answer)}
+  <p>${safeHtml(q.explanation||'')}</p>${pronCue(q.answer)}
   <div class="actions">${speaker(q.full)}</div></div>
   <div class="actions"><button class="btn-primary" data-action="next-q">Continuar</button>
   <button class="btn-soft" data-action="report-q" aria-expanded="false">Reportar erro nesta pergunta</button></div>
@@ -483,8 +491,6 @@ export function next(){idx++;if(idx<quiz.length)return show();
   <h2>Você fez ${score} de ${quiz.length}</h2>${completion}${remaining}
   <p>${review?'Revisão livre, sem XP.':'+'+xpEarned+' XP • Total: '+sum.xp+' XP'}</p>
   <p>Sequência: ${sum.streak} ${sum.streak===1?'dia':'dias'}</p>
-  ${progressBar(sum.xpInLevel,100,'Pontos para o próximo marco')}
-  <p class="muted">${sum.xpInLevel} de 100 pontos para o próximo marco</p>
   <div class="actions"><button class="btn-primary" data-action="finish-quiz">Continuar</button></div></div>`;
  announce('Fim do exercício. Você fez '+score+' de '+quiz.length);
  document.querySelector('[data-action="finish-quiz"]')?.focus()}

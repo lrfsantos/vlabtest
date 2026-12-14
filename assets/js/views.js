@@ -1,8 +1,8 @@
-import {esc,shuffle,icon,progressBar} from './utils.js?v=23';
-import {D,allForms,loadLesson,curriculumLevels,curriculumPath,lessonMeta} from './data.js?v=23';
-import {S,today,last7Days,progressSummary,isLessonCompleted,isLessonStudied,lessonState} from './store.js?v=23';
-import {speaker,pronCue,sentencePron,canRecognize,pronForForm,pronLegendHtml} from './speech.js?v=23';
-import {levelProgress,currentLevel,nextInPath} from './study.js?v=23';
+import {esc,safeHtml,fold,shuffle,icon,progressBar} from './utils.js?v=24';
+import {D,allForms,loadLesson,curriculumLevels,curriculumPath,lessonMeta} from './data.js?v=24';
+import {S,today,last7Days,progressSummary,isLessonCompleted,isLessonStudied,lessonState} from './store.js?v=24';
+import {speaker,pronCue,sentencePron,canRecognize,pronForForm,pronLegendHtml} from './speech.js?v=24';
+import {levelProgress,currentLevel,nextInPath} from './study.js?v=24';
 /* Concluída ≠ estudada: só o quiz da lição com ≥2/3 conclui. */
 export const lessonDone=id=>isLessonCompleted(id);
 export const lessonStudied=id=>isLessonStudied(id);
@@ -41,8 +41,9 @@ export function home(){const nxt=nextLesson(),done=allForms().filter(f=>lessonDo
  </section>
  <div class="grid mt-1">
   <a class="lesson-row" href="#/dia/pres"><span><strong>Verbos de hoje</strong><small>3 verbos para estudar e praticar</small></span>${icon('chevron')}</a>
-  <button class="lesson-row text-left" data-action="keep"><span><strong>Revisão rápida</strong><small>6 perguntas da sua dificuldade</small></span>${icon('chevron')}</button>
+  <button class="lesson-row text-left" data-action="keep"><span><strong>Treino rápido</strong><small>6 perguntas da sua dificuldade</small></span>${icon('chevron')}</button>
   ${sum.srsBatchCount?`<a class="lesson-row" href="#/erros"><span><strong>Revisão de hoje</strong><small>${sum.srsBatchCount} ${sum.srsBatchCount===1?'item':'itens'} para hoje${sum.srsRemaining?` • ${sum.srsRemaining} ${sum.srsRemaining===1?'fica':'ficam'} para os próximos dias`:''}</small></span>${icon('chevron')}</a>`:''}
+  <a class="lesson-row" href="#/tabela"><span><strong>Tabela de irregulares</strong><small>Base, passado e particípio para consultar e imprimir</small></span>${icon('chevron')}</a>
   <a class="lesson-row" href="#/licoes"><span><strong>Todas as lições</strong><small>${total} lições em ${curriculumLevels().length} níveis, na ordem de estudo</small></span>${icon('chevron')}</a>
  </div>`}
 /* Lista agrupada pelo mapa de níveis, na ordem de estudo recomendada.
@@ -64,11 +65,11 @@ function levelHtml(prog,forms){
  <p class="muted">${esc(level.desc)}</p></div><span class="tag">${done} de ${total} concluídas</span></div>
  ${progressBar(done,total,'Progresso no nível '+level.name)}
  <div class="grid mt-1">${rows}</div></section>`}
-export function lessonsPage(q=''){const query=q.trim().toLowerCase();
+export function lessonsPage(q=''){const query=fold(q.trim());
  const forms=allForms(),byId=new Map(forms.map(f=>[f.id,f]));
  const prog=levelProgress(curriculumLevels(),curriculumPath('verbs'),doneIds(),'verbs')
   .map(g=>({...g,forms:g.items.map(p=>byId.get(p.id)).filter(Boolean)
-   .filter(f=>!query||(f.name+' '+formPt(f)+' '+(f.level?f.level.name:'')).toLowerCase().includes(query))}))
+   .filter(f=>!query||fold(f.name+' '+formPt(f)+' '+(f.level?f.level.name:'')).includes(query))}))
   .filter(g=>g.forms.length);
  return `<h1>Lições</h1><p class="muted">Na ordem de estudo recomendada, do Nível 1 ao Nível 4. Você pode abrir qualquer lição.</p>
  <label for="lessonSearch">Buscar lição</label>
@@ -81,18 +82,20 @@ export async function lessonPage(id){const l=await loadLesson(id);S.form=id;cons
  const pre=(meta&&meta.prerequisites||[]).map(pid=>allForms().find(f=>f.id===pid)).filter(Boolean);
  const rows=a=>(a||[]).map(x=>`<p><strong>${esc(x.pt||x.section||'')}</strong></p>${x.pattern?`<p class="tag" lang="en">${esc(x.pattern)}</p>`:''}${x.example?ex(x.example,''):''}${(x.examples||[]).map(e=>ex(e.en,e.pt)).join('')}`).join('');
  return `<p><a href="#/licoes">${icon('arrowLeft')} Todas as lições</a></p><section class="card hero">${meta?`<span class="lesson-index" aria-hidden="true">${meta.order}</span>`:''}
- <span class="tag">${esc(l.namePt)}</span>${meta&&meta.level?` <span class="tag">Nível ${meta.level.order} • ${esc(meta.level.name)} • Lição ${meta.order} de ${total}</span>`:''}<h1 lang="en">${esc(l.name)}</h1><p>${esc(l.summaryPt)}</p>
+ ${meta&&meta.level?`<span class="tag">Nível ${meta.level.order} • ${esc(meta.level.name)} • Lição ${meta.order} de ${total}</span>`:''}<h1>${esc(l.namePt)}</h1><p class="en-name" lang="en">${esc(l.name)}</p><p>${esc(l.summaryPt)}</p>
  ${pre.length?`<p class="muted">Antes desta: ${pre.map(f=>`<a href="#/licao/${f.id}">${esc(formPt(f))}</a>${lessonDone(f.id)?' (concluída)':lessonStudied(f.id)?' (estudada)':''}`).join(' • ')}</p>`:''}
  ${done?'<p><span class="tag">Lição concluída</span></p>':studied?'<p><span class="tag">Estudada</span> <span class="muted">Pratique e acerte pelo menos 2/3 para concluir.</span></p>':''}
  ${l.aux?`<p>Forma-chave: <strong lang="en">${esc(l.aux)}</strong></p>`:''}
  <div class="actions">${done||studied
   ?`<button class="btn-primary" data-action="quiz-lesson" data-id="${l.id}">Praticar</button>
-    <button class="btn-soft" data-action="study-lesson">Estudar a lição</button>`
-  :`<button class="btn-primary" data-action="study-lesson">${icon('play')} Estudar a lição</button>
+    <button class="btn-soft" data-action="study-lesson" data-id="${l.id}">Estudar a lição</button>`
+  :`<button class="btn-primary" data-action="study-lesson" data-id="${l.id}">${icon('play')} Estudar a lição</button>
     <button class="btn-soft" data-action="quiz-lesson" data-id="${l.id}">Praticar</button>`}</div></section>
  ${pronLegendHtml()}
  <div class="lesson-cols" id="lessonStudy" tabindex="-1" aria-label="Estudo da lição"><div>
+ ${acc('Só o essencial',true,`<p>${esc(l.summaryPt)}</p>${(l.examples||[]).slice(0,2).map(e=>ex(e.en,e.pt)).join('')}`)}
  ${acc('Quando usar',true,(l.meaningUses||[]).map(u=>`<p><strong>${esc(u.pt)}</strong></p>${ex(u.en,u.enPt)}`).join(''))}
+ ${acc('Exemplos',true,(l.examples||[]).map(e=>ex(e.en,e.pt)).join(''))}
  ${acc('Como montar as frases',true,rows(l.formation))}
  ${acc('Quem faz a ação',false,rows(l.subjectAgreement))}
  ${acc('Como escrever',false,rows(l.spelling))}
@@ -102,20 +105,18 @@ export async function lessonPage(id){const l=await loadLesson(id);S.form=id;cons
    ?`<p><span class="tag">Também correto</span> <strong>${esc(e.pt)}</strong></p><p><span class="right-line" lang="en">${esc(e.wrong)}</span><br>Prefira aqui: <span class="right-line" lang="en">${esc(e.right)}</span></p>`
    :`<p><strong>${esc(e.pt)}</strong></p><p><span class="wrong-line" lang="en">${esc(e.wrong)}</span><br><span class="right-line" lang="en">${esc(e.right)}</span></p>`).join(''))}
  ${acc('Não confunda',false,(l.contrast||[]).map(c=>`<p>${esc(c.pt)}</p>${c.en?ex(c.en,c.enPt):''}`).join(''))}
- ${acc('Exemplos',true,(l.examples||[]).map(e=>ex(e.en,e.pt)).join(''))}
- ${acc('Prática guiada',false,(l.guidedPractice||[]).map((q,i)=>`<p lang="en"><strong>${esc(q.prompt)}</strong></p><p class="muted">${esc(q.pt||'')}</p>
+ ${acc('Confira respostas',false,(l.guidedPractice||[]).map((q,i)=>`<p lang="en"><strong>${esc(q.prompt)}</strong></p><p class="muted">${esc(q.pt||'')}</p>
    <button class="chip" data-action="reveal" data-i="${i}" aria-expanded="false">Ver resposta</button>
-   <p id="reveal-${i}" hidden><strong lang="en">${esc(q.answer)}</strong> — ${q.explanation||''}</p>`).join(''))}
+   <p id="reveal-${i}" hidden><strong lang="en">${esc(q.answer)}</strong> — ${safeHtml(q.explanation||'')}</p>`).join(''))}
  </div></div>
- <section class="card mt-1"><h2>Praticar</h2>
- <p class="muted">Depois de estudar, pratique para ganhar XP.</p>
- <div class="actions"><button class="btn-primary" data-action="quiz-lesson" data-id="${l.id}">Praticar</button>
- <button class="btn-soft" data-action="quiz-guided" data-id="${l.id}">Prática guiada</button></div>
+ <section class="card mt-1"><h2>Produzir frases</h2>
+ <p class="muted">Depois de estudar e praticar, escreva ou fale frases inteiras.</p>
+ <div class="actions"><button class="btn-soft" data-action="quiz-guided" data-id="${l.id}">Prática guiada</button></div>
  <div class="actions"><button class="btn-soft" data-action="quiz-write" data-id="${l.id}">${icon('pencil')} Escrever frases</button>
  ${canRecognize()?`<button class="btn-soft" data-action="quiz-speak" data-id="${l.id}">${icon('mic')} Falar frases</button>`:''}</div></section>`}
 export function verbsPage(q='',cat='Todos'){const cats=['Todos','Irregulares',...new Set(D.verbs.map(v=>v.cat).filter(Boolean))];
  const list=D.verbs.filter(v=>(cat==='Todos'||(cat==='Irregulares'?v.irr:v.cat===cat))&&
-  (!q||[v.base,v.pt,v.past,v.part,v.exEn].join(' ').toLowerCase().includes(q.toLowerCase())));
+  (!q||fold([v.base,v.pt,v.past,v.part,v.exEn].join(' ')).includes(fold(q))));
  return `<h1>Explorar verbos</h1><p class="muted">Busque em inglês ou português. Toque em um verbo para ver tudo.</p>
  <label for="verbSearch">Buscar verbo</label><input id="verbSearch" type="search" value="${esc(q)}" placeholder="Ex.: go, comer, have" autocomplete="off">
  <div class="seg my-1" role="group" aria-label="Categoria">${cats.map(c=>`<button data-action="verb-cat" data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}</div>
@@ -133,7 +134,7 @@ export function verbSheet(v){const coll=D.colloc[v.id]||[],tip=D.brTips[v.id];
  ${D.stative.includes(v.id)?'<span class="tag">verbo de estado: quase nunca -ing</span>':''}</p>
  ${formBoxes(v)}
  ${v.pronNote?`<p class="muted">${esc(v.pronNote)}</p>`:''}
- ${ex(v.exEn,v.exPt)}${tip?`<div class="example"><strong>Dica para brasileiros:</strong> ${tip}</div>`:''}
+ ${ex(v.exEn,v.exPt)}${tip?`<div class="example"><strong>Dica para brasileiros:</strong> ${safeHtml(tip)}</div>`:''}
  ${pronLegendHtml()}
  ${coll.length?`<h3>Combinações úteis</h3><p>${coll.map(c=>`<span class="tag" lang="en">${esc(c)}</span>`).join(' ')}</p>`:''}
  <div class="actions"><button class="btn-soft" data-action="verb-prev" data-id="${v.id}">${icon('arrowLeft')} Anterior</button>
@@ -151,7 +152,8 @@ export function newRound(tab){const src=tab==='prep'?D.prep:D.verbs;
  try{sessionStorage.setItem(tab==='prep'?'verb-lab-v36-round-prep':'verb-lab-v36-round',JSON.stringify({date:today,ids:picks.map(v=>v.id)}))}catch{}
  return picks}
 export function dailyPage(tab='pres',idx=0){const round=dailyRound(tab),v=round[Math.min(idx,2)];
- const tabs=Object.entries(TABS).map(([id,[n]])=>`<a class="chip chip-link" href="#/dia/${id}"${id===tab?' aria-current="page"':''}>${n}</a>`).join(' ');
+ const allowed=S.tabs&&S.tabs.length?S.tabs:Object.keys(TABS);
+ const tabs=Object.entries(TABS).filter(([id])=>allowed.includes(id)).map(([id,[n]])=>`<a class="chip chip-link" href="#/dia/${id}"${id===tab?' aria-current="page"':''}>${n}</a>`).join(' ');
  const body=tab==='prep'?`<p class="big-verb" lang="en">${esc(v.base)}</p><p>${pronCue(v.base)} <strong>${esc(v.pt)}</strong></p>${ex(v.exEn,v.exPt)}`
  :`<p class="big-verb" lang="en">${esc(v.base)}</p><p>${pronCue(v.base)} <strong>${esc(v.pt)}</strong> ${v.irr?'<span class="tag">irregular</span>':'<span class="tag">regular</span>'}</p>
    ${formBoxes(v)}${v.pronNote?`<p class="muted">${esc(v.pronNote)}</p>`:''}${ex(v.exEn,v.exPt)}`;
@@ -173,7 +175,7 @@ export function errorsPage(){const sum=progressSummary();
  return `<h1>Revisar</h1><section class="card hero"><h2>${title}</h2><p>${body}</p>
  ${sum.srsBatchCount?'<div class="actions"><button class="btn-primary" data-action="quiz-missed">Revisar agora</button></div>':''}
  ${sum.srsFuture?'<div class="actions"><button class="btn-soft" data-action="quiz-future">Praticar os próximos ('+sum.srsFuture+')</button></div>':''}
- <div class="actions"><button class="btn-soft" data-action="keep">Revisão rápida • 6 perguntas</button></div></section>`}
+ <div class="actions"><button class="btn-soft" data-action="keep">Treino rápido • 6 perguntas</button></div></section>`}
 export function chartPage(){const rows=D.verbs.filter(v=>v.irr).map(v=>`<tr><td lang="en"><strong>${esc(v.base)}</strong></td><td lang="en">${esc(v.pastFull||v.past)}</td><td lang="en">${esc(v.part)}</td><td>${esc(v.pt)}</td></tr>`).join('');
  return `<h1>Tabela de irregulares</h1><p class="muted">${D.verbs.filter(v=>v.irr).length} verbos irregulares.</p>
  <div class="actions no-print"><button class="btn-primary" data-action="print">Imprimir / salvar PDF</button></div>

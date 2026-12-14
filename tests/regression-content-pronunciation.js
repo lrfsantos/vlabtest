@@ -212,7 +212,7 @@ ok('v21 frase: hard work, heard word', sp('Hard work, heard word.') === 'HÁRD U
 ok('P0-19 decimal 3.5 = three point five', /THRÍI PÓINT FÁIV/.test(sp('It costs 3.5 dollars.')), sp('It costs 3.5 dollars.'));
 ok('P0-19 São Paulo não quebra a linha', /SÁU PÁU-lou/.test(sp('She is in São Paulo today.')), sp('She is in São Paulo today.'));
 
-/* ---------- rodada de pronúncia ?v=23: regras travadas ---------- */
+/* ---------- rodada de pronúncia ?v=24: regras travadas ---------- */
 section('Pronúncia v20/v21: vozeamento, GU, acentos, ÉÉ, sons brasileiros, homófonos');
 ok('v20 gives vozeado GUÊVZ (não GUÊVS)', pron.gives === 'GUÊVZ', pron.gives);
 ok('v20 -s final após vozeada não é S seco em gives/lives/has',
@@ -338,20 +338,20 @@ ok('v22 convenção nas novas: Â câmera, Ó porta, Ê/ÍI, Û/ÚU, TH/DH',
 ok('v22 frase com palavras novas tem linha de pronúncia',
   sp('My husband is in the bedroom.').includes('HÂZ-bând'), sp('My husband is in the bedroom.'));
 
-/* ---------- ?v=23: comparação brasileira visível onde a pronúncia aparece ---------- */
-section('v23 descoberta da pronúncia: comparação curta + legenda na lição/quiz');
+/* ---------- ?v=24: comparação brasileira visível onde a pronúncia aparece ---------- */
+section('v24 descoberta da pronúncia: comparação curta + legenda na lição/quiz');
 const busHtml=speech.sentencePron('She goes to school by bus.');
-ok('v23 frase mostra comparação curta derivada da legenda (Â de câmara)',
-  busHtml.includes('pron-help') && strip(busHtml).includes('Â = â de câmara'), strip(busHtml));
-ok('v23 pronHelp só símbolos presentes, sem duplicar É dentro de ÉÉ',
+ok('v24 frase mostra comparação curta derivada da legenda (Â de câmera)',
+  busHtml.includes('pron-help') && strip(busHtml).includes('Â = â de câmera'), strip(busHtml));
+ok('v24 pronHelp só símbolos presentes, sem duplicar É dentro de ÉÉ',
   strip(speech.pronHelp('MÉÉN')).includes('ÉÉ = é longo de pé') &&
   !/(^|· )É =/.test(strip(speech.pronHelp('MÉÉN'))));
-ok('v23 legenda completa acessível por summary visível',
+ok('v24 legenda completa acessível por summary visível',
   speech.pronLegendHtml().includes('<summary>Como ler a pronúncia') &&
   (speech.pronLegendHtml().match(/<li>/g)||[]).length===brTips['+legend'].length);
 const viewsSrc=fs.readFileSync(path.join(ROOT,'assets/js/views.js'),'utf8');
 const quizSrc=fs.readFileSync(path.join(ROOT,'assets/js/quiz.js'),'utf8');
-ok('v23 lição e quiz exibem Como ler a pronúncia sem caçar em Ajuda',
+ok('v24 lição e quiz exibem Como ler a pronúncia sem caçar em Ajuda',
   /lessonPage[\s\S]*pronLegendHtml\(\)[\s\S]*lesson-cols/.test(viewsSrc) &&
   /function show\(\)[\s\S]*pronLegendHtml\(\)/.test(quizSrc));
 

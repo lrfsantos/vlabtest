@@ -1,9 +1,9 @@
-import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=23';
-import {D,loadData,loadAllLessons} from './data.js?v=23';
-import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,isLessonStudied,lessonState,today} from './store.js?v=23';
-import {speak} from './speech.js?v=23';
-import * as V from './views.js?v=23';
-import * as Q from './quiz.js?v=23';
+import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=24';
+import {D,loadData,loadAllLessons} from './data.js?v=24';
+import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,exportProgress,importProgress} from './store.js?v=24';
+import {speak} from './speech.js?v=24';
+import * as V from './views.js?v=24';
+import * as Q from './quiz.js?v=24';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
 let verbQ='',verbCat='Todos',lessonQ='',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';
@@ -23,8 +23,6 @@ function optionsPage(){const seg=(name,opts,cur)=>`<div class="seg" role="group"
  <div class="option-row"><div><h2>Tamanho do texto</h2><p class="muted">Também fica no topo: A− e A+.</p></div>
  <div class="seg"><button data-action="ts-down">A− menor</button><button data-action="ts-up">A+ maior</button><button data-action="ts-reset">Tamanho normal</button></div></div>
  <div class="option-row"><div><h2>Tema</h2></div>${seg('theme',[['auto','Automático'],['light','Claro'],['dark','Escuro'],['contrast','Alto contraste']],S.theme)}</div>
- <div class="option-row"><div><h2>Fundo das telas</h2><p class="muted">Reduza se o fundo transparente atrapalhar a leitura.</p></div>
- ${seg('transparency',[['auto','Automático'],['reduced','Mais sólido']],S.transparency)}</div>
  <div class="option-row"><div><h2>Espaçamento</h2></div>${seg('spacing',[['normal','Normal'],['roomy','Amplo']],S.spacing||'normal')}</div>
  </section>
  <section class="card mt-1"><h2>Para professores</h2>
@@ -36,6 +34,9 @@ function optionsPage(){const seg=(name,opts,cur)=>`<div class="seg" role="group"
  <div class="actions">
  ${deferredInstall?'<button class="btn-primary" data-action="install">Instalar o app</button>':''}
  <a class="btn-soft" href="#/ajuda">Ajuda e guia</a>
+ <button class="btn-soft" data-action="export-progress">Exportar progresso</button>
+ <label class="btn-soft" for="importFile">Importar progresso</label>
+ <input id="importFile" type="file" accept="application/json,.json" hidden>
  <button class="btn-soft" data-action="reset">Apagar meu progresso</button></div>
  <p class="muted">Verb Lab • estudo livre e não comercial • progresso salvo só neste aparelho.</p></section>`}
 const PAGE_TITLES={inicio:'Início',licoes:'Lições',licao:'Lição',verbos:'Verbos',dia:'Verbos de hoje',
@@ -51,8 +52,7 @@ async function route({focus=false}={}){const h=(location.hash||'#/inicio').repla
   else if(page==='licoes'){main.innerHTML=V.lessonsPage(lessonQ);
    const inp=$('lessonSearch');inp.addEventListener('input',()=>{lessonQ=inp.value;const pos=inp.selectionStart;route().then(()=>{const n=$('lessonSearch');n.focus();n.setSelectionRange(pos,pos)})})}
   else if(page==='licao'){main.innerHTML='<div class="loading">Carregando lição…</div>';
-   main.innerHTML=await V.lessonPage(a);
-   if(!isLessonStudied(a)||lessonState(a).lastDate!==today)recordStudy(a)}
+   main.innerHTML=await V.lessonPage(a)}
   else if(page==='verbos'){main.innerHTML=V.verbsPage(verbQ,verbCat);
    const inp=$('verbSearch');inp.addEventListener('input',()=>{verbQ=inp.value;const pos=inp.selectionStart;route().then(()=>{const n=$('verbSearch');n.focus();n.setSelectionRange(pos,pos)})})}
   else if(page==='dia')main.innerHTML=V.dailyPage(a||'pres',parseInt(b||'0',10)||0);
@@ -96,7 +96,8 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  else if(a==='submit-typed')Q.submitTyped();
  else if(a==='build-word')Q.buildWord(parseInt(el.dataset.i,10));
  else if(a==='build-remove')Q.buildRemove(parseInt(el.dataset.pos,10));
- else if(a==='study-lesson'){const s=$('lessonStudy');if(s){s.scrollIntoView({behavior:'smooth',block:'start'});s.focus({preventScroll:true})}}
+ else if(a==='study-lesson'){recordStudy(el.dataset.id);V.header();
+  const s=$('lessonStudy');if(s){s.scrollIntoView({behavior:'smooth',block:'start'});s.focus({preventScroll:true})}}
  else if(a==='build-undo')Q.buildUndo();
  else if(a==='submit-build')Q.submitBuild();
  else if(a==='listen-show')Q.listenShow();
@@ -122,6 +123,10 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
   if(!t.length)return toast('Escolha pelo menos uma área');
   const url=location.origin+location.pathname+'?tabs='+t.join(',');
   navigator.clipboard?.writeText(url).then(()=>toast('Link copiado!'),()=>toast(url))}
+ else if(a==='export-progress'){const blob=new Blob([exportProgress()],{type:'application/json'});
+  const aEl=document.createElement('a');aEl.href=URL.createObjectURL(blob);
+  aEl.download='verb-lab-progresso.json';aEl.click();URL.revokeObjectURL(aEl.href);
+  toast('Progresso exportado. Guarde o arquivo.')}
  else if(a==='reset'){if(confirm('Apagar XP, sequência e escolhas deste aparelho?')){resetProgress();location.reload()}}
 });
 document.addEventListener('keydown',e=>{
@@ -131,6 +136,15 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(!$('quiz').hidden)Q.quit();else if(!$('sheet').hidden)closeSheet()}});
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
 addEventListener('hashchange',()=>route({focus:true}));
+let saveWarned=false;
+addEventListener('verb-lab-save-failed',()=>{if(!saveWarned){saveWarned=true;
+ toast('Não consegui salvar o progresso neste aparelho. Libere espaço ou saia do modo privado.')}});
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='importFile'||!e.target.files?.[0])return;
+ const r=importProgress(await e.target.files[0].text());
+ toast(r.ok?'Progresso importado.':r.error);
+ if(r.ok)location.reload();
+});
 (async()=>{applyPrefs();
  /* Estado síncrono no cabeçalho: sem flash de 0 XP. Badge só após o prune. */
  V.header(false);
@@ -142,7 +156,5 @@ addEventListener('hashchange',()=>route({focus:true}));
  try{await loadData();
   await route();window.__verbLabBooted=true;
   loadAllLessons().then(()=>{pruneSrs(Q.validSrsIds());V.header()}).catch(()=>{});
-  if(!S.tabs&&!localStorage.getItem('verb-lab-v41-level')&&!localStorage.getItem('verb-lab-v36-level'))
-   setTimeout(()=>openSheet(V.welcomeSheet()),400);
  }catch(e){$('main').innerHTML=`<section class="card"><h1>Não consegui carregar os dados</h1><p>Confira a internet e tente de novo.</p><div class="actions"><button class="btn-primary" data-action="retry-route">Tentar de novo</button></div></section>`}
 })();

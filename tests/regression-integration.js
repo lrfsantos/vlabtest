@@ -1,7 +1,7 @@
 /* Regressão da integração final (quiz/app/views/utils/data).
    Uso: node tests/regression-integration.js
    Cada teste é nomeado pelo P0 da bateria rigorosa que ele protege.
-   Importa com ?v=23, igual ao navegador, para compartilhar a instância de D. */
+   Importa com ?v=24, igual ao navegador, para compartilhar a instância de D. */
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -21,7 +21,7 @@ function eq(actual,expected,label=''){
   throw new Error(label+' esperado '+JSON.stringify(expected)+', veio '+JSON.stringify(actual));
 }
 
-const {D}=await import('../assets/js/data.js?v=23');
+const {D}=await import('../assets/js/data.js?v=24');
 D.verbs=json('data/verbs.json');D.prep=json('data/prep.json');
 D.alt=json('data/alt-forms.json');D.brTips=json('data/br-tips.json');
 D.pron=json('data/pronunciation.json');D.micro=json('data/micro-keep.json');
@@ -170,7 +170,7 @@ await test('P0-7 missedQuiz resolve exemplos e verbo+aba; prune com conjunto com
 await test('P0-10/P0-11 progresso: finishAttempt em todos os modos, recordStudy, meta e reset',()=>{
  ok(quizSrc.includes('finishAttempt({formId,mode,score,total:quiz.length})'),'finishAttempt não cobre os modos');
  ok(!quizSrc.includes('S.lessonsDone[formId]=true'),'conclusão manual sem critério continua');
- ok(appSrc.includes('recordStudy(a)'),'estudar não registra');
+ ok(appSrc.includes('recordStudy(el.dataset.id)'),'estudar não registra');
  ok(appSrc.includes('setDailyGoal(')&&appSrc.includes('data-action="goal"'),'meta não ajustável na UI');
  ok(appSrc.includes('resetProgress()')&&!appSrc.includes('localStorage.clear'),'reset ainda apaga a origem');
  ok(quizSrc.includes('sessionId')&&quizSrc.includes('awardXp({itemId:q.id'),'XP sem sessão/item');

@@ -26,3 +26,14 @@ node tests/content-validation.js
 
 Veja `OVERHAUL.md` para a mescla v39 (live) + v40, paridade de recursos e como publicar.
 
+
+## Estado final (?v=24)
+Rodada corretiva final: combinações com sentido no enunciado, dificuldade governando o quiz com rodízio, teto de formato por nível, estudada só com estudo real, link da turma filtrando, tabela de irregulares na navegação, SRS do dia limpável, exportar/importar progresso, busca sem acento e pronúncia pt-BR com comparações visíveis. Teste: https://lrfsantos.github.io/vlabtest/?v=24 — live: https://lrfsantos.github.io/verb-lab/?v=24.
+
+## Changelog
+- ?v=24: rodada corretiva final e encerramento.
+- ?v=23: comparações de pronúncia visíveis na lição/quiz.
+- ?v=22: dicionário de pronúncia com 1.575 entradas.
+- ?v=21: convenção de pronúncia por sons reais brasileiros pesquisados.
+- ?v=19: partida robusta, sem cache vazio nem carregando eterno.
+- ?v=13: rodada corretiva P0 promovida ao live.

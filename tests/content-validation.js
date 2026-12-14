@@ -204,7 +204,7 @@ else {
 /* ---------- 9. Service worker cache version ---------- */
 section('Service worker');
 const sw = fs.existsSync(path.join(ROOT, 'sw.js')) ? fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8') : '';
-if (/VERSION = 'v23'/.test(sw) && /verb-lab:/.test(sw)) ok('cache versionado e com escopo (v23)');
+if (/VERSION = 'v24'/.test(sw) && /verb-lab:/.test(sw)) ok('cache versionado e com escopo (v24)');
 else bad('sw.js: cache sem versão v41');
 
 
@@ -303,7 +303,7 @@ section('Auditoria de pronúncia');
   else bad('aviso de i final vazou para', vazou.join(', '));
   // escada de formatos alcançável: simulação com a lógica real do quiz
   const quizSrc = fs.readFileSync(path.join(ROOT, 'assets/js/quiz.js'), 'utf8');
-  if (/pool\.length<6/.test(quizSrc) && /startSkill/.test(quizSrc))
+  if (/quotas/.test(quizSrc) && /startSkill/.test(quizSrc) && /skillCap/.test(quizSrc))
     ok('quiz da lição completa 6 perguntas e degrau inicial por nível');
   else bad('escada de formatos pode ficar inalcançável');
 }
@@ -390,8 +390,8 @@ section('Revisão espaçada, produção e reportar erro');
   if (/verb-lab-v41-srs|set\(P,'srs'/.test(storeSrc) && !/set\('verb-lab-v3[56]-','srs'/.test(storeSrc))
     ok('SRS persiste só na chave v41 nova (rollback sem perda de progresso)');
   else bad('SRS persistência');
-  if (/VERSION = 'v23'/.test(sw) && /study\.js\?v=23/.test(sw) && /\?v=23/.test(html) && !/\?v=12/.test(html + sw))
-    ok('assets em ?v=23 e study.js no cache do service worker');
+  if (/VERSION = 'v24'/.test(sw) && /study\.js\?v=24/.test(sw) && /\?v=24/.test(html) && !/\?v=12/.test(html + sw))
+    ok('assets em ?v=24 e study.js no cache do service worker');
   else bad('versão de assets/cache');
   // toda lição tem frases produzíveis suficientes reaproveitando conteúdo
   const producivel = (full, pt) => {
@@ -446,9 +446,9 @@ section('Ouvir no montar, arrastar, reportar ao professor, estudar antes');
   const lessonBlock = viewsSrc.slice(viewsSrc.indexOf('export async function lessonPage'), viewsSrc.indexOf('export function verbsPage'));
   if (/Estudar a primeira lição/.test(homeBlock) && /Estudar a lição/.test(homeBlock) &&
       homeBlock.slice(homeBlock.indexOf('Estudar a primeira lição')).indexOf('btn-primary') < homeBlock.slice(homeBlock.indexOf('Estudar a primeira lição')).indexOf('>Praticar</button>') &&
-      /data-action="study-lesson">\$\{icon\('play'\)\} Estudar a lição/.test(lessonBlock) &&
-      /id="lessonStudy"/.test(lessonBlock) && /<h2>Praticar<\/h2>/.test(lessonBlock) &&
-      lessonBlock.indexOf('id="lessonStudy"') < lessonBlock.indexOf('<h2>Praticar</h2>') &&
+      /data-action="study-lesson" data-id="\$\{l\.id\}">\$\{icon\('play'\)\} Estudar a lição/.test(lessonBlock) &&
+      /id="lessonStudy"/.test(lessonBlock) && /<h2>Produzir frases<\/h2>/.test(lessonBlock) &&
+      lessonBlock.indexOf('id="lessonStudy"') < lessonBlock.indexOf('<h2>Produzir frases</h2>') &&
       /study-lesson/.test(appSrc))
     ok('lição nova: Estudar a lição é o caminho principal, Praticar depois do estudo');
   else bad('fluxo estudar antes de praticar');
@@ -613,7 +613,7 @@ section('Regressões P0 nomeadas');
   const files=['index.html','sw.js',...fs.readdirSync(path.join(ROOT,'assets/js')).map(f=>'assets/js/'+f)];
   const versions=new Set();
   files.forEach(f=>{const s=fs.readFileSync(path.join(ROOT,f),'utf8');[...s.matchAll(/\?v=(\d+)/g)].forEach(m=>versions.add(m[1]));});
-  if(versions.size===1&&versions.has('23'))ok('consistência ?v=23 em index, SW e todos os imports JS');
+  if(versions.size===1&&versions.has('24'))ok('consistência ?v=24 em index, SW e todos os imports JS');
   else bad('consistência ?v=',[...versions].join(','));
 }
 

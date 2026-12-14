@@ -5,6 +5,9 @@ export function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.f
 /* Mantém o apóstrofo: we're (we are) não pode virar were na comparação. */
 export const normalize=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase()
  .replace(/[’‘]/g,"'").replace(/[.,!?;:]/g,'');
+export const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+/* HTML de dados: só <b>/<i> sobrevivem; todo o resto é texto escapado. */
+export const safeHtml=s=>esc(s).replace(/&lt;(\/?)(b|i)&gt;/gi,'<$1$2>');
 /* O toast já é role="status": anunciar de novo duplicaria a leitura. */
 export function toast(m){const t=$('toast');if(!t)return;t.textContent=m;t.classList.add('show');
  clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2800)}

@@ -1,11 +1,11 @@
-import {dayStr} from './utils.js?v=23';
+import {dayStr} from './utils.js?v=24';
 import {scheduleSrs,sanitizeSrs,canonicalSrsId,isValidSrsId,dedupeSrsIds,
  pruneIdMap,srsQueue,isPlainObject,toInt,isValidDateStr,sanitizeDateList,
  evaluateAttempt,recordLessonAttempt,sanitizeLessonProgress,parseScore,
  formatScore,mergeBestScore,meetsCompletion,clampDailyGoal,xpAwardDecision,
  streakFromDays,practicedDaysWithStreak,SRS_DAILY_LIMIT,XP_DAILY_CAP,
  XP_SESSION_CAP,DAILY_GOAL_DEFAULT,DAILY_GOAL_MIN,DAILY_GOAL_MAX}
- from './study.js?v=23';
+ from './study.js?v=24';
 /* Compatibilidade máxima: lê v35/v36 (live v39) e v40, grava em v41
    E espelha o progresso principal de volta em v36/v40, para rollback
    sem perda. Tudo roda no aparelho; sem servidor, conta ou pagamento.
@@ -27,8 +27,11 @@ import {scheduleSrs,sanitizeSrs,canonicalSrsId,isValidSrsId,dedupeSrsIds,
      já marcada é preservada; o critério novo vale daqui em diante.
    Todo campo lido é saneado por tipo: localStorage parcialmente
    corrompido nunca quebra a home nem vira string concatenada. */
-export const P='verb-lab-v41-';
-const OLD=['verb-lab-v36-','verb-lab-v40-','verb-lab-v35-'];
+const IS_TEST=typeof location!=='undefined'&&/\/vlabtest(\/|$)/.test(location.pathname||'');
+export const P=IS_TEST?'verb-lab-test-v41-':'verb-lab-v41-';
+const OLD=IS_TEST?['verb-lab-v41-','verb-lab-v36-','verb-lab-v40-','verb-lab-v35-']
+ :['verb-lab-v36-','verb-lab-v40-','verb-lab-v35-'];
+const MIRRORS=IS_TEST?[]:['verb-lab-v36-','verb-lab-v40-'];
 export const DAILY_GOAL=DAILY_GOAL_DEFAULT;
 export const GOAL_MIN=DAILY_GOAL_MIN;
 export const GOAL_MAX=DAILY_GOAL_MAX;
@@ -36,8 +39,13 @@ export {SRS_DAILY_LIMIT,XP_DAILY_CAP,XP_SESSION_CAP};
 const storageOf=name=>{try{return globalThis[name]||null}catch{return null}};
 const get=(p,k)=>{try{const s=storageOf('localStorage');
  return s?s.getItem(p+k):null}catch{return null}};
+let saveFailed=false;
+export const lastSaveFailed=()=>saveFailed;
 const set=(p,k,v)=>{try{const s=storageOf('localStorage');
- if(s)s.setItem(p+k,String(v))}catch{}};
+ if(!s)throw new Error('sem armazenamento');s.setItem(p+k,String(v));return true}
+ catch{saveFailed=true;
+  try{globalThis.dispatchEvent?.(new Event('verb-lab-save-failed'))}catch{}
+  return false}};
 const parse=(v,f)=>{try{const r=JSON.parse(v??'');return r??f}catch{return f}};
 const hash=str=>{let h=5381;const s=String(str);
  for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;
@@ -227,6 +235,8 @@ export const S={
  transparency:enumOr(get(P,'transparency'),['auto','reduced'],'auto'),
  daily,dailyGoal,practicedDays,
  srs:sanitizeSrs(parse(get(P,'srs'),{}),today),
+ skill:toInt(get(P,'skill'),0,0,5),
+ seenQuestions:dedupeSrsIds(parse(get(P,'seen-questions'),[])).slice(-300),
 };
 if(S.last===today&&!S.daily.practiced){S.daily.practiced=true;
  S.daily.practiceCount=Math.max(1,S.daily.practiceCount)}
@@ -239,8 +249,8 @@ for(const [id,n] of Object.entries(S.wrong))
 /* Sessão da aba: item já registrado nesta sessão não sobe outro estágio
    nem conta de novo; XP por sessão também persiste na aba (recarregar
    a página não zera a trava). */
-const SESSION_SRS_KEY='verb-lab-v41-session-srs';
-const SESSION_XP_KEY='verb-lab-v41-session-xp';
+const SESSION_SRS_KEY=P+'session-srs';
+const SESSION_XP_KEY=P+'session-xp';
 const sessionGet=k=>{try{const s=storageOf('sessionStorage');
  return s?s.getItem(k):null}catch{return null}};
 const sessionSet=(k,v)=>{try{const s=storageOf('sessionStorage');
@@ -281,15 +291,15 @@ function sanitizeState(){
  S.spacing=enumOr(S.spacing,['normal','roomy'],'normal');
  S.transparency=enumOr(S.transparency,['auto','reduced'],'auto');
  S.keep=S.keep===true;S.noConfetti=S.noConfetti===true;
+ S.skill=toInt(S.skill,0,0,5);
+ S.seenQuestions=dedupeSrsIds(S.seenQuestions||[]).slice(-300);
 }
 export function save(){
- sanitizeState();
+ saveFailed=false;sanitizeState();
  const core={seen:JSON.stringify(S.seen),wrong:JSON.stringify(S.wrong),
   xp:String(S.xp),streak:String(S.streak),last:S.last,
   done:JSON.stringify(S.done),level:S.level};
- for(const [k,v] of Object.entries(core)){
-  set(P,k,v);set('verb-lab-v36-',k,v);set('verb-lab-v40-',k,v);
- }
+ for(const [k,v] of Object.entries(core)){set(P,k,v);for(const m of MIRRORS)set(m,k,v)}
  set(P,'lessons-done',JSON.stringify(S.lessonsDone));
  set(P,'lessons-studied',JSON.stringify(S.lessonsStudied));
  set(P,'lesson-progress',JSON.stringify(S.lessonProgress));
@@ -298,20 +308,47 @@ export function save(){
  set(P,'practiced-days',JSON.stringify(S.practicedDays.slice(-400)));
  set(P,'srs',JSON.stringify(S.srs));
  if(S.form)set(P,'form',S.form);set(P,'tab',S.tab);
- if(S.tabs){set(P,'tabs',JSON.stringify(S.tabs));
-  set('verb-lab-v36-','tabs',JSON.stringify(S.tabs))}
- set(P,'keep',S.keep?'1':'0');set('verb-lab-v36-','keep',S.keep?'1':'0');
+ if(S.tabs){set(P,'tabs',JSON.stringify(S.tabs));if(!IS_TEST)set('verb-lab-v36-','tabs',JSON.stringify(S.tabs))}
+ set(P,'keep',S.keep?'1':'0');if(!IS_TEST)set('verb-lab-v36-','keep',S.keep?'1':'0');
  set(P,'no-confetti',S.noConfetti?'1':'0');
  set(P,'transparency',S.transparency);
- for(const k of ['theme','ts','spacing']){
-  set(P,k,S[k]);set('verb-lab-v36-',k,S[k]);set('verb-lab-v40-',k,S[k]);
- }
+ for(const k of ['theme','ts','spacing']){set(P,k,S[k]);for(const m of MIRRORS)set(m,k,S[k])}
  if(S.guide!==null&&S.guide!==undefined)set(P,'guide',S.guide);
  const hashes={};for(const k of CORE)hashes[k]=hash(core[k]);
  for(const k of ['keep','theme','ts','spacing'])
   hashes[k]=hash(k==='keep'?(S.keep?'1':'0'):S[k]);
  if(S.tabs)hashes.tabs=hash(JSON.stringify(S.tabs));
+ set(P,'skill',String(S.skill));
+ set(P,'seen-questions',JSON.stringify(S.seenQuestions));
  set(P,'meta',JSON.stringify({v:1,updatedAt:new Date().toISOString(),hashes}));
+ return !saveFailed;
+}
+export function exportProgress(){
+ save();
+ const data={app:'verb-lab',version:1,exportedAt:new Date().toISOString(),state:{
+  level:S.level,xp:S.xp,streak:S.streak,last:S.last,seen:S.seen,wrong:S.wrong,
+  lessonsDone:S.lessonsDone,lessonsStudied:S.lessonsStudied,
+  lessonProgress:S.lessonProgress,dailyGoal:S.dailyGoal,
+  practicedDays:S.practicedDays,srs:S.srs,skill:S.skill}};
+ return JSON.stringify(data,null,2);
+}
+export function importProgress(text){
+ const data=parse(text,null);
+ if(!isPlainObject(data)||data.app!=='verb-lab'||!isPlainObject(data.state))
+  return{ok:false,error:'Arquivo de progresso inválido.'};
+ const st=data.state;
+ S.level=enumOr(st.level,LEVELS,S.level);
+ S.xp=toInt(st.xp,0,0,10000000);S.streak=toInt(st.streak,0,0,100000);
+ S.last=isValidDateStr(st.last)?st.last:'';
+ S.seen=sanitizeSeen(st.seen);S.wrong=sanitizeWrong(st.wrong);
+ S.lessonsDone=sanitizeBoolMap(st.lessonsDone);
+ S.lessonsStudied=sanitizeBoolMap(st.lessonsStudied);
+ S.lessonProgress=sanitizeProgressMap(st.lessonProgress);
+ S.dailyGoal=clampDailyGoal(st.dailyGoal);
+ S.practicedDays=sanitizeDateList(st.practicedDays);
+ S.srs=sanitizeSrs(st.srs,today);S.skill=toInt(st.skill,0,0,5);
+ const ok=save();
+ return{ok,error:ok?'':'Não consegui salvar neste aparelho.'};
 }
 /* Migração na primeira abertura com progresso existente: grava o merge
    saneado e a assinatura. Usuário novo não grava nada (boas-vindas). */
@@ -333,9 +370,7 @@ export function setPref(k,v){
  else return;
  set(P,k==='noConfetti'?'no-confetti':k,
   k==='noConfetti'||k==='keep'?(S[k]?'1':'0'):S[k]??'');
- if(['theme','ts','spacing'].includes(k)){
-  set('verb-lab-v36-',k,S[k]);set('verb-lab-v40-',k,S[k]);
- }
+ if(['theme','ts','spacing'].includes(k))for(const m of MIRRORS)set(m,k,S[k]);
  if(k==='level'||k==='keep')save();
 }
 export const levelName=()=>({basic:'Começando',intermediate:'Construindo',
@@ -486,7 +521,7 @@ export function recordSrs(id,outcome,opts={}){
  if(!isValidSrsId(id)||!['correct','hard','wrong'].includes(outcome))
   return{id:null,recorded:false,duplicate:false,entry:null};
  const key=canonicalSrsId(id);
- if(sessionRecorded.has(key))
+ if(sessionRecorded.has(key)&&!(outcome!=='wrong'&&S.srs[key]&&S.srs[key].due<=today))
   return{id:key,recorded:false,duplicate:true,
    entry:S.srs[key]||null,wrongCount:S.wrong[key]||0};
  S.srs[key]=scheduleSrs(S.srs[key],outcome,today);
@@ -523,7 +558,8 @@ export function resetProgress(opts={}){
    else keys.push(...Object.keys(store));
   }catch{}
   for(const k of keys)
-   if(typeof k==='string'&&k.startsWith('verb-lab-')){
+   if(typeof k==='string'&&(IS_TEST?k.startsWith(P)
+    :k.startsWith('verb-lab-')&&!k.startsWith('verb-lab-test-'))){
     try{store.removeItem(k);removed.push(k)}catch{}
    }
  };
@@ -537,7 +573,7 @@ export function resetProgress(opts={}){
   done:{date:today,scores:{}},lessonsDone:{},lessonsStudied:{},
   lessonProgress:{},theme:'auto',ts:'1',spacing:'normal',noConfetti:false,
   guide:null,transparency:'auto',dailyGoal:DAILY_GOAL_DEFAULT,
-  daily:sanitizeDaily(null,DAILY_GOAL_DEFAULT),practicedDays:[],srs:{}});
+  daily:sanitizeDaily(null,DAILY_GOAL_DEFAULT),practicedDays:[],srs:{},skill:0,seenQuestions:[]});
  return{removed};
 }
 export const clearProgress=resetProgress;

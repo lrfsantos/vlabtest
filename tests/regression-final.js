@@ -1,0 +1,26 @@
+import fs from 'node:fs';
+let pass=0,fail=0;const ok=(c,m)=>{c?pass++:(fail++,console.log('FAIL',m))};
+const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
+const app=read('assets/js/app.js'),views=read('assets/js/views.js'),quiz=read('assets/js/quiz.js'),
+ store=read('assets/js/store.js'),utils=read('assets/js/utils.js'),server=read('server.js');
+ok(quiz.includes('Complete com a combinação que significa'),'P0 combinações com sentido');
+ok(quiz.includes("item.formats=['mc','typed']"),'P0 micro tradução fora produção');
+ok(!app.includes('recordStudy(a)'),'P0 abrir lição não marca estudada');
+ok(app.includes('recordStudy(el.dataset.id)'),'P0 estudar registra');
+ok(views.includes('allowed.includes(id)'),'P0 tabs filtra');
+ok(views.includes('href="#/tabela"'),'P0 tabela linkada');
+ok(store.includes("outcome!=='wrong'&&S.srs[key]&&S.srs[key].due<=today"),'P0 SRS mesmo dia limpa');
+ok(quiz.includes('quotas')&&quiz.includes('seenQuestions'),'P1 pool dificuldade+rodízio');
+ok(quiz.includes('skillCap'),'P1 teto formato');
+ok(views.includes('Só o essencial'),'P1 camada curta');
+ok(!app.includes('Fundo das telas'),'remover Fundo');
+ok(!quiz.includes('próximo marco'),'remover marco 100');
+ok(!app.includes('welcomeSheet'),'sem boas-vindas antes estudo');
+ok(utils.includes('export const fold')&&views.includes('fold('),'busca sem acento');
+ok(utils.includes('safeHtml'),'allowlist HTML');
+ok(server.includes("127.0.0.1")&&server.includes('startsWith(ROOT'),'server seguro');
+ok(store.includes('verb-lab-test-v41-'),'storage teste separado');
+ok(store.includes('exportProgress')&&store.includes('importProgress'),'export/import');
+ok(store.includes('verb-lab-save-failed'),'aviso salvar');
+console.log(`final ${pass} pass / ${fail} fail`);
+process.exit(fail?1:0);
