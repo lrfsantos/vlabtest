@@ -332,6 +332,26 @@ export const DAILY_GOAL_DEFAULT=20;
 export const DAILY_GOAL_MIN=10;
 export const DAILY_GOAL_MAX=100;
 export const DAILY_GOAL_STEP=5;
+/* Sequência tolerante: 1 moedinha a cada 20 XP ganhos (XP já tem trava
+   anti-farm e tetos), congelamento custa 5 moedinhas, estoque máximo 2.
+   O congelamento cobre dias faltados inteiros; se o buraco é maior que o
+   estoque, nada é gasto e a sequência recomeça — sem punição escondida. */
+export const COIN_PER_XP=20;
+export const FREEZE_PRICE=5;
+export const FREEZE_MAX=2;
+export function coinEarn(xp,watermark){
+ const total=toInt(xp,0,0),mark=Math.min(toInt(watermark,0,0),total);
+ const coins=Math.floor((total-mark)/COIN_PER_XP);
+ return{coins,watermark:mark+coins*COIN_PER_XP};
+}
+export function freezePlan(lastPractice,todayStr,freezes){
+ if(!isValidDateStr(lastPractice)||!isValidDateStr(todayStr))return[];
+ const stock=Math.min(toInt(freezes,0,0),FREEZE_MAX);
+ if(!stock||lastPractice>=addDays(todayStr,-1))return[];
+ const missed=[];let d=addDays(lastPractice,1);
+ while(d<todayStr){missed.push(d);d=addDays(d,1)}
+ return missed.length<=stock?missed:[];
+}
 export const COMPLETING_MODES=['lesson'];
 export const PRACTICE_MODES=['lesson','guided','write','speak','study','keep','missed','future','daily','review'];
 export function completionThreshold(total){

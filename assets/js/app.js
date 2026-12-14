@@ -1,6 +1,6 @@
 import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=25';
 import {D,loadData,loadAllLessons} from './data.js?v=25';
-import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,exportProgress,importProgress} from './store.js?v=25';
+import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,exportProgress,importProgress,buyFreeze} from './store.js?v=25';
 import {speak} from './speech.js?v=25';
 import * as V from './views.js?v=25';
 import * as Q from './quiz.js?v=25';
@@ -26,6 +26,10 @@ function optionsPage(){const seg=(name,opts,cur)=>`<div class="seg" role="group"
  <div class="option-row"><div><h2>Tema</h2></div>${seg('theme',[['auto','Automático'],['light','Claro'],['dark','Escuro'],['contrast','Alto contraste']],S.theme)}</div>
  <div class="option-row"><div><h2>Espaçamento</h2></div>${seg('spacing',[['normal','Normal'],['roomy','Amplo']],S.spacing||'normal')}</div>
  </section>
+ <section class="card mt-1"><h2>Sequência tolerante</h2>
+ <p class="muted">Você ganha 1 moedinha a cada 20 XP. Um congelamento custa ${progressSummary().freezePrice} moedinhas, você guarda no máximo ${progressSummary().freezeMax}, e ele é usado sozinho num dia que você não estudar — viagem, cansaço, imprevisto — sem quebrar a sequência. Se faltar mais dias do que você tem guardado, nada é gasto e a sequência recomeça.</p>
+ <p>Moedinhas: <strong>${progressSummary().coins}</strong> • Congelamentos guardados: <strong>${progressSummary().freezes} de ${progressSummary().freezeMax}</strong></p>
+ <div class="actions"><button class="btn-primary" data-action="buy-freeze" ${progressSummary().coins<progressSummary().freezePrice||progressSummary().freezes>=progressSummary().freezeMax?'disabled':''}>Comprar congelamento por ${progressSummary().freezePrice} moedinhas</button></div></section>
  <section class="card mt-1"><h2>Para professores</h2>
  <p class="muted">Monte um link que abre o app já nas áreas escolhidas.</p>
  ${[['pres','Presente'],['past','Passado'],['part','Particípio'],['prep','Combinações']].map(([id,n])=>
@@ -77,6 +81,10 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
  const a=el.dataset.action;
  if(a==='skip-to-main')$('main').focus({preventScroll:true});
  else if(a==='retry-route')route({focus:true});
+ else if(a==='buy-freeze'){const r=buyFreeze();
+  toast(r.ok?'Congelamento guardado. Ele cobre um dia sem estudar.'
+   :r.reason==='full'?'Você já tem o máximo de congelamentos guardados.'
+   :'Moedinhas insuficientes: um congelamento custa 5.');route()}
  else if(a==='goal'){const r=setDailyGoal(parseInt(el.dataset.value,10));
   toast('Meta de hoje: '+r.goal+' XP');route()}
  else if(a==='speak')speak(el.dataset.text,el,1);

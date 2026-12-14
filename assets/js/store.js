@@ -4,7 +4,8 @@ import {scheduleSrs,sanitizeSrs,canonicalSrsId,isValidSrsId,dedupeSrsIds,
  evaluateAttempt,recordLessonAttempt,sanitizeLessonProgress,parseScore,
  formatScore,mergeBestScore,meetsCompletion,clampDailyGoal,xpAwardDecision,
  streakFromDays,practicedDaysWithStreak,SRS_DAILY_LIMIT,XP_DAILY_CAP,
- XP_SESSION_CAP,DAILY_GOAL_DEFAULT,DAILY_GOAL_MIN,DAILY_GOAL_MAX}
+ XP_SESSION_CAP,DAILY_GOAL_DEFAULT,DAILY_GOAL_MIN,DAILY_GOAL_MAX,
+ COIN_PER_XP,FREEZE_PRICE,FREEZE_MAX,coinEarn,freezePlan}
  from './study.js?v=25';
 /* Compatibilidade máxima: lê v35/v36 (live v39) e v40, grava em v41
    E espelha o progresso principal de volta em v36/v40, para rollback
@@ -35,7 +36,7 @@ const MIRRORS=IS_TEST?[]:['verb-lab-v36-','verb-lab-v40-'];
 export const DAILY_GOAL=DAILY_GOAL_DEFAULT;
 export const GOAL_MIN=DAILY_GOAL_MIN;
 export const GOAL_MAX=DAILY_GOAL_MAX;
-export {SRS_DAILY_LIMIT,XP_DAILY_CAP,XP_SESSION_CAP};
+export {SRS_DAILY_LIMIT,XP_DAILY_CAP,XP_SESSION_CAP,COIN_PER_XP,FREEZE_PRICE,FREEZE_MAX};
 const storageOf=name=>{try{return globalThis[name]||null}catch{return null}};
 const get=(p,k)=>{try{const s=storageOf('localStorage');
  return s?s.getItem(p+k):null}catch{return null}};
@@ -205,6 +206,16 @@ let practicedDays=sanitizeDateList(parse(get(P,'practiced-days'),[]));
 practicedDays=practicedDaysWithStreak(practicedDays,mergedLast,streakAtLast);
 if(daily.practiced&&!practicedDays.includes(today))
  practicedDays=[...practicedDays,today].sort().slice(-400);
+let coins=toInt(get(P,'coins'),0,0,100000);
+let coinXp=toInt(get(P,'coin-xp'),0,0,10000000);
+let freezes=Math.min(toInt(get(P,'freezes'),0,0),FREEZE_MAX);
+let frozenDays=sanitizeDateList(parse(get(P,'frozen-days'),[]));
+/* Uso automático ao abrir: cobre os dias faltados se o estoque alcança. */
+const freezeCover=freezePlan(daily.practiced?today:mergedLast,today,freezes);
+if(freezeCover.length){
+ frozenDays=[...new Set([...frozenDays,...freezeCover])].sort().slice(-400);
+ freezes-=freezeCover.length;
+}
 /* daily de hoje com prática/XP prova prática hoje mesmo se `last`
    ficou em ontem (rollback/corrupção): last e sequência acompanham,
    sem somar de novo na próxima prática. */
@@ -212,8 +223,8 @@ const lastPractice=daily.practiced||mergedLast>today?today:mergedLast;
 const baseStreak=mergedLast===today?streakAtLast
  :mergedLast===yesterday?streakAtLast+(daily.practiced?1:0)
  :daily.practiced?1:0;
-let streak=(lastPractice===today||lastPractice===yesterday)
- ?Math.max(baseStreak,streakFromDays(practicedDays,today)):0;
+let streak=(lastPractice===today||lastPractice===yesterday||frozenDays.includes(yesterday)||frozenDays.includes(today))
+ ?Math.max(baseStreak,streakFromDays([...practicedDays,...frozenDays],today)):0;
 const xpTotal=Math.max(0,...sources.map(s=>s.xp),daily.xp);
 const tsRaw=pickRaw('ts');
 export const S={
@@ -233,7 +244,7 @@ export const S={
  noConfetti:firstRaw('no-confetti')==='1',
  guide:typeof firstRaw('guide')==='string'?firstRaw('guide').slice(0,100):null,
  transparency:enumOr(get(P,'transparency'),['auto','reduced'],'auto'),
- daily,dailyGoal,practicedDays,
+ daily,dailyGoal,practicedDays,coins,coinXp,freezes,frozenDays,
  srs:sanitizeSrs(parse(get(P,'srs'),{}),today),
  skill:toInt(get(P,'skill'),0,0,5),
  seenQuestions:dedupeSrsIds(parse(get(P,'seen-questions'),[])).slice(-300),
@@ -286,6 +297,9 @@ function sanitizeState(){
  S.dailyGoal=clampDailyGoal(S.dailyGoal);
  S.daily=sanitizeDaily(S.daily,S.dailyGoal);
  S.practicedDays=sanitizeDateList(S.practicedDays);
+ S.coins=toInt(S.coins,0,0,100000);S.coinXp=toInt(S.coinXp,0,0,10000000);
+ S.freezes=Math.min(toInt(S.freezes,0,0),FREEZE_MAX);
+ S.frozenDays=sanitizeDateList(S.frozenDays);
  S.srs=sanitizeSrs(S.srs,today);
  S.theme=enumOr(S.theme,['auto','light','dark','contrast'],'auto');
  S.spacing=enumOr(S.spacing,['normal','roomy'],'normal');
@@ -306,6 +320,9 @@ export function save(){
  set(P,'daily',JSON.stringify(S.daily));
  set(P,'goal',String(S.dailyGoal));
  set(P,'practiced-days',JSON.stringify(S.practicedDays.slice(-400)));
+ set(P,'coins',String(S.coins));set(P,'coin-xp',String(S.coinXp));
+ set(P,'freezes',String(S.freezes));
+ set(P,'frozen-days',JSON.stringify(S.frozenDays.slice(-400)));
  set(P,'srs',JSON.stringify(S.srs));
  if(S.form)set(P,'form',S.form);set(P,'tab',S.tab);
  if(S.tabs){set(P,'tabs',JSON.stringify(S.tabs));if(!IS_TEST)set('verb-lab-v36-','tabs',JSON.stringify(S.tabs))}
@@ -329,7 +346,8 @@ export function exportProgress(){
   level:S.level,xp:S.xp,streak:S.streak,last:S.last,seen:S.seen,wrong:S.wrong,
   lessonsDone:S.lessonsDone,lessonsStudied:S.lessonsStudied,
   lessonProgress:S.lessonProgress,dailyGoal:S.dailyGoal,
-  practicedDays:S.practicedDays,srs:S.srs,skill:S.skill}};
+  practicedDays:S.practicedDays,srs:S.srs,skill:S.skill,
+  coins:S.coins,coinXp:S.coinXp,freezes:S.freezes,frozenDays:S.frozenDays}};
  return JSON.stringify(data,null,2);
 }
 export function importProgress(text){
@@ -347,6 +365,9 @@ export function importProgress(text){
  S.dailyGoal=clampDailyGoal(st.dailyGoal);
  S.practicedDays=sanitizeDateList(st.practicedDays);
  S.srs=sanitizeSrs(st.srs,today);S.skill=toInt(st.skill,0,0,5);
+ S.coins=toInt(st.coins,0,0,100000);S.coinXp=toInt(st.coinXp,0,0,10000000);
+ S.freezes=Math.min(toInt(st.freezes,0,0),FREEZE_MAX);
+ S.frozenDays=sanitizeDateList(st.frozenDays);
  const ok=save();
  return{ok,error:ok?'':'Não consegui salvar neste aparelho.'};
 }
@@ -399,6 +420,8 @@ export function progressSummary(){
   goalMet:S.daily.xp>=S.dailyGoal,
   goalRemaining:Math.max(0,S.dailyGoal-S.daily.xp),
   practiceCountToday:S.daily.practiceCount,
+  coins:S.coins,freezes:S.freezes,freezePrice:FREEZE_PRICE,freezeMax:FREEZE_MAX,
+  frozenToday:S.frozenDays.includes(today),
   lessonsCompleted:Object.keys(S.lessonsDone).length,
   lessonsStudied:Object.keys(S.lessonsStudied).length,
   srsDueTotal:q.dueTotal,srsBatch:q.batch,srsBatchCount:q.batchCount,
@@ -411,7 +434,7 @@ export const srsQueueToday=(limit=SRS_DAILY_LIMIT)=>srsQueue(S.srs,today,limit);
 function markPracticeToday(){
  const firstToday=S.last!==today;
  if(firstToday){
-  S.streak=S.last===yesterday?S.streak+1:1;
+  S.streak=(S.last===yesterday||S.frozenDays.includes(yesterday))?S.streak+1:1;
   S.last=today;
  }
  if(!S.practicedDays.includes(today))
@@ -449,6 +472,8 @@ export function awardXp({itemId=null,firstTry=true,base,sessionId=null}={}){
   earnedItemIds:S.daily.earnedItemIds,dailyXp:S.daily.xp,
   sessionXp:sid?(sessionXp[sid]||0):null});
  S.xp+=decision.gained;S.daily.xp+=decision.gained;
+ const earned=coinEarn(S.xp,S.coinXp);
+ S.coins+=earned.coins;S.coinXp=earned.watermark;
  if(decision.gained>0&&itemId)
   S.daily.earnedItemIds=dedupeSrsIds([...S.daily.earnedItemIds,itemId]);
  if(sid&&decision.gained>0){
@@ -459,7 +484,7 @@ export function awardXp({itemId=null,firstTry=true,base,sessionId=null}={}){
   &&!S.daily.celebrated;
  if(S.daily.xp>=S.dailyGoal)S.daily.celebrated=true;
  save();
- return{...decision,goalJustMet,xp:S.xp,dailyXp:S.daily.xp,
+ return{...decision,goalJustMet,coinsEarned:earned.coins,coins:S.coins,xp:S.xp,dailyXp:S.daily.xp,
   dailyGoal:S.dailyGoal,streak:S.streak};
 }
 /* Compatibilidade: gainXp(g) antigo continua, já com teto diário.
@@ -467,6 +492,13 @@ export function awardXp({itemId=null,firstTry=true,base,sessionId=null}={}){
 export function gainXp(g,opts={}){
  return awardXp({base:g,itemId:opts.itemId||null,
   sessionId:opts.sessionId||null,firstTry:opts.firstTry!==false});
+}
+export function buyFreeze(){
+ sanitizeState();
+ if(S.freezes>=FREEZE_MAX)return{ok:false,reason:'full',coins:S.coins,freezes:S.freezes};
+ if(S.coins<FREEZE_PRICE)return{ok:false,reason:'coins',coins:S.coins,freezes:S.freezes};
+ S.coins-=FREEZE_PRICE;S.freezes+=1;save();
+ return{ok:true,coins:S.coins,freezes:S.freezes};
 }
 export function setDailyGoal(v){
  S.dailyGoal=clampDailyGoal(v);
