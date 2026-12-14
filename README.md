@@ -1,9 +1,9 @@
 # Verb Lab
 
-Aplicativo estático (HTML/CSS/JS/JSON, sem framework e sem build) para alunos brasileiros de todas as idades praticarem verbos e tempos verbais em inglês. Feito para estudo livre e não comercial. Hospedado de graça no GitHub Pages: https://lrfsantos.github.io/verb-lab/ (teste: https://lrfsantos.github.io/vlabtest/). Sem conta, sem servidor e sem custo para o aluno; o progresso fica no aparelho.
+Aplicativo estático (HTML/CSS/JS/JSON, sem framework e sem build) para alunos brasileiros de todas as idades praticarem verbos e tempos verbais em inglês. Gratuito para estudar e usar em sala de aula. Hospedado de graça no GitHub Pages: https://lrfsantos.github.io/verb-lab/ (teste: https://lrfsantos.github.io/vlabtest/). Sem conta, sem servidor e sem custo para o aluno; o progresso fica no aparelho.
 
 ## Licença
-PolyForm Noncommercial License 1.0.0. Veja `LICENSE.txt`.
+Grátis para usar, mas do autor: uso pessoal e em sala de aula gratuito; uso comercial, revenda e republicação só com autorização escrita. Veja `LICENSE.txt` (português e inglês).
 
 ## Rodar localmente
 ```bash
@@ -27,14 +27,11 @@ node tests/content-validation.js
 Veja `OVERHAUL.md` para a mescla v39 (live) + v40, paridade de recursos e como publicar.
 
 
-## Estado final (?v=24)
-Rodada corretiva final: combinações com sentido no enunciado, dificuldade governando o quiz com rodízio, teto de formato por nível, estudada só com estudo real, link da turma filtrando, tabela de irregulares na navegação, SRS do dia limpável, exportar/importar progresso, busca sem acento e pronúncia pt-BR com comparações visíveis. Teste: https://lrfsantos.github.io/vlabtest/?v=24 — live: https://lrfsantos.github.io/verb-lab/?v=24.
-
-## Em teste (?v=25)
-Phrasal verbs expandido (52 combinações em 13 verbos), vocabulário por tema (84 palavras em 7 temas) e escuta (8 diálogos curtos com TTS do navegador), integrados ao quiz e à revisão espaçada. Só no teste: https://lrfsantos.github.io/vlabtest/?v=25 — live segue ?v=24. Sequência tolerante incluída: 1 moedinha a cada 20 XP, congelamento por 5 moedinhas, estoque máximo 2, uso automático ao faltar. Licença: decisão do dono registrada (app grátis para usar, mas dele) — sem alteração de licença/repositório ainda, aguardando rascunho próprio.
+## Estado oficial (?v=25)
+Phrasal verbs expandido (52 combinações em 13 verbos), vocabulário por tema (84 palavras em 7 temas), escuta (8 diálogos curtos com TTS do navegador) e sequência tolerante com moedinhas (1 a cada 20 XP, congelamento por 5, estoque máximo 2, uso automático ao faltar), integrados ao quiz e à revisão espaçada. Oficial para os alunos: https://lrfsantos.github.io/verb-lab/?v=25 — teste: https://lrfsantos.github.io/vlabtest/?v=25.
 
 ## Changelog
-- ?v=25 (teste): phrasal verbs expandido, vocabulário por tema e escuta.
+- ?v=25: phrasal verbs expandido, vocabulário por tema, escuta e sequência tolerante promovidos ao live; licença própria de uso gratuito.
 - ?v=24: rodada corretiva final e encerramento.
 - ?v=23: comparações de pronúncia visíveis na lição/quiz.
 - ?v=22: dicionário de pronúncia com 1.575 entradas.

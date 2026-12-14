@@ -110,7 +110,7 @@ relatórios de auditoria, e a duplicação verb-lab × vlabtest como projetos se
 ## Decisões do dono antes do push
 1. Nome/endereço final: manter `verb-lab` (recomendado p/ não perder progresso) ou outro?
 2. Repositório público (Pages grátis) × privado (Pages pode exigir plano pago) — hoje é público.
-3. Licença: manter PolyForm Noncommercial (atual) ou mudar? Não foi alterada.
+3. Licença: substituída em 2026-12-13 pela licença própria de uso gratuito (grátis para usar, mas do autor).
 4. Aprovar visual/UX no celular e num PC velho; decidir se o `vlabtest` será deletado depois.
 
 ## Roteiro sugerido de expansão (“livro inteiro de inglês”)
@@ -578,7 +578,7 @@ index, CSS/JS `?v=12`, `icon.svg`, manifest e sw.js.
   pauta do papel, número vazado e índice lateral precisam do olhar do
   usuário no vlabtest antes de qualquer ida ao live.
 
-## Rodada corretiva P0 (?v=13, somente teste)
+## Rodada corretiva P0 (?v=14, somente teste)
 
 ### Batch 0 — exposição no live ?v=10
 
@@ -611,7 +611,7 @@ Nenhuma alteração foi feita no live nesta rodada.
 - Acessibilidade: trap/inert/foco devolvido, skip sem hash, aria-current
   page, contraste auto-escuro, A+ escalando rem, anúncios sem duplicar.
 
-Assets e imports em `?v=13`, SW `VERSION='v13'` com cache por escopo.
+Assets e imports em `?v=14`, SW `VERSION='v13'` com cache por escopo.
 Suíte principal executa também as regressões nomeadas:
 content/pronunciation 136, progress/economy 22, offline/a11y 27 e
 integration 17 asserções. Não testado em aparelho real: arrastar com dedo e
