@@ -1,4 +1,4 @@
-import {esc,toast,icon} from './utils.js?v=22';import {pronFor,D} from './data.js?v=22';
+import {esc,toast,icon} from './utils.js?v=23';import {pronFor,D} from './data.js?v=23';
 let voice=null,local=[];
 function init(){try{const vs=speechSynthesis.getVoices();local=vs.filter(v=>v.localService&&v.lang?.toLowerCase().startsWith('en'));
  voice=vs.find(v=>v.lang?.toLowerCase().replace('_','-')==='en-us'&&v.localService)||vs.find(v=>v.lang?.toLowerCase().startsWith('en'))||null}catch{}}
@@ -31,6 +31,63 @@ export function pronForForm(word,form){
  const formWord=v?({base:v.base,third:v.third,ing:v.ing,past:v.past,part:v.part}[form]):null;
  return pronFor(formWord||w)||'';
 }
+
+/* Comparação brasileira curta, derivada da legenda (+legend): só os símbolos
+   especiais presentes na pronúncia exibida, para o aluno não precisar caçar
+   a legenda. Ex.: "Â = â de câmera · Ó = ó de porta". */
+const PRON_HELP_SKIP=new Set(['MAIÚSCULAS','minúsculas','H','R','K','U / I no início']);
+function shortLegendPt(row,symbol){
+ const pt=row.pt||'',q=[...pt.matchAll(/“([^”]+)”/g)].map(m=>m[1]);
+ const parts=row.symbol.split(/\s*(?:×|\/)\s*/),idx=parts.indexOf(symbol);
+ if(symbol==='TH'||symbol==='DH')return pt.split(';')[0];
+ if(symbol==='Z final')return 'z com voz';
+ if(symbol==='L final')return 'língua no céu da boca';
+ if(symbol==='ÉÉ')return 'é longo de '+(q[1]||'pé');
+ if(symbol==='ÍI')return 'i longo';
+ if(symbol==='ÚU')return 'u longo';
+ if(symbol==='Û')return 'u curto e relaxado';
+ if(symbol==='ÊI')return 'ei de '+(q[2]||'lei');
+ if(symbol==='ÔU')return 'ô deslizando para u';
+ if(symbol==='ÍÂR')return 'i deslizando para â com r';
+ if(parts.length>1&&q.length>=parts.length&&['ÁI','ÁU','ÓI','GU','KU'].includes(symbol))
+  return ({'ÁI':'ai','ÁU':'au','ÓI':'ói','GU':'gu','KU':'qu'}[symbol]||symbol.toLowerCase())+' de '+q[idx];
+ if(q.length>=2)return q[0]+' de '+q[1];
+ return pt.split(/[;,]/)[0];
+}
+export function pronHelp(pron){
+ const text=String(pron||'');if(!text)return'';
+ const candidates=[];
+ for(const row of pronLegend()){
+  if(PRON_HELP_SKIP.has(row.symbol))continue;
+  for(const symbol of row.symbol.split(/\s*(?:×|\/)\s*/)){
+   if(symbol==='L final'||symbol==='Z final'){
+    const letter=symbol[0];
+    if(new RegExp(letter+'(?=$|[\\s.,!?;:])').test(text))
+     candidates.push({at:text.search(new RegExp(letter+'(?=$|[\\s.,!?;:])')),symbol,label:symbol+' = '+shortLegendPt(row,symbol)});
+    continue;
+   }
+   const needle=symbol==='iu'?'iu':symbol;
+   const at=text.indexOf(needle);
+   if(at>=0)candidates.push({at,symbol,label:symbol+' = '+shortLegendPt(row,symbol)});
+  }
+ }
+ /* Maior símbolo vence no mesmo ponto: ÉÉ antes de É, ÂR antes de Â. */
+ const prio=s=>['Â','Ó','ÉÉ','Ê','ÍI','Û','ÚU','TH','DH','ÂR','ÁR'].indexOf(s);
+ candidates.sort((a,b)=>(prio(a.symbol)<0?99:prio(a.symbol))-(prio(b.symbol)<0?99:prio(b.symbol))||a.at-b.at||b.symbol.length-a.symbol.length);
+ const used=[],labels=[];
+ for(const c of candidates){
+  const end=c.at+c.symbol.length;
+  if(used.some(([a,b])=>c.at<b&&end>a))continue;
+  used.push([c.at,end]);labels.push(c.label);
+  if(labels.length>=4)break;
+ }
+ return labels.length?`<p class="pron-help" aria-label="Comparação com sons do português">${esc(labels.join(' · '))}</p>`:'';
+}
+export const pronLegendHtml=()=>{const rows=pronLegend();if(!rows.length)return'';
+ return `<details class="acc pron-legend"><summary>Como ler a pronúncia${icon('chevronDown')}</summary><div class="acc-body">
+ <p>Leia como português. A parte em MAIÚSCULAS é a sílaba forte.</p>
+ <ul>${rows.map(r=>`<li><strong>${esc(r.symbol)}</strong> — ${esc(r.pt)}${r.example?` <span class="muted">(${esc(r.example)})</span>`:''}</li>`).join('')}</ul></div></details>`};
+
 export function pronCue(word){
  const w=String(word||'').trim().toLowerCase();
  const variants=pronVariants(w);
@@ -184,7 +241,7 @@ export function sentencePron(text){
  }
  if(known/words.length<0.85)return'';
  const txt=out.join(' ').replace(/\s+([.,!?;:])/g,'$1').replace(/\s+/g,' ').trim();
- return `<div class="pron pron-sentence" aria-label="Pronúncia aproximada da frase">${esc(txt)}</div>`;
+ return `<div class="pron pron-sentence" aria-label="Pronúncia aproximada da frase">${esc(txt)}</div>${pronHelp(txt)}`;
 }
 /* Produção oral sem custo: reconhecimento de voz embutido do navegador.
    O Verb Lab não grava, não envia e não guarda a voz; quem reconhece é o

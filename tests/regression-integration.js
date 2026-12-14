@@ -1,7 +1,7 @@
 /* Regressão da integração final (quiz/app/views/utils/data).
    Uso: node tests/regression-integration.js
    Cada teste é nomeado pelo P0 da bateria rigorosa que ele protege.
-   Importa com ?v=22, igual ao navegador, para compartilhar a instância de D. */
+   Importa com ?v=23, igual ao navegador, para compartilhar a instância de D. */
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -21,7 +21,7 @@ function eq(actual,expected,label=''){
   throw new Error(label+' esperado '+JSON.stringify(expected)+', veio '+JSON.stringify(actual));
 }
 
-const {D}=await import('../assets/js/data.js?v=22');
+const {D}=await import('../assets/js/data.js?v=23');
 D.verbs=json('data/verbs.json');D.prep=json('data/prep.json');
 D.alt=json('data/alt-forms.json');D.brTips=json('data/br-tips.json');
 D.pron=json('data/pronunciation.json');D.micro=json('data/micro-keep.json');
@@ -32,7 +32,7 @@ const Q=await import('../assets/js/quiz.js');
 const V=await import('../assets/js/views.js');
 const quizSrc=read('assets/js/quiz.js'),appSrc=read('assets/js/app.js'),
  viewsSrc=read('assets/js/views.js'),utilsSrc=read('assets/js/utils.js'),
- dataSrc=read('assets/js/data.js');
+ dataSrc=read('assets/js/data.js'),speechSrc=read('assets/js/speech.js');
 
 await test('P0-1 verbQuestions: 115 verbos × presente/passado/particípio nunca punem a forma certa',()=>{
  eq(D.verbs.length,115,'verbos');
@@ -219,7 +219,7 @@ await test('P0-3/P0-16..20 views: também-correto, pronForForm, legenda, estudad
  const alsoBlock=viewsSrc.slice(viewsSrc.indexOf("e.kind==='also-correct'"),viewsSrc.indexOf("acc('Não confunda'"));
  ok(!alsoBlock.split(':`<p><strong>')[0].includes('wrong-line'),'also-correct com classe de erro');
  ok(viewsSrc.includes('pronForForm(v.base,form)'),'ficha sem pronúncia por forma');
- ok(viewsSrc.includes('pronLegend()')&&viewsSrc.includes('Como ler a pronúncia'),'legenda ausente');
+ ok(speechSrc.includes('pronLegend()')&&speechSrc.includes('Como ler a pronúncia')&&viewsSrc.includes('pronLegendHtml()')&&quizSrc.includes('pronLegendHtml()'),'legenda ausente');
  ok(viewsSrc.includes('Estudada — pratique para concluir'),'estudada/concluída confundidas');
  ok(viewsSrc.includes('em 5 passos'),'Ajuda ainda diz 4 passos');
  const read=D.verbs.find(v=>v.base==='read');

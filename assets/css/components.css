@@ -205,6 +205,11 @@ progress.progress::-moz-progress-bar{background:var(--mark)}
   margin:.3rem 0;font-size:1.08em;line-height:1.45;
   border-left:3px solid var(--mark);padding-left:.7rem;
 }
+.pron-help{
+  margin:.15rem 0 .5rem .7rem;padding-left:.7rem;border-left:3px solid var(--line-strong);
+  color:var(--muted);font-size:.95em;line-height:1.45;overflow-wrap:anywhere;
+}
+.pron-legend{margin:.8rem 0}
 
 details.acc{border-top:1.5px solid var(--line-strong);margin:0}
 details.acc:last-of-type{border-bottom:1.5px solid var(--line-strong)}

@@ -1,8 +1,8 @@
-import {$,esc,shuffle,normalize,announce,toast,icon,openDialog,closeDialog,progressBar} from './utils.js?v=22';
-import {D,loadLesson,loadAllLessons} from './data.js?v=22';
-import {S,save,today,awardXp,recordSrs,finishAttempt,progressSummary,pruneSrs,srsQueueToday} from './store.js?v=22';
-import {speaker,pronCue,sentencePron,speak,canRecognize,recognizeOnce} from './speech.js?v=22';
-import {checkProduction,spokenMatch,reportText,buildValidSrsIds,canonicalSrsId,parseExampleSrsId,sentenceTokens} from './study.js?v=22';
+import {$,esc,shuffle,normalize,announce,toast,icon,openDialog,closeDialog,progressBar} from './utils.js?v=23';
+import {D,loadLesson,loadAllLessons} from './data.js?v=23';
+import {S,save,today,awardXp,recordSrs,finishAttempt,progressSummary,pruneSrs,srsQueueToday} from './store.js?v=23';
+import {speaker,pronCue,sentencePron,pronLegendHtml,speak,canRecognize,recognizeOnce} from './speech.js?v=23';
+import {checkProduction,spokenMatch,reportText,buildValidSrsIds,canonicalSrsId,parseExampleSrsId,sentenceTokens} from './study.js?v=23';
 let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null,skill=0,bank=[],built=[],listenShown=false,forcedFormat=null,recognition=null,dragBuilt=null,suppressBuildClick=false,sessionId=null,finished=false;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],
@@ -270,7 +270,7 @@ function show(){const q=quiz[idx];
  const bar=$('qProgress');if(bar){bar.max=100;bar.value=Math.round(idx/quiz.length*100)}
  $('qcount').textContent=(idx+1)+' de '+quiz.length;
  q.format=pickFormat(q);built=[];listenShown=false;
- let h=`<span class="tag">${esc(q.label||'Prática')}</span>`;
+ let h=`<span class="tag">${esc(q.label||'Prática')}</span>${pronLegendHtml()}`;
  if(q.format==='write'){
   h+=`<p class="q-prompt">Escreva em inglês:</p><p class="q-prompt">${esc(q.pt)}</p>
   <label for="typed">Sua frase em inglês</label><input id="typed" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Digite a frase inteira">

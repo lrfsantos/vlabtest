@@ -1,8 +1,8 @@
-import {esc,shuffle,icon,progressBar} from './utils.js?v=22';
-import {D,allForms,loadLesson,curriculumLevels,curriculumPath,lessonMeta} from './data.js?v=22';
-import {S,today,last7Days,progressSummary,isLessonCompleted,isLessonStudied,lessonState} from './store.js?v=22';
-import {speaker,pronCue,sentencePron,canRecognize,pronForForm,pronLegend} from './speech.js?v=22';
-import {levelProgress,currentLevel,nextInPath} from './study.js?v=22';
+import {esc,shuffle,icon,progressBar} from './utils.js?v=23';
+import {D,allForms,loadLesson,curriculumLevels,curriculumPath,lessonMeta} from './data.js?v=23';
+import {S,today,last7Days,progressSummary,isLessonCompleted,isLessonStudied,lessonState} from './store.js?v=23';
+import {speaker,pronCue,sentencePron,canRecognize,pronForForm,pronLegendHtml} from './speech.js?v=23';
+import {levelProgress,currentLevel,nextInPath} from './study.js?v=23';
 /* Concluída ≠ estudada: só o quiz da lição com ≥2/3 conclui. */
 export const lessonDone=id=>isLessonCompleted(id);
 export const lessonStudied=id=>isLessonStudied(id);
@@ -90,6 +90,7 @@ export async function lessonPage(id){const l=await loadLesson(id);S.form=id;cons
     <button class="btn-soft" data-action="study-lesson">Estudar a lição</button>`
   :`<button class="btn-primary" data-action="study-lesson">${icon('play')} Estudar a lição</button>
     <button class="btn-soft" data-action="quiz-lesson" data-id="${l.id}">Praticar</button>`}</div></section>
+ ${pronLegendHtml()}
  <div class="lesson-cols" id="lessonStudy" tabindex="-1" aria-label="Estudo da lição"><div>
  ${acc('Quando usar',true,(l.meaningUses||[]).map(u=>`<p><strong>${esc(u.pt)}</strong></p>${ex(u.en,u.enPt)}`).join(''))}
  ${acc('Como montar as frases',true,rows(l.formation))}
@@ -125,10 +126,7 @@ export function verbsPage(q='',cat='Todos'){const cats=['Todos','Irregulares',..
 const formBoxes=v=>`<div class="forms">${[['base','base',v.base],['he/she/it','third',v.third],['-ing','ing',v.ing],['passado','past',v.pastFull||v.past],['particípio','part',v.part]].map(([label,form,f])=>{
   const pron=pronForForm(v.base,form);
   return `<div class="form-box"><small>${label}</small><strong lang="en">${esc(f||'—')}</strong><br>${pron?`<span class="pron" aria-label="Pronúncia aproximada">${esc(pron)}</span>`:pronCue(f)}</div>`}).join('')}</div>`;
-export const pronLegendHtml=()=>{const rows=pronLegend();if(!rows.length)return'';
- return `<details class="acc"><summary>Como ler a pronúncia${icon('chevronDown')}</summary><div class="acc-body">
- <p>Leia como português. A parte em MAIÚSCULAS é a sílaba forte.</p>
- <ul>${rows.map(r=>`<li><strong>${esc(r.symbol)}</strong> — ${esc(r.pt)}${r.example?` <span class="muted">(${esc(r.example)})</span>`:''}</li>`).join('')}</ul></div></details>`};
+export {pronLegendHtml};
 export function verbSheet(v){const coll=D.colloc[v.id]||[],tip=D.brTips[v.id];
  return `<h2 id="sheetTitle" class="big-verb" lang="en" tabindex="-1">${esc(v.base)}</h2><p>${pronCue(v.base)} <strong>${esc(v.pt)}</strong>
  ${v.irr?'<span class="tag">irregular — decorar</span>':'<span class="tag">regular +ed</span>'}
