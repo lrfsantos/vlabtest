@@ -269,7 +269,7 @@ function ratio(a, b) {
   await test('P0-11 offline: asset versionado sem cópia devolve texto, nunca HTML', async () => {
     const overrides = new Map([['/vlabtest/assets/js/app.js', () => 'throw']]);
     const sw = loadSW(overrides);
-    const res = await sw.fetchEvent('assets/js/app.js?v=26');
+    const res = await sw.fetchEvent('assets/js/app.js?v=27');
     eq(res.status, 504, 'status do fallback de asset');
     assert(!(await res.text()).trim().startsWith('<'), 'fallback de asset devolveu HTML');
   });
@@ -304,7 +304,7 @@ function ratio(a, b) {
     const sw = loadSW();
     await sw.install();
     const before = sw.state.count;
-    const res = await sw.fetchEvent('assets/js/app.js?v=26');
+    const res = await sw.fetchEvent('assets/js/app.js?v=27');
     eq(res.status, 200, 'asset versionado do cache');
     eq(sw.state.count, before, 'cache-first não deveria tocar a rede');
   });
@@ -510,7 +510,14 @@ function ratio(a, b) {
     assert(manifest.id && manifest.start_url, 'manifest precisa de id e start_url');
     assert(manifest.icons.length >= 3, 'manifest deveria listar svg + pngs');
     for (const icon of manifest.icons) {
-      assert(fs.existsSync(path.join(ROOT, icon.src)), 'ícone inexistente: ' + icon.src);
+      if (icon.src.startsWith('data:image/png;base64,')) {
+        const buf = Buffer.from(icon.src.split(',')[1], 'base64');
+        assert(buf.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10])), 'ícone data URI não é PNG');
+        const [w, h] = icon.sizes.split('x').map(Number);
+        assert(buf.readUInt32BE(16) === w && buf.readUInt32BE(20) === h, 'ícone data URI com tamanho errado: ' + icon.sizes);
+      } else {
+        assert(fs.existsSync(path.join(ROOT, icon.src)), 'ícone inexistente: ' + icon.src);
+      }
     }
     assert(indexHtml.includes('theme-color" media="(prefers-color-scheme: dark)"'),
       'falta theme-color para sistema escuro');

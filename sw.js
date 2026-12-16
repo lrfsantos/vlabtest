@@ -22,13 +22,13 @@
  *   lições e ícones entram um a um; um 404 isolado não derruba o offline
  *   inteiro (o fetch em runtime completa o que faltar na próxima visita).
  *
- * Bump de versão (coordenador): trocar ?v=26 -> próxima nos assets abaixo E o
+ * Bump de versão (coordenador): trocar ?v=27 -> próxima nos assets abaixo E o
  * sufixo v25 do nome do cache (VERSION). Mudança em data/*.json também pede
  * bump, para o precache novo substituir o antigo de forma coerente.
  */
 'use strict';
 
-var VERSION = 'v26';
+var VERSION = 'v27';
 
 /* Caminho do escopo: /vlabtest/ no teste, /verb-lab/ no live, / em localhost
    na raiz. É o que separa este cache do cache do vizinho na mesma origem. */
@@ -49,20 +49,20 @@ var CACHE = CACHE_PREFIX + 'v41-' + VERSION;
 var CORE = [
   './',
   './index.html',
-  './assets/css/tokens.css?v=26',
-  './assets/css/base.css?v=26',
-  './assets/css/components.css?v=26',
-  './assets/css/views.css?v=26',
-  './assets/js/app.js?v=26',
-  './assets/js/views.js?v=26',
-  './assets/js/quiz.js?v=26',
-  './assets/js/data.js?v=26',
-  './assets/js/store.js?v=26',
-  './assets/js/speech.js?v=26',
-  './assets/js/utils.js?v=26',
-  './assets/js/study.js?v=26',
-  './assets/js/boot.js?v=26',
-  './assets/js/extras.js?v=26'
+  './assets/css/tokens.css?v=27',
+  './assets/css/base.css?v=27',
+  './assets/css/components.css?v=27',
+  './assets/css/views.css?v=27',
+  './assets/js/app.js?v=27',
+  './assets/js/views.js?v=27',
+  './assets/js/quiz.js?v=27',
+  './assets/js/data.js?v=27',
+  './assets/js/store.js?v=27',
+  './assets/js/speech.js?v=27',
+  './assets/js/utils.js?v=27',
+  './assets/js/study.js?v=27',
+  './assets/js/boot.js?v=27',
+  './assets/js/extras.js?v=27'
 ];
 
 /* Dados e ícones: precache um a um, tolerando falha isolada.

@@ -31,6 +31,7 @@ Veja `OVERHAUL.md` para a mescla v39 (live) + v40, paridade de recursos e como p
 Phrasal verbs expandido (52 combinações em 13 verbos), vocabulário por tema (84 palavras em 7 temas), escuta (8 diálogos curtos com TTS do navegador) e sequência tolerante com moedinhas (1 a cada 20 XP, congelamento por 5, estoque máximo 2, uso automático ao faltar), integrados ao quiz e à revisão espaçada. Oficial para os alunos: https://lrfsantos.github.io/verb-lab/?v=25 — teste: https://lrfsantos.github.io/vlabtest/?v=25.
 
 ## Changelog
+- ?v=27 (teste): ícones PNG originais embutidos no manifest e no apple-touch (push não sobe binário).
 - ?v=26: tela inicial enxuta, aba "Explorar", semana e moedinhas em Opções, ícones PNG restaurados.
 - ?v=25: phrasal verbs expandido, vocabulário por tema, escuta e sequência tolerante promovidos ao live; licença própria de uso gratuito.
 - ?v=24: rodada corretiva final e encerramento.

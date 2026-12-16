@@ -1,8 +1,8 @@
-import {esc,safeHtml,fold,shuffle,icon,progressBar} from './utils.js?v=26';
-import {D,allForms,loadLesson,curriculumLevels,curriculumPath,lessonMeta} from './data.js?v=26';
-import {S,today,last7Days,progressSummary,isLessonCompleted,isLessonStudied,lessonState} from './store.js?v=26';
-import {speaker,pronCue,sentencePron,canRecognize,pronForForm,pronLegendHtml} from './speech.js?v=26';
-import {levelProgress,currentLevel,nextInPath} from './study.js?v=26';
+import {esc,safeHtml,fold,shuffle,icon,progressBar} from './utils.js?v=27';
+import {D,allForms,loadLesson,curriculumLevels,curriculumPath,lessonMeta} from './data.js?v=27';
+import {S,today,last7Days,progressSummary,isLessonCompleted,isLessonStudied,lessonState} from './store.js?v=27';
+import {speaker,pronCue,sentencePron,canRecognize,pronForForm,pronLegendHtml} from './speech.js?v=27';
+import {levelProgress,currentLevel,nextInPath} from './study.js?v=27';
 /* Concluída ≠ estudada: só o quiz da lição com ≥2/3 conclui. */
 export const lessonDone=id=>isLessonCompleted(id);
 export const lessonStudied=id=>isLessonStudied(id);
