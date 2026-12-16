@@ -1,8 +1,6 @@
 # Verb Lab — Overhaul (mescla verb-lab live v39 + vlabtest v40)
 
-Protótipo local revisável. **Nada foi publicado, nenhum push foi feito e nenhum repositório foi deletado.**
-O alvo futuro, com aprovação explícita do dono, é substituir o `verb-lab` live no GitHub Pages (grátis);
-o `vlabtest` só seria deletado depois dessa aprovação.
+**Documento histórico.** O overhaul descrito aqui já foi publicado no `verb-lab`. Para o estado atual, veja o `README.md`.
 
 ## O que mudou
 - Visual novo inspirado na linguagem atual do iOS (inspiração apenas, sem assets/marca da Apple):

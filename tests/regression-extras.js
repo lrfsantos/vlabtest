@@ -26,7 +26,7 @@ ok(extras.includes('Não posso ouvir: ler a transcrição'),'escuta alternativa 
 ok(extras.includes('Nada é gravado'),'escuta sem gravar voz');
 for(const r of['phrasal','vocab','escuta']){
  ok(app.includes("page==='"+r+"'"),'rota '+r);
- ok(views.includes('href="#/'+r+'"'),'home link '+r);}
+ ok(views.includes("row('#/"+r+"'"),'link em Explorar '+r);}
 for(const a of['quiz-phrasal','quiz-vocab','quiz-listening'])
  ok(app.includes(a)&&extras.includes('data-action="'+a+'"'),'ação '+a);
 ok(quiz.includes('extraValidIds')&&quiz.includes('extraItemById'),'SRS resolve itens novos');

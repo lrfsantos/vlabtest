@@ -1,10 +1,10 @@
-import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=25';
-import {D,loadData,loadAllLessons} from './data.js?v=25';
-import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,exportProgress,importProgress,buyFreeze} from './store.js?v=25';
-import {speak} from './speech.js?v=25';
-import * as V from './views.js?v=25';
-import * as Q from './quiz.js?v=25';
-import * as X from './extras.js?v=25';
+import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=26';
+import {D,loadData,loadAllLessons} from './data.js?v=26';
+import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,exportProgress,importProgress,buyFreeze,last7Days} from './store.js?v=26';
+import {speak} from './speech.js?v=26';
+import * as V from './views.js?v=26';
+import * as Q from './quiz.js?v=26';
+import * as X from './extras.js?v=26';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
 let verbQ='',verbCat='Todos',lessonQ='',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';
@@ -27,6 +27,8 @@ function optionsPage(){const seg=(name,opts,cur)=>`<div class="seg" role="group"
  <div class="option-row"><div><h2>Espaçamento</h2></div>${seg('spacing',[['normal','Normal'],['roomy','Amplo']],S.spacing||'normal')}</div>
  </section>
  <section class="card mt-1"><h2>Sequência tolerante</h2>
+ <p class="week-dots" role="img" aria-label="Últimos 7 dias: ${last7Days().filter(d=>d.practiced).length} com prática">${last7Days().map(d=>`<span class="day-dot${d.practiced?' on':''}${d.isToday?' today':''}" title="${d.label}"></span>`).join('')}</p>
+ <p>Nos últimos 7 dias você praticou em <strong>${last7Days().filter(d=>d.practiced).length}</strong>. O último quadrado é hoje.</p>
  <p class="muted">Você ganha 1 moedinha a cada 20 XP. Um congelamento custa ${progressSummary().freezePrice} moedinhas, você guarda no máximo ${progressSummary().freezeMax}, e ele é usado sozinho num dia que você não estudar — viagem, cansaço, imprevisto — sem quebrar a sequência. Se faltar mais dias do que você tem guardado, nada é gasto e a sequência recomeça.</p>
  <p>Moedinhas: <strong>${progressSummary().coins}</strong> • Congelamentos guardados: <strong>${progressSummary().freezes} de ${progressSummary().freezeMax}</strong></p>
  <div class="actions"><button class="btn-primary" data-action="buy-freeze" ${progressSummary().coins<progressSummary().freezePrice||progressSummary().freezes>=progressSummary().freezeMax?'disabled':''}>Comprar congelamento por ${progressSummary().freezePrice} moedinhas</button></div></section>
@@ -44,10 +46,10 @@ function optionsPage(){const seg=(name,opts,cur)=>`<div class="seg" role="group"
  <input id="importFile" type="file" accept="application/json,.json" hidden>
  <button class="btn-soft" data-action="reset">Apagar meu progresso</button></div>
  <p class="muted">Verb Lab • estudo livre e não comercial • progresso salvo só neste aparelho.</p></section>`}
-const PAGE_TITLES={inicio:'Início',licoes:'Lições',licao:'Lição',verbos:'Verbos',dia:'Verbos de hoje',
+const PAGE_TITLES={explorar:'Explorar',inicio:'Início',licoes:'Lições',licao:'Lição',verbos:'Verbos',dia:'Verbos de hoje',
  erros:'Revisar',opcoes:'Opções',tabela:'Tabela de irregulares',ajuda:'Ajuda e guia',phrasal:'Phrasal verbs',vocab:'Vocabulário por tema',escuta:'Escuta'};
 async function route({focus=false}={}){const h=(location.hash||'#/inicio').replace(/^#\//,'');const [page,a,b]=h.split('/');
- const main=$('main');const nav={inicio:'inicio',licoes:'licoes',licao:'licoes',verbos:'verbos',dia:'verbos',erros:'erros',opcoes:'opcoes',tabela:'verbos',ajuda:'opcoes',phrasal:'licoes',vocab:'licoes',escuta:'licoes'}[page];
+ const main=$('main');const nav={inicio:'inicio',licoes:'licoes',licao:'licoes',explorar:'explorar',verbos:'explorar',dia:'explorar',erros:'erros',opcoes:'opcoes',tabela:'explorar',ajuda:'opcoes',phrasal:'explorar',vocab:'explorar',escuta:'explorar'}[page];
  document.querySelectorAll('[data-nav]').forEach(x=>{
   if(x.dataset.nav===nav)x.setAttribute('aria-current','page');
   else x.removeAttribute('aria-current')});
@@ -58,6 +60,7 @@ async function route({focus=false}={}){const h=(location.hash||'#/inicio').repla
    const inp=$('lessonSearch');inp.addEventListener('input',()=>{lessonQ=inp.value;const pos=inp.selectionStart;route().then(()=>{const n=$('lessonSearch');n.focus();n.setSelectionRange(pos,pos)})})}
   else if(page==='licao'){main.innerHTML='<div class="loading">Carregando lição…</div>';
    main.innerHTML=await V.lessonPage(a)}
+  else if(page==='explorar')main.innerHTML=V.explorePage();
   else if(page==='verbos'){main.innerHTML=V.verbsPage(verbQ,verbCat);
    const inp=$('verbSearch');inp.addEventListener('input',()=>{verbQ=inp.value;const pos=inp.selectionStart;route().then(()=>{const n=$('verbSearch');n.focus();n.setSelectionRange(pos,pos)})})}
   else if(page==='dia')main.innerHTML=V.dailyPage(a||'pres',parseInt(b||'0',10)||0);

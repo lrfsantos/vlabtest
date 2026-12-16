@@ -204,7 +204,7 @@ else {
 /* ---------- 9. Service worker cache version ---------- */
 section('Service worker');
 const sw = fs.existsSync(path.join(ROOT, 'sw.js')) ? fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8') : '';
-if (/VERSION = 'v25'/.test(sw) && /verb-lab:/.test(sw)) ok('cache versionado e com escopo (v25)');
+if (/VERSION = 'v26'/.test(sw) && /verb-lab:/.test(sw)) ok('cache versionado e com escopo (v25)');
 else bad('sw.js: cache sem versão v41');
 
 
@@ -390,8 +390,8 @@ section('Revisão espaçada, produção e reportar erro');
   if (/verb-lab-v41-srs|set\(P,'srs'/.test(storeSrc) && !/set\('verb-lab-v3[56]-','srs'/.test(storeSrc))
     ok('SRS persiste só na chave v41 nova (rollback sem perda de progresso)');
   else bad('SRS persistência');
-  if (/VERSION = 'v25'/.test(sw) && /study\.js\?v=25/.test(sw) && /\?v=25/.test(html) && !/\?v=12/.test(html + sw))
-    ok('assets em ?v=25 e study.js no cache do service worker');
+  if (/VERSION = 'v26'/.test(sw) && /study\.js\?v=26/.test(sw) && /\?v=26/.test(html) && !/\?v=12/.test(html + sw))
+    ok('assets em ?v=26 e study.js no cache do service worker');
   else bad('versão de assets/cache');
   // toda lição tem frases produzíveis suficientes reaproveitando conteúdo
   const producivel = (full, pt) => {
@@ -445,7 +445,7 @@ section('Ouvir no montar, arrastar, reportar ao professor, estudar antes');
   const homeBlock = viewsSrc.slice(viewsSrc.indexOf('export function home'), viewsSrc.indexOf('function levelHtml'));
   const lessonBlock = viewsSrc.slice(viewsSrc.indexOf('export async function lessonPage'), viewsSrc.indexOf('export function verbsPage'));
   if (/Estudar a primeira lição/.test(homeBlock) && /Estudar a lição/.test(homeBlock) &&
-      homeBlock.slice(homeBlock.indexOf('Estudar a primeira lição')).indexOf('btn-primary') < homeBlock.slice(homeBlock.indexOf('Estudar a primeira lição')).indexOf('>Praticar</button>') &&
+      /Já sei, quero praticar/.test(homeBlock) &&
       /data-action="study-lesson" data-id="\$\{l\.id\}">\$\{icon\('play'\)\} Estudar a lição/.test(lessonBlock) &&
       /id="lessonStudy"/.test(lessonBlock) && /<h2>Produzir frases<\/h2>/.test(lessonBlock) &&
       lessonBlock.indexOf('id="lessonStudy"') < lessonBlock.indexOf('<h2>Produzir frases</h2>') &&
@@ -453,7 +453,7 @@ section('Ouvir no montar, arrastar, reportar ao professor, estudar antes');
     ok('lição nova: Estudar a lição é o caminho principal, Praticar depois do estudo');
   else bad('fluxo estudar antes de praticar');
   // lição concluída pode ir direto à prática, sem esconder o estudo
-  if (/lessonDone\(id\)|isLessonCompleted\(id\)|lessonState\(id\)/.test(lessonBlock) && /nxtDone/.test(homeBlock))
+  if (/lessonDone\(id\)|isLessonCompleted\(id\)|lessonState\(id\)/.test(lessonBlock) && /ready=lessonDone\(nxt\.id\)/.test(homeBlock))
     ok('lição concluída pode praticar direto, com Estudar a lição acessível');
   else bad('lição concluída sem prática direta');
 }
@@ -542,8 +542,6 @@ section('Mapa de níveis e ordem de estudo');
       /\$\{done\} de \$\{total\} concluídas/.test(viewsSrc) &&
       /Antes desta: /.test(viewsSrc) &&
       /Nível \$\{cur\.level\.order\} • \$\{esc\(cur\.level\.name\)\}/.test(viewsSrc) &&
-      /Neste nível: \$\{cur\.done\} de \$\{cur\.total\}/.test(viewsSrc) &&
-      /lições em \$\{curriculumLevels\(\)\.length\} níveis, na ordem de estudo/.test(viewsSrc) &&
       !/em breve/i.test(viewsSrc))
     ok('interface: lista por nível com progresso e home com nível atual, sem tela vazia');
   else bad('interface do mapa de níveis');
@@ -613,7 +611,7 @@ section('Regressões P0 nomeadas');
   const files=['index.html','sw.js',...fs.readdirSync(path.join(ROOT,'assets/js')).map(f=>'assets/js/'+f)];
   const versions=new Set();
   files.forEach(f=>{const s=fs.readFileSync(path.join(ROOT,f),'utf8');[...s.matchAll(/\?v=(\d+)/g)].forEach(m=>versions.add(m[1]));});
-  if(versions.size===1&&versions.has('25'))ok('consistência ?v=25 em index, SW e todos os imports JS');
+  if(versions.size===1&&versions.has('26'))ok('consistência ?v=26 em index, SW e todos os imports JS');
   else bad('consistência ?v=',[...versions].join(','));
 }
 

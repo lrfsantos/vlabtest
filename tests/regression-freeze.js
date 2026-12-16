@@ -23,7 +23,7 @@ const store=read('assets/js/store.js'),app=read('assets/js/app.js'),views=read('
 ok(store.includes('buyFreeze')&&store.includes('freezePlan'),'compra + uso automático no store');
 ok(store.includes("'coins'")&&store.includes("'freezes'")&&store.includes("'frozen-days'"),
  'moedas/estoque/dias congelados persistidos');
-ok(views.includes('Moedinhas:')&&views.includes('buy-freeze'),'home mostra moedas e compra');
+ok(app.includes('Moedinhas:')&&app.includes('week-dots'),'opções mostram moedas e semana');
 ok(app.includes('Sequência tolerante')&&app.includes('buy-freeze'),'opções explicam preço e estoque');
 console.log(`freeze ${pass} pass / ${fail} fail`);
 process.exit(fail?1:0);
