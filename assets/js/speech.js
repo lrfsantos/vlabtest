@@ -1,9 +1,38 @@
-import {esc,toast,icon} from './utils.js?v=28';import {pronFor,D} from './data.js?v=28';
+import {esc,toast,icon} from './utils.js?v=29';import {pronFor,D} from './data.js?v=29';
 let voice=null,local=[];
 function init(){try{const vs=speechSynthesis.getVoices();local=vs.filter(v=>v.localService&&v.lang?.toLowerCase().startsWith('en'));
  voice=vs.find(v=>v.lang?.toLowerCase().replace('_','-')==='en-us'&&v.localService)||vs.find(v=>v.lang?.toLowerCase().startsWith('en'))||null}catch{}}
 if(typeof window!=='undefined'&&'speechSynthesis' in window){init();speechSynthesis.onvoiceschanged=init}
-export function speak(text,btn,rate=1){try{
+/* Áudio gravado (?v=29, velocidade 85: ritmo natural e claro) para frases
+   de lição, phrasal verbs e quiz, em data/audio-NN.json buscados sob
+   demanda e guardados pelo service worker. Texto sem gravação, ou qualquer
+   falha, cai para a voz do navegador. Devagar = gravado a 0,65x. */
+let currentAudio=null,audioIndex=null;const audioChunks={};
+async function recordedSrc(text){
+ const key=String(text||'').replace(/\s+/g,' ').trim();
+ if(!audioIndex){const r=await fetch('data/audio-index.json');if(!r.ok)throw new Error('index');audioIndex=(await r.json()).clips||{}}
+ const hit=audioIndex[key];if(!hit)return null;
+ const[n,h]=hit;
+ if(!audioChunks[n]){const r=await fetch('data/audio-'+String(n).padStart(2,'0')+'.json');if(!r.ok)throw new Error('chunk');audioChunks[n]=(await r.json()).clips||{}}
+ return audioChunks[n][h]||null;
+}
+export async function speak(text,btn,rate=1){
+ try{
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  if(currentAudio){currentAudio.pause();currentAudio=null}
+  const src=await recordedSrc(text);
+  if(src){
+   const audio=new Audio(src);currentAudio=audio;
+   audio.playbackRate=rate<1?.65:1;
+   if('preservesPitch' in audio)audio.preservesPitch=true;
+   btn?.classList.add('playing');
+   audio.onended=audio.onerror=()=>btn?.classList.remove('playing');
+   await audio.play();return;
+  }
+ }catch{btn?.classList.remove('playing')}
+ speakTts(text,btn,rate);
+}
+function speakTts(text,btn,rate=1){try{
  if(!('speechSynthesis' in window)){toast('Áudio não suportado neste navegador');return}
  speechSynthesis.cancel();btn?.classList.add('playing');
  const chosen=rate<.9?(local[0]||voice):voice;
@@ -17,7 +46,7 @@ export function speak(text,btn,rate=1){try{
    embutido em data/listening-audio.json e precacheado para offline.
    Buscado só ao tocar (não pesa a abertura); qualquer falha cai para a
    voz do navegador, que continua sendo a reserva de tudo. */
-let dialogueAudio=null,currentAudio=null;
+let dialogueAudio=null;
 export async function playDialogue(id,btn,rate=1,fallback=''){
  try{
   if('speechSynthesis' in window)speechSynthesis.cancel();

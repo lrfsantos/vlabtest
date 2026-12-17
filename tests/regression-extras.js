@@ -44,5 +44,11 @@ ok(li.dialogues.every(d=>{const b=Buffer.from(audio.dialogues[d.id].split(',')[1
 ok(extras.includes('play-dialogue')&&app.includes('playDialogue'),'escuta botão toca áudio gravado');
 ok(sw.includes('./data/listening-audio.json'),'escuta áudio no precache offline');
 ok(html.includes("media-src 'self' data:"),'CSP permite áudio embutido');
+const aidx=json('data/audio-index.json');
+ok(aidx.speed===85&&Object.keys(aidx.clips).length>=500,'áudio gravado v29 velocidade 85, 500+ clipes');
+ok(sw.includes('./data/audio-index.json'),'índice de áudio no precache');
+const speech=read('assets/js/speech.js');
+ok(speech.includes('recordedSrc')&&speech.includes('speakTts'),'speak gravado primeiro, TTS reserva');
+ok(Object.values(aidx.clips).every(([n,h])=>{const c=json('data/audio-'+String(n).padStart(2,'0')+'.json');const b=Buffer.from((c.clips[h]||'').split(',')[1]||'','base64');return b.length>1000&&(b[0]===0x49||b[0]===0xff)}),'todo clipe do índice existe e é MP3');
 console.log(`extras ${pass} pass / ${fail} fail`);
 process.exit(fail?1:0);
