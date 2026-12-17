@@ -1,10 +1,10 @@
-import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=27';
-import {D,loadData,loadAllLessons} from './data.js?v=27';
-import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,exportProgress,importProgress,buyFreeze,last7Days} from './store.js?v=27';
-import {speak} from './speech.js?v=27';
-import * as V from './views.js?v=27';
-import * as Q from './quiz.js?v=27';
-import * as X from './extras.js?v=27';
+import {$,esc,toast,openDialog,closeDialog,trapDialogTab} from './utils.js?v=28';
+import {D,loadData,loadAllLessons} from './data.js?v=28';
+import {S,save,setPref,recordStudy,pruneSrs,resetProgress,setDailyGoal,progressSummary,exportProgress,importProgress,buyFreeze,last7Days} from './store.js?v=28';
+import {speak,playDialogue} from './speech.js?v=28';
+import * as V from './views.js?v=28';
+import * as Q from './quiz.js?v=28';
+import * as X from './extras.js?v=28';
 const TS=[1,1.15,1.35,1.6,2];let tsIdx=Math.max(0,TS.indexOf(parseFloat(S.ts)||1));
 let verbQ='',verbCat='Todos',lessonQ='',deferredInstall=null,lastFocus=null;
 function applyPrefs(){document.documentElement.dataset.theme=S.theme||'auto';
@@ -92,6 +92,8 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-act
   toast('Meta de hoje: '+r.goal+' XP');route()}
  else if(a==='speak')speak(el.dataset.text,el,1);
  else if(a==='speak-slow')speak(el.dataset.text,el,.35);
+ else if(a==='play-dialogue')playDialogue(el.dataset.id,el,1,el.dataset.text);
+ else if(a==='play-dialogue-slow')playDialogue(el.dataset.id,el,.7,el.dataset.text);
  else if(a==='ts-reset'){tsIdx=0;setPref('ts',1);applyPrefs();toast('Texto em 100%')}
  else if(a==='ts-up'||a==='ts-down'){tsIdx=Math.min(TS.length-1,Math.max(0,tsIdx+(a==='ts-up'?1:-1)));setPref('ts',TS[tsIdx]);applyPrefs();toast('Texto em '+Math.round(TS[tsIdx]*100)+'%')}
  else if(a==='keep')Q.startQuiz(await Q.keepQuiz(),{mode:'keep',done:()=>route({focus:true})});

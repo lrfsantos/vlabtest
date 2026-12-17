@@ -4,6 +4,7 @@ const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const json=f=>JSON.parse(read(f));
 const ph=json('data/phrasal.json'),vo=json('data/vocab.json'),li=json('data/listening.json'),
  pron=json('data/pronunciation.json');
+const audio=json('data/listening-audio.json');
 const app=read('assets/js/app.js'),views=read('assets/js/views.js'),
  quiz=read('assets/js/quiz.js'),extras=read('assets/js/extras.js'),
  data=read('assets/js/data.js'),sw=read('sw.js'),html=read('index.html');
@@ -36,5 +37,12 @@ ok(sw.includes('./data/phrasal.json')&&sw.includes('./data/vocab.json')
  &&sw.includes('./data/listening.json')&&sw.includes('extras.js'),'precache offline novo');
 ok(html.includes('extras.js'),'preload extras');
 ok(extras.includes('pronLegendHtml()')&&extras.includes('sentencePron'),'pronúncia + comparação nas áreas novas');
+ok(li.dialogues.every(d=>typeof audio.dialogues[d.id]==='string'
+ &&audio.dialogues[d.id].startsWith('data:audio/mpeg;base64,')),'escuta áudio gravado para os 8 diálogos');
+ok(li.dialogues.every(d=>{const b=Buffer.from(audio.dialogues[d.id].split(',')[1],'base64');
+ return b.length>10000&&b.length<80000&&(b[0]===0x49||b[0]===0xff)}),'escuta MP3 válido e leve por diálogo');
+ok(extras.includes('play-dialogue')&&app.includes('playDialogue'),'escuta botão toca áudio gravado');
+ok(sw.includes('./data/listening-audio.json'),'escuta áudio no precache offline');
+ok(html.includes("media-src 'self' data:"),'CSP permite áudio embutido');
 console.log(`extras ${pass} pass / ${fail} fail`);
 process.exit(fail?1:0);

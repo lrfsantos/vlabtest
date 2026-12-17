@@ -1,4 +1,4 @@
-import {dayStr} from './utils.js?v=27';
+import {dayStr} from './utils.js?v=28';
 import {scheduleSrs,sanitizeSrs,canonicalSrsId,isValidSrsId,dedupeSrsIds,
  pruneIdMap,srsQueue,isPlainObject,toInt,isValidDateStr,sanitizeDateList,
  evaluateAttempt,recordLessonAttempt,sanitizeLessonProgress,parseScore,
@@ -6,7 +6,7 @@ import {scheduleSrs,sanitizeSrs,canonicalSrsId,isValidSrsId,dedupeSrsIds,
  streakFromDays,practicedDaysWithStreak,SRS_DAILY_LIMIT,XP_DAILY_CAP,
  XP_SESSION_CAP,DAILY_GOAL_DEFAULT,DAILY_GOAL_MIN,DAILY_GOAL_MAX,
  COIN_PER_XP,FREEZE_PRICE,FREEZE_MAX,coinEarn,freezePlan}
- from './study.js?v=27';
+ from './study.js?v=28';
 /* Compatibilidade máxima: lê v35/v36 (live v39) e v40, grava em v41
    E espelha o progresso principal de volta em v36/v40, para rollback
    sem perda. Tudo roda no aparelho; sem servidor, conta ou pagamento.

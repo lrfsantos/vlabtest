@@ -1,7 +1,7 @@
-import {esc,shuffle,icon} from './utils.js?v=27';
-import {D} from './data.js?v=27';
-import {speaker,pronCue,sentencePron,pronLegendHtml} from './speech.js?v=27';
-/* Áreas novas (?v=27): phrasal verbs expandido, vocabulário por tema e
+import {esc,shuffle,icon} from './utils.js?v=28';
+import {D} from './data.js?v=28';
+import {speaker,pronCue,sentencePron,pronLegendHtml} from './speech.js?v=28';
+/* Áreas novas (?v=28): phrasal verbs expandido, vocabulário por tema e
    escuta. Mesmo desenho do resto: estudar antes de praticar, pronúncia
    pt-BR com comparação visível, prática curta entrando no SRS existente.
    Sem sistema paralelo: os itens viram perguntas do quiz comum. */
@@ -106,8 +106,9 @@ export function listeningDialoguePage(id){
  return `<p><a href="#/escuta">${icon('arrowLeft')} Todos os diálogos</a></p>
  <section class="card hero"><span class="tag">Escuta</span><h1>${esc(d.name)}</h1>
  <p>${esc(d.desc)}. Ouça o diálogo inteiro, quantas vezes quiser. Depois responda.</p>
- <div class="actions">${speaker(spoken,'Ouvir o diálogo')}</div>
- <p class="muted">A voz é a do seu navegador. Nada é gravado.</p>
+ <div class="actions"><button type="button" class="speaker" data-action="play-dialogue" data-id="${d.id}" data-text="${esc(spoken)}" aria-label="Ouvir o diálogo gravado, duas vozes em ritmo lento">${icon('sound')} Ouvir o diálogo</button>
+ <button type="button" class="speaker" data-action="play-dialogue-slow" data-id="${d.id}" data-text="${esc(spoken)}" aria-label="Ouvir o diálogo gravado bem devagar">Devagar</button></div>
+ <p class="muted">Áudio gravado com duas vozes, em ritmo lento. Nada é gravado do seu aparelho.</p>
  <details class="acc"><summary>Não posso ouvir: ler a transcrição${icon('chevronDown')}</summary>
  <div class="acc-body">${d.lines.map(l=>ex(l.en,l.pt)).join('')}</div></details>
  <div class="actions"><button class="btn-primary" data-action="quiz-listening" data-id="${d.id}">Responder à pergunta</button></div></section>

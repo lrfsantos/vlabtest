@@ -1,4 +1,4 @@
-import {esc,toast,icon} from './utils.js?v=27';import {pronFor,D} from './data.js?v=27';
+import {esc,toast,icon} from './utils.js?v=28';import {pronFor,D} from './data.js?v=28';
 let voice=null,local=[];
 function init(){try{const vs=speechSynthesis.getVoices();local=vs.filter(v=>v.localService&&v.lang?.toLowerCase().startsWith('en'));
  voice=vs.find(v=>v.lang?.toLowerCase().replace('_','-')==='en-us'&&v.localService)||vs.find(v=>v.lang?.toLowerCase().startsWith('en'))||null}catch{}}
@@ -13,6 +13,34 @@ export function speak(text,btn,rate=1){try{
   if(i===parts.length-1)u.onend=u.onerror=()=>btn?.classList.remove('playing');
   speechSynthesis.speak(u)});
 }catch{toast('Não consegui tocar o áudio')}}
+/* Áudio gravado dos diálogos de escuta (duas vozes, ritmo lento),
+   embutido em data/listening-audio.json e precacheado para offline.
+   Buscado só ao tocar (não pesa a abertura); qualquer falha cai para a
+   voz do navegador, que continua sendo a reserva de tudo. */
+let dialogueAudio=null,currentAudio=null;
+export async function playDialogue(id,btn,rate=1,fallback=''){
+ try{
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  if(currentAudio){currentAudio.pause();currentAudio=null}
+  if(!dialogueAudio){
+   const r=await fetch('data/listening-audio.json');
+   if(!r.ok)throw new Error('audio '+r.status);
+   dialogueAudio=(await r.json()).dialogues||{};
+  }
+  const src=dialogueAudio[id];
+  if(!src)throw new Error('sem audio '+id);
+  const audio=new Audio(src);currentAudio=audio;
+  audio.playbackRate=rate;
+  if('preservesPitch' in audio)audio.preservesPitch=true;
+  btn?.classList.add('playing');
+  audio.onended=audio.onerror=()=>btn?.classList.remove('playing');
+  await audio.play();
+ }catch{
+  btn?.classList.remove('playing');
+  if(fallback)speak(fallback,btn,rate<1?.35:1);
+  else toast('Não consegui tocar o áudio');
+ }
+}
 export const speaker=(text,label='Ouvir')=>`<button type="button" class="speaker" data-action="speak" data-text="${esc(text)}" aria-label="Ouvir em inglês: ${esc(text)}">${icon('sound')} ${esc(label)}</button>
  <button type="button" class="speaker" data-action="speak-slow" data-text="${esc(text)}" aria-label="Ouvir devagar: ${esc(text)}">Devagar</button>`;
 /* Heterônimos e legenda vêm de data/br-tips.json (+heteronyms/+legend):
