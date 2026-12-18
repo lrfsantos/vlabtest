@@ -1,9 +1,9 @@
-import {$,esc,safeHtml,shuffle,normalize,announce,toast,icon,openDialog,closeDialog,progressBar} from './utils.js?v=29';
-import {D,loadLesson,loadAllLessons} from './data.js?v=29';
-import {S,save,today,awardXp,recordSrs,finishAttempt,progressSummary,pruneSrs,srsQueueToday} from './store.js?v=29';
-import {speaker,pronCue,sentencePron,pronLegendHtml,speak,canRecognize,recognizeOnce} from './speech.js?v=29';
-import {checkProduction,spokenMatch,reportText,buildValidSrsIds,canonicalSrsId,parseExampleSrsId,sentenceTokens} from './study.js?v=29';
-import {extraItemById,extraValidIds} from './extras.js?v=29';
+import {$,esc,safeHtml,shuffle,normalize,announce,toast,icon,openDialog,closeDialog,progressBar} from './utils.js?v=30';
+import {D,loadLesson,loadAllLessons} from './data.js?v=30';
+import {S,save,today,awardXp,recordSrs,finishAttempt,progressSummary,pruneSrs,srsQueueToday} from './store.js?v=30';
+import {speaker,pronCue,sentencePron,pronLegendHtml,speak,canRecognize,recognizeOnce} from './speech.js?v=30';
+import {checkProduction,spokenMatch,reportText,buildValidSrsIds,canonicalSrsId,parseExampleSrsId,sentenceTokens} from './study.js?v=30';
+import {extraItemById,extraValidIds} from './extras.js?v=30';
 let quiz=[],idx=0,score=0,xpEarned=0,mode='',formId=null,review=false,opts=[],onDone=null,lastFocus=null,skill=0,bank=[],built=[],listenShown=false,forcedFormat=null,recognition=null,dragBuilt=null,suppressBuildClick=false,sessionId=null,finished=false;
 const diffs=()=>S.level==='basic'?['basic']:S.level==='intermediate'?['basic','intermediate']:['basic','intermediate','advanced'];
 const fromItem=(q,label)=>({id:q.id,kind:q.kind||'mc',prompt:q.prompt,answer:q.answer,options:q.options||[],

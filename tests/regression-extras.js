@@ -45,7 +45,7 @@ ok(extras.includes('play-dialogue')&&app.includes('playDialogue'),'escuta botão
 ok(sw.includes('./data/listening-audio.json'),'escuta áudio no precache offline');
 ok(html.includes("media-src 'self' data:"),'CSP permite áudio embutido');
 const aidx=json('data/audio-index.json');
-ok(aidx.speed===85&&Object.keys(aidx.clips).length>=500,'áudio gravado v29 velocidade 85, 500+ clipes');
+ok(aidx.speed===85&&Object.keys(aidx.clips).length===802,'áudio gravado v30 velocidade 85, 802 clipes');
 ok(sw.includes('./data/audio-index.json'),'índice de áudio no precache');
 const speech=read('assets/js/speech.js');
 ok(speech.includes('recordedSrc')&&speech.includes('speakTts'),'speak gravado primeiro, TTS reserva');

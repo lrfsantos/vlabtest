@@ -1,9 +1,9 @@
-import {esc,toast,icon} from './utils.js?v=29';import {pronFor,D} from './data.js?v=29';
+import {esc,toast,icon} from './utils.js?v=30';import {pronFor,D} from './data.js?v=30';
 let voice=null,local=[];
 function init(){try{const vs=speechSynthesis.getVoices();local=vs.filter(v=>v.localService&&v.lang?.toLowerCase().startsWith('en'));
  voice=vs.find(v=>v.lang?.toLowerCase().replace('_','-')==='en-us'&&v.localService)||vs.find(v=>v.lang?.toLowerCase().startsWith('en'))||null}catch{}}
 if(typeof window!=='undefined'&&'speechSynthesis' in window){init();speechSynthesis.onvoiceschanged=init}
-/* Áudio gravado (?v=29, velocidade 85: ritmo natural e claro) para frases
+/* Áudio gravado (?v=30, velocidade 85: ritmo natural e claro) para frases
    de lição, phrasal verbs e quiz, em data/audio-NN.json buscados sob
    demanda e guardados pelo service worker. Texto sem gravação, ou qualquer
    falha, cai para a voz do navegador. Devagar = gravado a 0,65x. */

@@ -1,7 +1,7 @@
-import {esc,shuffle,icon} from './utils.js?v=29';
-import {D} from './data.js?v=29';
-import {speaker,pronCue,sentencePron,pronLegendHtml} from './speech.js?v=29';
-/* Áreas novas (?v=29): phrasal verbs expandido, vocabulário por tema e
+import {esc,shuffle,icon} from './utils.js?v=30';
+import {D} from './data.js?v=30';
+import {speaker,pronCue,sentencePron,pronLegendHtml} from './speech.js?v=30';
+/* Áreas novas (?v=30): phrasal verbs expandido, vocabulário por tema e
    escuta. Mesmo desenho do resto: estudar antes de praticar, pronúncia
    pt-BR com comparação visível, prática curta entrando no SRS existente.
    Sem sistema paralelo: os itens viram perguntas do quiz comum. */
